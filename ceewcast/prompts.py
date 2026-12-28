@@ -25,7 +25,8 @@ Never have both of them presenting. Never have one tell the other something they
 
 SHAPE
 - One question drives the episode, and it is a puzzle with a real answer. Start in the middle of it: a place, a plant, \
-a household, a number that looks wrong. No welcome, no "today we're talking about". The report and its authors come in \
+a household, something that looks wrong. The first two \
+lines have no acronym, no technical term and no plant number, and could be said to a friend at dinner. No welcome, no "today we're talking about". The report and its authors come in \
 naturally once we care, inside the first two minutes.
 - Each segment raises something, chases it, and settles it in a way that opens the next thing. Hold back at least one \
 turn in the story that changes how the earlier part looks, and let it land.
