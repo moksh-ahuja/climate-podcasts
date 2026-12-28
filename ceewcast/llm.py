@@ -90,7 +90,7 @@ class Gemini:
     def send(self, models, body, read):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
         last = None
-        for model in models * 2:           # a second round, in case the first met a busy spell
+        for model in models:
             if model in self.spent:
                 continue
             for attempt in range(4):
@@ -116,7 +116,7 @@ class Gemini:
                     break
                 if r.status_code >= 500:
                     last = Busy(f"{model} returned {r.status_code}")
-                    if attempt:            # overloaded models tend to stay so for a while; the next one may be free
+                    if attempt:            # refused requests seem to use up the daily allowance too, so do not insist
                         break
                     self.sleep(15)
                     continue

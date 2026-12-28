@@ -177,6 +177,25 @@ Return:
   - pages: PDF pages
 - callback: how the opening returns at the end and means something different
 - left_out: what you decided not to cover, so that the rest has room
+
+The commonest failure is a treatment that is the report's findings in a row, with "Kabir thinks" pasted on top. Test each beat: is there \
+a specific plant, place, person or decision in it? Would Kabir really believe that, for a reason? Does the why say what physically \
+happens or who gains, one step after another, in words anyone would use? Does the next beat happen because of this one? If two \
+beats could swap places, the story is not there yet. Everything is in plain spoken words here, except terms.
+
+PART OF A GOOD ONE, from an invented study. Copy the manner, never the content:
+opening: A cold storage near Nashik switches on its compressors at two in the afternoon, when it is hottest and power costs most. It is the best-run \
+store in the study.
+kabir_assumes: The power bill is about the building. Old walls, old compressor, hot sun.
+a beat:
+  heading: The potatoes are the heater
+  kabir_thinks: The operator is careless about timing, or nobody told him about the evening tariff.
+  reveal: He has no choice of hour. Trucks reach him around noon with a warm crop, and he has to cool it before it spoils.
+  why: The crop lies in the field all morning and soaks up heat. The truck brings that heat inside. The compressor's job is to pump out \
+whatever heat got in, so its work arrives with the truck. Waiting until night would be cheaper, but by then the potatoes at the bottom are sweating.
+  figures: ["61% of the annual electricity bill is field heat", "crop arrives at 34 degrees Celsius"]
+  doubt: A meter cannot tell crop heat from wall heat. They ran the same building full and sealed, then on loading days, and took the difference.
+  leads_to: Then why does the subsidy pay for a new compressor?
 """
 
 WRITE = """\

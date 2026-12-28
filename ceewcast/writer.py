@@ -85,6 +85,8 @@ class Writer:
         used = {i for e in plan["episodes"] for i in e["evidence_ids"]}
         plan["episodes"][-1]["evidence_ids"] += [e["id"] for e in plan["evidence"] if e["core"] and e["id"] not in used]
         plan["short_title"] = plan["short_title"].strip()[:32] or self.report.title[:32]
+        for e in plan["episodes"]:         # the short title is added in front when the episode is published
+            e["title"] = re.sub(rf"^{re.escape(plan['short_title'])}\s*[:–—-]\s*", "", e["title"].strip(), flags=re.I) or e["title"]
         save(path, plan)
         return plan
 
