@@ -5,6 +5,9 @@ on:
     paths: ["lab/run.py"]
 permissions:
   contents: write
+concurrency:
+  group: lab
+  cancel-in-progress: true
 jobs:
   lab:
     runs-on: ubuntu-latest
@@ -18,9 +21,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests pyyaml pypdfium2 beautifulsoup4 numpy pillow soundfile
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: python -u lab/run.py > lab/log.txt 2>&1
-        continue-on-error: true
       - run: |
           git config user.name "podcast-bot"
           git config user.email "podcast-bot@users.noreply.github.com"
-          git add -A lab && git commit -qm "Lab results" && git pull -q --rebase && git push -q
+          save() { git add -A lab; git diff --cached --quiet || git commit -qm "$1"; git pull -q --rebase && git push -q; }
+          python -u lab/run.py > lab/log.txt 2>&1 &
+          while kill -0 $! 2>/dev/null; do sleep 45; save "Lab progress" || true; done
+          date >> lab/log.txt; save "Lab results"

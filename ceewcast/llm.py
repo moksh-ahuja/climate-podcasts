@@ -90,12 +90,15 @@ class Gemini:
             if model in self.spent:
                 continue
             for attempt in range(4):
+                started = time.monotonic()
                 try:
                     r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=600)
                 except requests.RequestException as e:
+                    print(f"  {model}: {type(e).__name__} after {time.monotonic() - started:.0f} s", flush=True)
                     last = LLMError(f"{model}: {type(e).__name__}")
                     self.sleep(20 * (attempt + 1))
                     continue
+                print(f"  {model}: {r.status_code} after {time.monotonic() - started:.0f} s", flush=True)
                 if r.status_code == 429:
                     if "PerDay" in r.text:
                         self.spent.add(model)
