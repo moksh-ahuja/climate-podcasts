@@ -36,3 +36,4 @@ for name, n, k in (("a", "en-in-podcaster-11", "en-in-podcaster-7"), ("b", "en-i
         print(name, audio.mp3(wav, out / f"{name}.mp3", "Sample", cfg["show"]["title"]))
     except Exception:
         traceback.print_exc()
+# run 3
