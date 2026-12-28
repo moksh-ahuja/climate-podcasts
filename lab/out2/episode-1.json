@@ -9,7 +9,8 @@
      "text": "Plant 2 in Damoh district ran at an annual capacity utilisation factor of just 9.7% last year. Under the exact same PM-KUSUM guidelines, Plant 8 in Sehore hit 23.7%.",
      "style": "direct, setting up puzzle",
      "pages": [
-      1
+      1,
+      12
      ]
     },
     {
@@ -22,10 +23,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Both are 1 megawatt solar plants, sanctioned under the exact same national guidelines, sitting in rural Madhya Pradesh.",
+     "text": "Plant 8 is actually 2 megawatts and Plant 2 is 1 megawatt, but they're both sanctioned under the exact same national guidelines in rural Madhya Pradesh.",
      "style": "",
      "pages": [
-      1
+      17
      ]
     },
     {
@@ -41,7 +42,9 @@
      "text": "Small plants, usually between 500 kilowatts and 2 megawatts, designed to plug straight into 33 by 11 kilovolt substations to feed agricultural pumps directly.",
      "style": "",
      "pages": [
-      1
+      1,
+      7,
+      24
      ]
     },
     {
@@ -123,7 +126,8 @@
      "text": "Look at Central discom. Its plants achieved monthly capacity utilisation factors up to 31.4%.",
      "style": "",
      "pages": [
-      3
+      3,
+      21
      ]
     },
     {
@@ -131,7 +135,8 @@
      "text": "Over 30% in a peak month. That's solid for rural solar.",
      "style": "",
      "pages": [
-      3
+      3,
+      8
      ]
     },
     {
@@ -139,7 +144,8 @@
      "text": "But over in East discom, monthly CUF dropped as low as 5.1%.",
      "style": "",
      "pages": [
-      3
+      3,
+      7
      ]
     },
     {
@@ -147,7 +153,8 @@
      "text": "5.1%? The plant is practically switched off.",
      "style": "disbelieving",
      "pages": [
-      3
+      3,
+      7
      ]
     },
     {
@@ -156,7 +163,8 @@
      "style": "",
      "pages": [
       3,
-      4
+      4,
+      12
      ]
     },
     {
@@ -174,7 +182,8 @@
      "style": "",
      "pages": [
       3,
-      4
+      4,
+      21
      ]
     },
     {
@@ -244,7 +253,8 @@
      "text": "They pulled direct readings from Class 0.2S ABT meters at the point of interconnection.",
      "style": "",
      "pages": [
-      5
+      5,
+      8
      ]
     },
     {
@@ -260,7 +270,8 @@
      "text": "Availability-based tariff meter. High precision revenue meters that record active power, reactive power, line voltage, current, power factor, and frequency every 15 minutes.",
      "style": "",
      "pages": [
-      5
+      5,
+      7
      ]
     },
     {
@@ -268,15 +279,16 @@
      "text": "Every 15 minutes. Across ten plants over months, that is tens of thousands of data points.",
      "style": "",
      "pages": [
-      5
+      5,
+      7
      ]
     },
     {
      "speaker": "NAINA",
-     "text": "They pulled continuous 15-minute readings from October 2023 through January 2024 across all ten sites.",
+     "text": "They pulled continuous 15-minute readings from October 2023 all the way through January 2026 across all ten sites.",
      "style": "",
      "pages": [
-      5
+      10
      ]
     },
     {
@@ -378,7 +390,8 @@
      "text": "Across all ten plants, grid tripping consumed between 2.2% and 11.3% of all daylight solar hours over the year.",
      "style": "",
      "pages": [
-      7
+      7,
+      12
      ]
     },
     {
@@ -394,7 +407,8 @@
      "text": "In real numbers, that is between 89 and 417 lost generation hours every year per plant.",
      "style": "",
      "pages": [
-      7
+      7,
+      12
      ]
     },
     {
@@ -403,7 +417,8 @@
      "style": "",
      "pages": [
       7,
-      8
+      8,
+      12
      ]
     },
     {
@@ -427,7 +442,8 @@
      "text": "East discom averaged 6.7% annual daylight tripping.",
      "style": "",
      "pages": [
-      8
+      8,
+      26
      ]
     },
     {
@@ -443,7 +459,8 @@
      "text": "253 lost solar hours a year on average.",
      "style": "",
      "pages": [
-      8
+      8,
+      29
      ]
     },
     {
@@ -459,7 +476,8 @@
      "text": "West discom averaged 2.6% tripping, about 102 hours lost per year.",
      "style": "",
      "pages": [
-      8
+      8,
+      29
      ]
     },
     {
@@ -475,7 +493,8 @@
      "text": "Central discom averaged 3.7% tripping, which is 140 lost hours.",
      "style": "",
      "pages": [
-      8
+      8,
+      29
      ]
     },
     {
@@ -627,7 +646,8 @@
      "text": "Line voltage at Plant 4 drops below 0.8 per unit.",
      "style": "",
      "pages": [
-      11
+      11,
+      19
      ]
     },
     {
@@ -635,7 +655,8 @@
      "text": "Per unit is grid voltage compared to standard rating. So 0.8 per unit means a 20% voltage drop.",
      "style": "",
      "pages": [
-      11
+      11,
+      19
      ]
     },
     {
@@ -651,7 +672,8 @@
      "text": "When voltage dips below 0.8 per unit, the inverter trips offline to protect its internal power electronics from overcurrent.",
      "style": "",
      "pages": [
-      11
+      11,
+      19
      ]
     },
     {
@@ -676,7 +698,8 @@
      "text": "During winter daylight hours, between 56.0% and 71.8% of all solar hours suffered severe low voltage stress.",
      "style": "",
      "pages": [
-      12
+      12,
+      40
      ]
     },
     {
@@ -684,7 +707,8 @@
      "text": "Over 70% of daylight hours sitting under voltage stress?",
      "style": "shocked",
      "pages": [
-      12
+      12,
+      33
      ]
     },
     {
@@ -697,10 +721,11 @@
     },
     {
      "speaker": "KABIR",
-     "text": "What if grid voltage sits just above that line, say 0.82 per unit? Does the plant stay on?",
+     "text": "So if the voltage is just above that 0.8 threshold, but still below the official undervoltage limit, does the plant stay on?",
      "style": "",
      "pages": [
-      12
+      19,
+      22
      ]
     },
     {
@@ -786,6 +811,7 @@
      "text": "What about Plant 2 in Damoh? The one stuck at 9.7% annual CUF from our start. Was that just low grid voltage?",
      "style": "",
      "pages": [
+      12,
       14
      ]
     },
@@ -810,7 +836,8 @@
      "text": "They only installed 0.96 megawatts of panel capacity, even though the contract was for 1.0 megawatt.",
      "style": "",
      "pages": [
-      14
+      14,
+      27
      ]
     },
     {
@@ -835,6 +862,7 @@
      "text": "So that 9.7% CUF isn't just bad weather or bad discom lines. It's missing panels compounding a weak feeder grid.",
      "style": "",
      "pages": [
+      12,
       15
      ]
     },
@@ -859,7 +887,8 @@
      "text": "Under standard 25-year PPAs, power purchase agreements, developers only get paid for net energy exported to the grid. If the line trips, the developer absorbs the financial loss.",
      "style": "",
      "pages": [
-      15
+      15,
+      21
      ]
     },
     {
