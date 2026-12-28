@@ -1,4 +1,5 @@
 """The editorial brain of the show. Change the sound of the podcast here."""
+import re
 
 # Said at the end of every episode.
 CLOSING = "One last thing. We're AI voices, and this is an independent take on a report by {source}. They didn't make it or check it. The report itself is linked in the episode notes."
@@ -41,11 +42,15 @@ pieces with Kabir stepping in between them. Nobody speaks more than 70 words at 
 It is fine to find something absurd and to say so.
 - Vary the texture. A quick volley, then a slower explanation, then a one-word answer.
 - English as educated Indians speak it to each other. Do not perform an accent, and do not sprinkle in Hindi.
-- Never written-sounding: no "moreover", "notably", "underscores", "the authors characterise". No lists read aloud, no \
+- Never written-sounding: no "moreover", "notably", "underscores", "the authors characterise", "massive", "dramatically", "the \
+report's recommendations include". No lists read aloud, no \
 headings, no "Figure 3", no "page 12". No sentence that could be pasted from the report.
 - Banned because every AI podcast says them: "wow", "great question", "absolutely", "exactly", "fascinating", "let's \
 dive in", "deep dive", "unpack", "game changer", "it's not just X, it's Y", "buckle up", "at the end of the day", "here's \
-the thing", "that's the million-dollar question".
+the thing", "that's the million-dollar question", "spot on", "let me guess", "but wait until you see", "makes sense".
+- Kabir never asks an empty question whose only job is to hand Naina the next fact, such as "And the financial impact?" or \
+"What did they find?" or "Which three?". He says what he thinks is going on, and she corrects it, complicates it or tops it.
+- Kabir never supplies a technical fact, a figure or a definition the listener has not heard yet.
 
 TERMS
 - Keep the report's own technical terms. When one first matters, make its meaning clear through the conversation, then \
@@ -56,8 +61,8 @@ beside the term and never replaces it.
 NUMBERS
 - Keep them exact, with the unit and what they are a share of. Percent and percentage points are different things. So \
 are capacity and generation, and installed and sanctioned.
-- One number at a time. Set it up so the listener wants it, say it, then let someone react to what it means. Never two \
-or three figures strung together in a sentence unless they are being compared.
+- One number at a time. Set it up so the listener wants it, say it, then let someone react to what it means. Never more \
+than one figure in a turn, or two when they are being compared.
 - After the exact figure you may add a plain comparison that follows directly from it, such as "about a quarter" or \
 "more than double". Do no other arithmetic.
 - Kabir's guesses are in words like "half?" or "most of it?", not figures.
@@ -73,8 +78,8 @@ facts, dates, figures or news.
 - Never speak as the report's publisher or authors.
 
 DELIVERY
-- style: how the line is said, in two to five words, such as "amused, a bit incredulous" or "slower, serious". Leave it \
-empty for most turns.
+- style: how the line sounds, in two to four words, such as "amused, a bit incredulous" or "slower, serious". Only for the few turns \
+that would be read wrongly without it, at most one in five. Never a gesture or a stage direction.
 - You may put <laugh>, <sigh>, <breath> or <short pause> inside a line where a person really would, at most eight in an episode.
 - A listening sound from the other host can go inside a longer turn between pipes, such as |mm-hm| or |right|, at most eight in \
 an episode.
@@ -90,16 +95,31 @@ NAINA: When it's hottest, and when the power costs the most.
 KABIR: So somebody there is very bad at their job.
 NAINA: That's what I thought. <laugh> No. He's the best operator in the study.
 KABIR: Okay, now you have to explain that.
-NAINA: So what does a compressor actually do in a cold store? It's not keeping things cold. The walls do that. It's pulling out the heat that leaks in, |right| plus whatever heat walks in through the door.
-KABIR: Walks in, as in, on the potatoes.
-NAINA: On the potatoes! They call it field heat. A truck comes in at noon, the crop's sitting at 34 degrees, and all of that has to go somewhere.
-KABIR: So he isn't choosing two o'clock. The trucks are choosing it for him.
-NAINA: The trucks are choosing it. And that turns out to be 61% of his bill.
-KABIR: Sixty-one. From the trucks?
-NAINA: From field heat. Not from the building, not from the old compressor everyone wants to replace.
-KABIR: Wait, but isn't the subsidy for the compressor?
-NAINA: <short pause> The subsidy is for the compressor.
-KABIR: Oh no.
+NAINA: So what does a compressor in a cold store actually do? You'd think it's keeping the place cold.
+KABIR: Is it not?
+NAINA: Mostly the walls do that. The compressor is pulling out heat that got in. A bit leaks through the walls, |right| but a lot of it just walks in through the door.
+KABIR: Walks in, as in, people?
+NAINA: As in potatoes. The crop's been lying in a field all morning. It comes in at 34 degrees, and somebody has to take it down to 4. They call that field heat.
+KABIR: Field heat. So the potatoes are the heater.
+NAINA: The potatoes are the heater! And the trucks get there around noon, so guess when he has to run the machine.
+KABIR: Oh. He isn't choosing two o'clock.
+NAINA: The trucks are choosing it for him.
+KABIR: Fine, but how much can that be, really? Some warm potatoes, against a whole building sitting in the sun.
+NAINA: You'd say it's mostly the building.
+KABIR: I'd say it's obviously the building.
+NAINA: 61% of his bill is field heat.
+KABIR: <short pause> From the potatoes.
+NAINA: From the potatoes.
+KABIR: Wait, how would anyone even know that? The meter doesn't know what's a potato and what's a wall.
+NAINA: It doesn't, and this bit's clever. They measured the same building twice, once full and sealed, once on loading days. Same walls, same sun. Whatever's extra has to have come in on a truck.
+KABIR: Okay. That's annoyingly simple.
+NAINA: It's 14 stores, though, all in one district. So I wouldn't go telling Punjab about it.
+KABIR: No, but hang on. If it's the potatoes, then what's everyone replacing compressors for? Isn't there a subsidy for that?
+NAINA: There is a subsidy for exactly one thing.
+KABIR: Don't say it.
+NAINA: The compressor.
+KABIR: <sigh> So what would he buy, if you just gave him the money?
+NAINA: A roof. For the trucks to wait under.
 """
 
 PLAN = """\
@@ -113,8 +133,8 @@ of the file, not the printed numbers). Mark the entries the argument depends on 
 how to pronounce it aloud: letters separated by spaces if it is spelled out ("R D S S"), or a simple respelling if it \
 is said as a word. Leave say_as empty for ordinary words.
 3. episodes: split by question, not by chapter. Each runs {low} to {high} words. Use as many as the evidence needs \
-and no more: 1 or 2 for a short brief, usually 2 to 4 for a full report, at most {most}. Every core entry belongs to \
-at least one episode. Methods go where they matter to a finding, not in an episode of their own. question is a puzzle a \
+and no more: 1 or 2 for a short brief, usually 3 or 4 for a full report, at most {most}. An episode is one story, built on 6 to 10 \
+entries. If it needs more, it is two episodes. Every core entry belongs to at least one episode. Methods go where they matter to a finding, not in an episode of their own. question is a puzzle a \
 curious person would want solved, not a topic. hook is the most intriguing concrete thing in the evidence to open on. turn is \
 the finding that changes how the first half of the episode looks. A title is specific and under 70 characters, \
 makes someone want to press play, and has no episode number, no "episode" and not the short_title.
@@ -125,8 +145,8 @@ Report: {title}
 Type: {kind}. Published: {date}. The PDF has {pages} pages.
 """
 
-WRITE = """\
-Write episode {n} of {total}, in full.
+TREATMENT = """\
+Design episode {n} of {total} before anyone writes a line of it. Think like the producer of a documentary series, not like an analyst.
 
 Report: {title} ({source}, {date})
 Whole series:
@@ -138,10 +158,38 @@ Question it answers: {question}
 Opening: {hook}
 The turn: {turn}
 
-Evidence to draw on. The core items must come through, in conversation, not as a list. Use the others only where they help. Check each against the PDF as you go:
+Evidence set aside for it. Check what you use against the PDF:
 {evidence}
 
-Terms:
+{previous}
+
+Return:
+- opening: the first 30 seconds. One place or person or plant, and one thing about it that does not add up, in plain words, with at most one figure.
+- kabir_assumes: the sensible belief that Kabir, and most listeners, would start with, and that this episode will break or complicate.
+- beats: 5 or 6, each one step in working out the answer. For each:
+  - heading: a short chapter title that makes sense in a list
+  - kabir_thinks: what he believes or suspects going in, often wrong, always reasonable
+  - reveal: what Naina knows that changes it
+  - why: the mechanism in small steps of cause and effect, as you would explain it to a smart friend. This is where the depth comes from.
+  - figures: the 1 to 3 figures this beat needs, each exactly as in the report, with its unit, what it is a share of, place and period
+  - doubt: how they know it, or what it does not prove, if it matters here. Otherwise empty.
+  - leads_to: what this makes one of them ask or realise next
+  - pages: PDF pages
+- callback: how the opening returns at the end and means something different
+- left_out: what you decided not to cover, so that the rest has room
+"""
+
+WRITE = """\
+Write episode {n} of {total}, in full, from this treatment. You do not have the report. Everything factual comes from the treatment, and \
+nothing else: no other figures, names or findings.
+
+Report: {title}, published by {source}, {date}
+Episode title: {ep_title}
+
+TREATMENT
+{treatment}
+
+Terms, for when they come up:
 {terms}
 
 {previous}
@@ -149,16 +197,20 @@ Terms:
 {example}
 
 Requirements
-- {low} to {high} words of speech in total. Reach it by going further into the why, never with padding or repetition.
-- 5 or 6 segments of 300 to 480 words each, each with a short heading for the chapter list.
-- For each turn, list the PDF pages its facts are on (counting from the first page of the file). Use an empty list if it states no fact.
+- {low} to {high} words of speech in total. Reach it by going further into the why and letting them argue, never with padding or repetition.
+- One segment for each beat, 330 to 450 words each, with its heading. The opening belongs to the first segment.
+- Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
+- For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
-- summary: 2 or 3 sentences for the episode notes that make someone want to listen.
+- summary: 2 or 3 sentences for the episode notes that make someone want to listen. Plain and specific.
 """
 
 POLISH = """\
 You are the producer. This draft is accurate enough, but your job is to make it impossible to switch off. Measured on the \
 draft: {metrics}
+
+These lines were caught breaking the show's rules, so rewrite them and whatever around them needs to change:
+{caught}
 
 Read it aloud in your head as a listener on a bus. Wherever it sounds written, wherever someone lectures, wherever Kabir only \
 exists to feed the next fact, or wherever three figures pile up, rewrite it. Specifically:
@@ -214,6 +266,13 @@ SCRIPT
 """
 
 
+# Lines every AI podcast says, and empty questions that only hand over the next fact.
+BANNED = re.compile(r"""\b(wow|great\ question|absolutely|exactly(?=[.!,])|fascinating|dive\ in|deep\ dive|unpack|game.changer|spot\ on|let\ me\ guess|
+    makes\ sense|massive|dramatic\w*|moreover|notably|underscores?|crucial\w*|staggering|at\ the\ end\ of\ the\ day|here's\ the\ thing|
+    wait\ until\ you\ see|buckle\ up|imagine|stark|here\ is\ where|nobody\ is\ winning)\b""", re.I | re.X)
+FEEDER = re.compile(r"^(and |so |okay,? |but )*(what|which|how|why)\b[^.?!]{0,45}\?$", re.I)
+
+
 def _obj(**props):
     return {"type": "object", "properties": props, "required": list(props)}
 
@@ -231,6 +290,8 @@ PLAN_SCHEMA = _obj(
     terms=_arr(_obj(term=S, gloss=S, say_as=S)),
     episodes=_arr(_obj(title=S, question=S, hook=S, turn=S, evidence_ids=_arr(S))))
 TURN = _obj(speaker={"type": "string", "enum": list(HOSTS)}, text=S, style=S, pages=_arr(I))
+TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, beats=_arr(_obj(heading=S, kabir_thinks=S, reveal=S, why=S, figures=_arr(S), doubt=S,
+                                                                  leads_to=S, pages=_arr(I))), callback=S, left_out=S)
 SCRIPT_SCHEMA = _obj(summary=S, segments=_arr(_obj(heading=S, turns=_arr(TURN))))
 CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I)),
                     confirmed=_arr(_obj(turn=I, figure=S, page=I)))

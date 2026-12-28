@@ -14,7 +14,7 @@ src = SOURCES["ceew"]()
 url = "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india"
 key = src.key(url)
 rep = src.resolve(key, url)
-out = Path("lab/out"); out.mkdir(exist_ok=True)
+out = Path("lab/out2"); out.mkdir(exist_ok=True)
 pdf = Path("/tmp/r.pdf"); src.download(rep, pdf)
 llm = Gemini(os.environ["GEMINI_API_KEY"])
 w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
@@ -25,7 +25,7 @@ try:
 except Exception:
     traceback.print_exc(); print("spent", llm.spent); raise
 print(measure(script)[1], "spent", llm.spent)
-(out / "episode-1.txt").write_text(numbered(script))
+open("lab/out2/episode-1.txt","w").write(numbered(script))
 say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
 print(say)
 first = {"segments": script["segments"][:1]}
@@ -37,4 +37,4 @@ for name, n, k in ():
     except Exception:
         traceback.print_exc()
 # run 3
-# run 5
+# run 6

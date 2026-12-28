@@ -7,7 +7,7 @@ import pytest
 from ceewcast import __main__ as app
 from ceewcast import publish
 from ceewcast.llm import Gemini, QuotaExhausted
-from ceewcast.writer import NeedsReview, Writer
+from ceewcast.writer import NeedsReview, Writer, caught
 
 PAGES = ["Meters installed: 79 million. " * 20, "Efficiency rose 11 percentage points. " * 20]
 CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1}
@@ -32,6 +32,8 @@ class FakeLLM:
         self.answers, self.prompts = list(answers), []
 
     def ask(self, models, system, prompt, schema, **kw):
+        if prompt.lstrip().startswith("Design episode"):
+            return {"opening": "o"}
         if prompt.startswith("You are the producer"):
             return {"segments": []}         # too short, so the draft is kept
         self.prompts.append(prompt)
@@ -165,3 +167,10 @@ def test_licence_wording():
     ok = publish.licence_allows_adaptation
     assert ok(["Creative Commons Attribution- Non\x02commercial 4.0"]) and ok(["under CC BY-NC 4.0"])
     assert not ok(["All rights reserved"]) and not ok(["Creative Commons Attribution-NonCommercial-NoDerivatives 4.0"]) and not ok(["CC BY-NC-ND 4.0"])
+
+
+def test_robotic_lines_are_caught():
+    lines = [("KABIR", "And the financial impact? What did they find?"), ("KABIR", "Which three?"), ("NAINA", "Exactly. It was massive."),
+             ("NAINA", "It went from 9.7% to 23.7% in 2024."), ("KABIR", "Oh. He isn't choosing two o'clock."), ("NAINA", "There is a subsidy for exactly one thing.")]
+    report = caught({"segments": [{"heading": "h", "turns": [{"speaker": s, "text": t} for s, t in lines]}]})
+    assert [line[3] for line in report.splitlines()] == ["2", "3", "4"]

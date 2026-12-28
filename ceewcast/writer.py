@@ -3,9 +3,10 @@ free daily allowance picks up where it stopped."""
 from __future__ import annotations
 
 import json
+import re
 
 from . import prompts as P
-from .grounding import Source
+from .grounding import Source, figures
 
 
 class NeedsReview(Exception):
@@ -43,14 +44,32 @@ def measure(script):
                    f"Kabir has {100 * kabir / max(1, words):.0f}% of the words (aim for 35 to 45).")
 
 
+def caught(script):
+    """Lines that break the show's rules in ways code can see."""
+    out = []
+    for i, t in enumerate(turns_of(script), 1):
+        spoken = re.sub(r"<[^>]*>|\|[^|]*\|", "", t["text"]).strip()
+        if m := P.BANNED.search(spoken):
+            out.append(f'- [{i}] says "{m.group()}"')
+        count = sum(value > 10 or value % 1 != 0 for _, value, _ in figures(spoken))
+        if count > 2:
+            out.append(f"- [{i}] has {count} figures in one turn")
+        if len(spoken.split()) > 70:
+            out.append(f"- [{i}] runs to {len(spoken.split())} words")
+        if t["speaker"] == P.HOSTS[1] and P.FEEDER.match(spoken):
+            out.append(f"- [{i}] is an empty question")
+    return "\n".join(out) or "(none)"
+
+
 class Writer:
     def __init__(self, llm, cfg, source_name, report, pdf, pages, folder):
         self.llm, self.cfg, self.source_name, self.report = llm, cfg, source_name, report
         self.pdf, self.pages, self.dir = pdf, pages, folder
         self.source = Source(pages)
 
-    def _ask(self, models, prompt, schema, **kw):
-        return self.llm.ask(self.cfg[models], P.EDITORIAL, prompt, schema, pdf=self.pdf, pages=self.pages, **kw)
+    def _ask(self, models, prompt, schema, report=True, **kw):
+        attached = {"pdf": self.pdf, "pages": self.pages} if report else {}
+        return self.llm.ask(self.cfg[models], P.EDITORIAL, prompt, schema, **attached, **kw)
 
     def plan(self):
         path = self.dir / "plan.json"
@@ -89,24 +108,37 @@ class Writer:
         previous = ""
         if n > 1:
             before = json.loads((self.dir / f"episode-{n - 1}.json").read_text(encoding="utf-8"))
-            previous = ("Previous episode, for continuity. Do not repeat its explanations, and do not open with a recap "
-                        "longer than one sentence:\n" + numbered(before))
+            previous = ("The previous episode, for continuity. Kabir remembers it. Do not explain its terms again or recap it, and do not reuse its jokes:\n" + numbered(before))
         ending = P.ENDING_LAST if n == len(eps) else P.ENDING_MID.format(next=eps[n]["question"])
-        prompt = P.WRITE.format(example=P.EXAMPLE, turn=ep.get("turn") or "(find one)",
-            n=n, total=len(eps), title=self.report.title, source=self.source_name, date=self.report.date,
+        story = {"n": n, "total": len(eps), "title": self.report.title, "source": self.source_name, "date": self.report.date,
+                 "ep_title": ep["title"], "previous": previous}
+        treatment = self._kept(f"episode-{n}.treatment.json", lambda: self._ask("writer_models", P.TREATMENT.format(
+            **story, question=ep["question"], hook=ep["hook"], turn=ep.get("turn") or "(find one)",
             outline="\n".join(f"{i}. {e['title']}: {e['question']}" for i, e in enumerate(eps, 1)),
-            ep_title=ep["title"], question=ep["question"], hook=ep["hook"],
-            evidence="\n".join(f"- [{e['kind']}{', core' if e['core'] else ''}] {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in items),
-            terms="\n".join(f"- {t['term']}: {t['gloss']}" for t in plan["terms"]),
-            previous=previous, low=low, high=high, ending=ending)
-        script = self._ask("writer_models", prompt, P.SCRIPT_SCHEMA, temperature=0.9)
+            evidence="\n".join(f"- [{e['kind']}{', core' if e['core'] else ''}] {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in items)),
+            P.TREATMENT_SCHEMA, temperature=0.9))
+        # Writing without the report in view stops the script from sounding like it.
+        script = self._kept(f"episode-{n}.draft.json", lambda: self._ask("writer_models", P.WRITE.format(
+            **story, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), low=low, high=high, ending=ending, example=P.EXAMPLE,
+            terms="\n".join(f"- {t['term']}: {t['gloss']}" for t in plan["terms"])), P.SCRIPT_SCHEMA, report=False, temperature=1.0))
         words, metrics = measure(script)
+        if words >= low * 0.6:
+            # A second pass with one job, which is to make it sound like two people talking.
+            polished = self._ask("writer_models", P.POLISH.format(metrics=metrics, caught=caught(script), low=low, high=high, example=P.EXAMPLE,
+                                 script=numbered(script)), P.SCRIPT_SCHEMA, report=False, temperature=1.0)
+            script = polished if measure(polished)[0] >= words * 0.7 else script
+        for name in ("treatment", "draft"):
+            (self.dir / f"episode-{n}.{name}.json").unlink()
         if words < low * 0.6:
             raise NeedsReview(f"episode {n} came back at only {words} words")
-        # A second pass with one job, which is to make it sound like two people talking.
-        polished = self._ask("writer_models", P.POLISH.format(metrics=metrics, low=low, high=high, example=P.EXAMPLE, script=numbered(script)),
-                             P.SCRIPT_SCHEMA, temperature=1.0)
-        return polished if measure(polished)[0] >= words * 0.7 else script
+        return script
+
+    def _kept(self, name, make):
+        """Saves each step, so a busy spell between two of them costs nothing."""
+        path = self.dir / name
+        if not path.exists():
+            save(path, make())
+        return json.loads(path.read_text(encoding="utf-8"))
 
     def _figures(self, script, confirmed=()):
         """(turn number, problem) for each figure not found in the report's own text."""
