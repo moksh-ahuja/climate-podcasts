@@ -1,0 +1,176 @@
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from ceewcast import __main__ as app
+from ceewcast import publish
+from ceewcast.llm import Gemini, QuotaExhausted
+from ceewcast.writer import NeedsReview, Writer, caught
+
+PAGES = ["Meters installed: 79 million. " * 20, "Efficiency rose 11 percentage points. " * 20]
+CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1}
+
+
+class Report:
+    title, kind, date = "Smart meters", "report", "2026-12"
+
+
+def plan(n=2):
+    return {"thesis": "t", "short_title": "Meters", "terms": [], "evidence": [{"id": "e1", "kind": "finding", "statement": "79 million", "pages": [1], "core": True},
+                                                      {"id": "lost", "kind": "finding", "statement": "11", "pages": [2], "core": True}],
+            "episodes": [{"title": f"T{i}", "question": "Q", "hook": "H", "evidence_ids": ["e1"]} for i in range(n)]}
+
+
+def script(text):
+    return {"summary": "s", "segments": [{"heading": "h", "turns": [{"speaker": "NAINA", "text": text + " word" * 30, "pages": [1]}]}]}
+
+
+class FakeLLM:
+    def __init__(self, *answers):
+        self.answers, self.prompts = list(answers), []
+
+    def ask(self, models, system, prompt, schema, **kw):
+        if prompt.lstrip().startswith("Design episode"):
+            return {"opening": "o"}
+        if prompt.startswith("You are the producer"):
+            return {"segments": []}         # too short, so the draft is kept
+        self.prompts.append(prompt)
+        a = self.answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+
+OK = {"issues": [], "confirmed": []}
+
+
+def writer(llm, tmp_path):
+    return Writer(llm, CFG, "CEEW", Report, Path("x.pdf"), PAGES, tmp_path)
+
+
+def test_wrong_figure_is_repaired_and_resume_costs_nothing(tmp_path):
+    llm = FakeLLM(plan(1), script("There are 97 million meters."), OK, {"turns": [{"turn": 1, "text": "There are 79 million meters.", "pages": [1]}]}, OK)
+    w = writer(llm, tmp_path)
+    p = w.plan()
+    assert "lost" in p["episodes"][-1]["evidence_ids"]
+    s = w.episode(p, 1)
+    assert s["checked"] and "79 million" in s["segments"][0]["turns"][0]["text"]
+    assert "97 does not appear" in llm.prompts[2]
+    again = writer(FakeLLM(), tmp_path)
+    assert again.episode(again.plan(), 1)["checked"]
+
+
+def test_unsupported_figure_is_never_passed(tmp_path):
+    bad = {"turns": [{"turn": 1, "text": "There are 98 million meters.", "pages": [1]}]}
+    w = writer(FakeLLM(plan(1), script("There are 97 million meters."), OK, bad, OK), tmp_path)
+    with pytest.raises(NeedsReview):
+        w.episode(w.plan(), 1)
+
+
+def test_figure_read_from_a_chart_needs_the_checker(tmp_path):
+    ok = {"issues": [], "confirmed": [{"turn": 1, "figure": "97", "page": 2}]}
+    w = writer(FakeLLM(plan(1), script("There are 97 million meters."), ok), tmp_path)
+    assert w.episode(w.plan(), 1)["checked"]
+
+
+class Reply:
+    def __init__(self, code, body):
+        self.status_code, self.text, self.ok = code, json.dumps(body), code == 200
+        self.json = lambda: body
+
+
+def test_daily_quota_moves_to_next_model_then_stops():
+    g = Gemini("k", sleep=lambda s: None)
+    day = Reply(429, {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"})
+    good = Reply(200, {"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}]})
+    seen = []
+    g.http.post = lambda url, **kw: (seen.append(url), good if "two" in url else day)[1]
+    assert g.ask(["one", "two"], "", "", {}) == {"a": 1}
+    assert g.ask(["one", "two"], "", "", {}) == {"a": 1} and sum("one" in u for u in seen) == 1
+    with pytest.raises(QuotaExhausted):
+        g.ask(["one"], "", "", {})
+
+
+def test_new_reports_jump_the_queue():
+    state = {"reports": {}}
+    assert app.update_queue(state, {"b": "u", "a": "u"}) == []
+    assert app.update_queue(state, {"new": "u", "b": "u", "a": "u"}) == ["new"]
+    assert app.next_up(state, {"backlog": True}) == ["new", "b", "a"]
+    assert app.next_up(state, {"backlog": False}) == ["new"]
+
+
+class FakeSource:
+    name = "CEEW"
+
+    def resolve(self, key, url):
+        return app.Report(key, url, "Smart meters", "Report", "2026-12", "http://x/a.pdf")
+
+    def download(self, report, path):
+        path.write_bytes(b"%PDF")
+
+
+class FakeReleases:
+    def __init__(self):
+        self.up = []
+
+    def upload(self, tag, title, notes, path):
+        self.up.append(path.name)
+        return f"https://x/{path.name}"
+
+
+CC = "This work is licenced under the Creative Commons Attribution Noncommercial 4.0 licence. "
+
+
+def setup(tmp_path, monkeypatch, pages=None):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(app, "page_texts", lambda p: pages or [CC + PAGES[0], PAGES[1]])
+    monkeypatch.setattr(app.audio, "narrate", lambda s, v, a, wav, llm, closing: (wav.write_bytes(b""), [(0, "h"), (9, "i")])[1])
+    monkeypatch.setattr(app.audio, "mp3", lambda w, out, t, s: (out.write_bytes(b"abc"), 60.0)[1])
+    cfg = {"types": ["report"], "backlog": True, "backlog_since_year": 2024, "script": CFG, "voice": {}, "max_reports_per_run": 1,
+           "minutes_per_run": 9, "show": {"title": "Show & Tell", "author": "a", "email": "", "description": "d"}}
+    return cfg, {"reports": {"k": {"url": "http://x/k", "seen": "2026-12-22", "queue": "backlog", "status": "queued", "order": 0}}}
+
+
+def test_interrupted_report_publishes_nothing_then_resumes(tmp_path, monkeypatch):
+    cfg, state = setup(tmp_path, monkeypatch)
+    good, rel = script("There are 79 million meters."), FakeReleases()
+    assert app.run(cfg, state, FakeSource(), FakeLLM(plan(2), good, OK, QuotaExhausted()), rel, ["k"]) == 0
+    assert state["reports"]["k"]["status"] == "queued" and rel.up == []
+    app.run(cfg, state, FakeSource(), FakeLLM(good, OK), rel, ["k"])
+    assert state["reports"]["k"]["status"] == "published" and rel.up == ["k-1.mp3", "k-2.mp3"]
+    xml = publish.feed(cfg["show"], "https://o.github.io/r", app.published(state))
+    items = ET.fromstring(xml).findall("channel/item")
+    assert items[-1].findtext("title").startswith("Meters 1/2: ") and items[0].find("enclosure").get("length") == "3"
+    assert "AI-generated" in items[0].findtext("description")
+
+
+def test_bad_script_is_retried_and_never_published(tmp_path, monkeypatch):
+    cfg, state = setup(tmp_path, monkeypatch)
+    bad, rel = script("There are 97 million meters."), FakeReleases()
+    llm = FakeLLM(plan(1), bad, OK, {"turns": []}, OK)
+    assert app.run(cfg, state, FakeSource(), llm, rel, ["k"]) == 0
+    entry = state["reports"]["k"]
+    assert entry["status"] == "queued" and entry["attempts"] == 1 and rel.up == [] and app.next_up(state, cfg) == []
+    entry["tried"] = "2026-01-01"
+    assert app.next_up(state, cfg) == ["k"]
+
+
+def test_report_without_an_open_licence_is_left_out(tmp_path, monkeypatch):
+    cfg, state = setup(tmp_path, monkeypatch, PAGES)
+    app.run(cfg, state, FakeSource(), FakeLLM(), FakeReleases(), ["k"])
+    assert state["reports"]["k"]["reason"].startswith("no licence")
+
+
+def test_licence_wording():
+    ok = publish.licence_allows_adaptation
+    assert ok(["Creative Commons Attribution- Non\x02commercial 4.0"]) and ok(["under CC BY-NC 4.0"])
+    assert not ok(["All rights reserved"]) and not ok(["Creative Commons Attribution-NonCommercial-NoDerivatives 4.0"]) and not ok(["CC BY-NC-ND 4.0"])
+
+
+def test_robotic_lines_are_caught():
+    lines = [("KABIR", "And the financial impact? What did they find?"), ("KABIR", "Which three?"), ("NAINA", "Exactly. It was massive."),
+             ("NAINA", "It went from 9.7% to 23.7% in 2024."), ("KABIR", "Oh. He isn't choosing two o'clock."), ("NAINA", "There is a subsidy for exactly one thing.")]
+    report = caught({"segments": [{"heading": "h", "turns": [{"speaker": s, "text": t} for s, t in lines]}]})
+    assert [line[3] for line in report.splitlines()] == ["2", "3", "4"]

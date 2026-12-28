@@ -1,0 +1,131 @@
+"""Gemini over plain HTTPS, built around the free tier's small daily allowance."""
+from __future__ import annotations
+
+import json
+import re
+import time
+
+import requests
+
+BASE = "https://generativelanguage.googleapis.com"
+MAX_PDF = 48 * 1024 * 1024
+
+
+class QuotaExhausted(Exception):
+    """Every model's free allowance is used up for today. Carry on tomorrow."""
+
+
+class LLMError(Exception):
+    pass
+
+
+class Busy(LLMError):
+    """Google's free models are overloaded. Nothing is wrong with the report, so try again later."""
+
+
+class KeyRefused(LLMError):
+    """The Gemini key itself is the problem, so no report can work until it is replaced."""
+
+
+class Gemini:
+    def __init__(self, key, sleep=time.sleep):
+        self.http = requests.Session()
+        self.http.headers["x-goog-api-key"] = key
+        self.sleep = sleep
+        self.spent = set()
+        self.uploads = {}
+
+    def upload(self, path):
+        """Uploads a PDF once per run. Google keeps it for 48 hours."""
+        if path in self.uploads:
+            return self.uploads[path]
+        data = path.read_bytes()
+        if len(data) > MAX_PDF:
+            return None
+        start = self.http.post(f"{BASE}/upload/v1beta/files", timeout=60, json={"file": {"display_name": "report"}},
+                               headers={"X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
+                                        "X-Goog-Upload-Header-Content-Length": str(len(data)),
+                                        "X-Goog-Upload-Header-Content-Type": "application/pdf"})
+        self._ok(start)
+        done = self.http.post(start.headers["X-Goog-Upload-URL"], data=data, timeout=600,
+                              headers={"X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize"})
+        self._ok(done)
+        info = done.json()["file"]
+        for _ in range(60):
+            if info.get("state") != "PROCESSING":
+                break
+            self.sleep(5)
+            r = self.http.get(f"{BASE}/v1beta/{info['name']}", timeout=60)
+            self._ok(r)
+            info = r.json()
+        if info.get("state") != "ACTIVE":
+            raise LLMError(f"Google could not process the PDF (state {info.get('state')})")
+        self.uploads[path] = info["uri"]
+        return info["uri"]
+
+    @staticmethod
+    def _ok(r):
+        if r.status_code in (401, 403) or "API_KEY_INVALID" in r.text:
+            raise KeyRefused(f"Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({r.text[:200]})")
+        if not r.ok:
+            raise LLMError(f"Gemini returned {r.status_code}: {r.text[:500]}")
+
+    def ask(self, models, system, prompt, schema, pdf=None, pages=None, temperature=None):
+        """Returns parsed JSON matching schema."""
+        parts = []
+        if pdf is not None:
+            uri = self.upload(pdf)
+            if uri:
+                parts.append({"file_data": {"mime_type": "application/pdf", "file_uri": uri}})
+            else:
+                parts.append({"text": "\n\n".join(f"[PDF page {i}]\n{t}" for i, t in enumerate(pages, 1))})
+        parts.append({"text": prompt})
+        body = {"system_instruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": parts}],
+                "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                                     "maxOutputTokens": 60000}}
+        if temperature is not None:
+            body["generationConfig"]["temperature"] = temperature
+        return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
+
+    def send(self, models, body, read):
+        """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
+        last = None
+        for model in models:
+            if model in self.spent:
+                continue
+            for attempt in range(4):
+                started = time.monotonic()
+                try:
+                    r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=600)
+                except requests.RequestException as e:
+                    print(f"  {model}: {type(e).__name__} after {time.monotonic() - started:.0f} s", flush=True)
+                    last = Busy(f"{model}: {type(e).__name__}")
+                    self.sleep(20 * (attempt + 1))
+                    continue
+                print(f"  {model}: {r.status_code} after {time.monotonic() - started:.0f} s", flush=True)
+                if r.status_code == 429:
+                    m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
+                    if re.search("PerDay|per day", r.text) or (m and int(m.group(1)) > 600):
+                        self.spent.add(model)
+                        break
+                    self.sleep(min(int(m.group(1)) + 2 if m else 30 * (attempt + 1), 120))
+                    last = Busy(f"{model}: rate limited")
+                    continue
+                if r.status_code == 404:
+                    last = last or LLMError(f"{model} is not available to this key")
+                    break
+                if r.status_code >= 500:
+                    last = Busy(f"{model} returned {r.status_code}")
+                    if attempt:            # refused requests seem to use up the daily allowance too, so do not insist
+                        break
+                    self.sleep(15)
+                    continue
+                self._ok(r)
+                try:
+                    cand = r.json()["candidates"][0]
+                    return read(cand["content"]["parts"])
+                except (KeyError, IndexError, ValueError) as e:
+                    last = LLMError(f"{model} sent an unusable answer ({type(e).__name__})")
+        if all(m in self.spent for m in models):
+            raise QuotaExhausted
+        raise last or QuotaExhausted()
