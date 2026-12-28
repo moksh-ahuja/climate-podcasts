@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 from . import audio, publish
-from .llm import Gemini, KeyRefused, QuotaExhausted
+from .llm import Busy, Gemini, KeyRefused, QuotaExhausted
 from .pdf import page_texts
 from .sources import SOURCES, Report
 from .writer import NeedsReview, Writer, save, turns_of
@@ -132,6 +132,9 @@ def run(cfg, state, source, llm, releases, only=None):
             made += make(key, entry, source, cfg, llm, releases, state)
         except QuotaExhausted:
             summary("Gemini's free allowance is used up for today. The next run carries on from here.")
+            break
+        except Busy as e:
+            summary(f"Google's free models are overloaded ({e}). The next run carries on from here.")
             break
         except KeyRefused:
             save(STATE, state)

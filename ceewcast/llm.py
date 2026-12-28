@@ -19,6 +19,10 @@ class LLMError(Exception):
     pass
 
 
+class Busy(LLMError):
+    """Google's free models are overloaded. Nothing is wrong with the report, so try again later."""
+
+
 class KeyRefused(LLMError):
     """The Gemini key itself is the problem, so no report can work until it is replaced."""
 
@@ -86,7 +90,7 @@ class Gemini:
     def send(self, models, body, read):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
         last = None
-        for model in models:
+        for model in models * 2:           # a second round, in case the first met a busy spell
             if model in self.spent:
                 continue
             for attempt in range(4):
@@ -95,7 +99,7 @@ class Gemini:
                     r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=600)
                 except requests.RequestException as e:
                     print(f"  {model}: {type(e).__name__} after {time.monotonic() - started:.0f} s", flush=True)
-                    last = LLMError(f"{model}: {type(e).__name__}")
+                    last = Busy(f"{model}: {type(e).__name__}")
                     self.sleep(20 * (attempt + 1))
                     continue
                 print(f"  {model}: {r.status_code} after {time.monotonic() - started:.0f} s", flush=True)
@@ -105,14 +109,16 @@ class Gemini:
                         break
                     m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
                     self.sleep(min(int(m.group(1)) + 2 if m else 30 * (attempt + 1), 120))
-                    last = LLMError(f"{model}: rate limited")
+                    last = Busy(f"{model}: rate limited")
                     continue
                 if r.status_code == 404:
-                    last = LLMError(f"{model} is not available to this key")
+                    last = last or LLMError(f"{model} is not available to this key")
                     break
                 if r.status_code >= 500:
-                    last = LLMError(f"{model} returned {r.status_code}")
-                    self.sleep(20 * (attempt + 1))
+                    last = Busy(f"{model} returned {r.status_code}")
+                    if attempt:            # overloaded models tend to stay so for a while; the next one may be free
+                        break
+                    self.sleep(15)
                     continue
                 self._ok(r)
                 try:
