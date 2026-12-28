@@ -1,0 +1,324 @@
+{
+ "thesis": "Analysis of 15-minute ABT meter data from 10 PM-KUSUM Component A solar plants in Madhya Pradesh reveals that annual plant performance varies drastically—ranging from 9.7% to 23.7% CUF—due to a combination of grid-side stress (chronic undervoltage reaching up to 76.7% of solar hours and grid downtime) and plant-level operational gaps (rodent damage, missing preventive maintenance, and lack of DC oversizing), with East discom developers suffering recoverable revenue losses of up to 19.8% compared to West and Central discoms.",
+ "short_title": "PM-KUSUM Rural Solar",
+ "evidence": [
+  {
+   "id": "ev_1",
+   "kind": "finding",
+   "statement": "Annual average capacity utilisation factor (CUF) across the 10 studied PM-KUSUM plants ranged from 9.7% to 23.7%.",
+   "pages": [
+    12,
+    17,
+    21
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_2",
+   "kind": "finding",
+   "statement": "Discom-level performance varied structurally rather than seasonally, with West discom plants achieving 12.0% to 25.1% monthly CUF and Central discom plants reaching 10.6% to 31.4%, consistently outperforming East discom plants at 5.1% to 24.6%.",
+   "pages": [
+    17,
+    21
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_3",
+   "kind": "method",
+   "statement": "The study deployed a Plant-Grid Interaction Diagnostic Tool analyzing 15-minute interval data from Class 0.2S ABT meters across 10 PM-KUSUM Component A plants in Madhya Pradesh from October 2023 to January 2026, complemented by field visits to 4 plants.",
+   "pages": [
+    8,
+    10,
+    18,
+    39
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_4",
+   "kind": "finding",
+   "statement": "Annual average total tripping across the 10 plants ranged from 2.2% to 11.3% of solar hours, corresponding to 89 to 417 lost generation hours in a year.",
+   "pages": [
+    12,
+    29
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_5",
+   "kind": "finding",
+   "statement": "East discom plants suffered an average annual tripping rate of 6.7% of solar hours (253 hours), nearly double Central discom's 3.7% (140 hours) and two-and-a-half times West discom's 2.6% (102 hours).",
+   "pages": [
+    29
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_6",
+   "kind": "method",
+   "statement": "Tripping events during solar generation hours were categorized into three distinct types: feeder tripping (grid downtime, POI voltage zero), plant tripping due to undervoltage (POI voltage below 0.8 p.u.), and plant tripping due to internal conditions (inverter faults, equipment failures).",
+   "pages": [
+    19
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_7",
+   "kind": "finding",
+   "statement": "Two distinct seasonal stress windows emerged for tripping: plant-driven internal tripping concentrated in winter (December–January) and feeder-driven tripping concentrated in the monsoon (June–September).",
+   "pages": [
+    12,
+    29
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_8",
+   "kind": "finding",
+   "statement": "Undervoltage violations were concentrated in the East discom, peaking at Plant 4 where low voltage affected up to 76.7% of solar hours during the monsoon and 56.0% to 71.8% during winter due to heavy agricultural Rabi season loading on long tail-end feeders.",
+   "pages": [
+    12,
+    26,
+    40
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_9",
+   "kind": "finding",
+   "statement": "Overvoltage violations were concentrated at Plant 10 in West discom, reaching up to 49.9% of solar hours in the monsoon due to its physical proximity to a 132/33 kV substation combined with light feeder loading during solar injection.",
+   "pages": [
+    12,
+    25,
+    26
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_10",
+   "kind": "finding",
+   "statement": "Grid availability during solar hours fell below 95% across multiple months at several plants, dropping as low as 74% at Plant 4 in December, compared to PPA requirements of approximately 98.5% to 98.7% availability.",
+   "pages": [
+    12,
+    34,
+    35
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_11",
+   "kind": "finding",
+   "statement": "Several East discom plants breached the PPA annual grid unavailability cap of 50 hours within a few months, with Plant 5 alone logging 45.0 hours of grid unavailability in June and 43.2 hours in July.",
+   "pages": [
+    34,
+    35
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_12",
+   "kind": "finding",
+   "statement": "Incremental income potential from eliminating tripping ranged from 1.5% of actual income (INR 0.67 lakh per MW) at Plant 9 in West discom to 19.8% (INR 4.96 lakh per MW) at Plant 2 in East discom.",
+   "pages": [
+    12,
+    33,
+    34
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_13",
+   "kind": "finding",
+   "statement": "Recoverable generation from zero-tripping scenarios represented potential CUF gains ranging from 0.25 percentage points at Plant 9 to 1.87 percentage points at Plant 2.",
+   "pages": [
+    12,
+    33,
+    34
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_14",
+   "kind": "finding",
+   "statement": "Plants with 20% DC oversizing (2.4 MW DC paired with 2.0 MW AC rated capacity, at Plants 7, 8, and 10) consistently sustained higher CUF across all seasons, whereas Plant 2 was 4% undersized (0.96 MW DC for a 1.0 MW rating) due to incomplete project execution.",
+   "pages": [
+    29,
+    36,
+    41
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_15",
+   "kind": "finding",
+   "statement": "Monthly average power factor across all 10 plants stayed consistently between 0.96 and 0.99 during solar hours, indicating operation in unity power factor mode without active grid reactive power support.",
+   "pages": [
+    20,
+    27
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_16",
+   "kind": "finding",
+   "statement": "Grid frequency at interconnection points remained tightly bounded between 49.7 Hz and 50.3 Hz across all months and seasons.",
+   "pages": [
+    26,
+    33
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_17",
+   "kind": "finding",
+   "statement": "Field visits revealed plant-side tripping causes including moisture ingress into panels, inverter fan blockages, and rodent damage to cables, while feeder-side tripping was driven by illegal tapping, jumper disconnections, and fallen tree branches during monsoon winds.",
+   "pages": [
+    12,
+    39,
+    40
+   ],
+   "core": true
+  },
+  {
+   "id": "ev_18",
+   "kind": "finding",
+   "statement": "Plant owners who did not switch off plant transformers during non-solar hours incurred monthly reactive power charges of INR 20,000 to INR 25,000, compared to INR 4,000 to INR 5,000 for owners who switched them off.",
+   "pages": [
+    13,
+    40,
+    43
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_19",
+   "kind": "finding",
+   "statement": "Capacitor banks were non-functional in one out of four visited substations, and across all visited substations were operated only during the Rabi agricultural season despite year-round undervoltage at tail-end sites.",
+   "pages": [
+    40,
+    42
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_20",
+   "kind": "recommendation",
+   "statement": "Discoms should institutionalize monthly data collection and annual analysis of ABT meter data using structured diagnostic tools to identify underperforming plants and differentiate grid-side from plant-side faults.",
+   "pages": [
+    13,
+    42,
+    43
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_21",
+   "kind": "recommendation",
+   "statement": "Discoms should strictly enforce grid availability compensation provisions and mandate minimum CUF thresholds in PPAs to ensure mutual contractual accountability.",
+   "pages": [
+    13,
+    42,
+    44
+   ],
+   "core": false
+  },
+  {
+   "id": "ev_22",
+   "kind": "recommendation",
+   "statement": "Policymakers and discoms should target voltage support investments to chronic tail-end substations, mandate pre-commissioning quality checks, and encourage 20% DC oversizing in standard plant design.",
+   "pages": [
+    14,
+    42,
+    43
+   ],
+   "core": false
+  }
+ ],
+ "terms": [
+  {
+   "term": "ABT meter",
+   "gloss": "Availability-based tariff meter recording active, reactive energy, voltage, and frequency at 15-minute intervals.",
+   "say_as": "A B T meter"
+  },
+  {
+   "term": "CUF",
+   "gloss": "Capacity utilisation factor measuring actual energy generated against theoretical maximum output at full capacity.",
+   "say_as": "C U F"
+  },
+  {
+   "term": "p.u.",
+   "gloss": "Per-unit system expressing electrical quantities as fractions of a standard reference base value.",
+   "say_as": "per unit"
+  },
+  {
+   "term": "PM-KUSUM",
+   "gloss": "Government scheme for solarising agricultural feeders and installing decentralized solar power plants.",
+   "say_as": "P M KUSUM"
+  },
+  {
+   "term": "discom",
+   "gloss": "State-owned or private electricity distribution company operating the regional distribution network.",
+   "say_as": "discom"
+  },
+  {
+   "term": "DC oversizing",
+   "gloss": "Installing higher solar panel DC capacity relative to the inverter's rated AC output capacity.",
+   "say_as": "D C oversizing"
+  },
+  {
+   "term": "POI",
+   "gloss": "Point of interconnection where the solar plant connects to the distribution substation mains.",
+   "say_as": "P O I"
+  }
+ ],
+ "episodes": [
+  {
+   "title": "PM-KUSUM Rural Solar: The Missing Megawatts in Madhya Pradesh",
+   "question": "Why do identical 1-megawatt solar plants connected to rural distribution grids produce radically different amounts of electricity?",
+   "hook": "Across Madhya Pradesh, rural solar plants built under the exact same national scheme report annual capacity utilisation factors ranging from a dismal 9.7% to a stellar 23.7%.",
+   "turn": "Granular 15-minute meter data reveals that poor plant output is rarely caused by weak sunlight or dirty panels, but by severe grid undervoltage during winter farming hours forcing plant inverters offline.",
+   "evidence_ids": [
+    "ev_1",
+    "ev_2",
+    "ev_3",
+    "ev_4",
+    "ev_6",
+    "ev_8",
+    "ev_17"
+   ]
+  },
+  {
+   "title": "PM-KUSUM Rural Solar: Why Rural Inverters Keep Shutting Down",
+   "question": "Is the distribution grid shutting down rural solar plants, or are plant operators failing to keep their own equipment running?",
+   "hook": "In one distribution discom area, an underperforming 1-megawatt solar plant lost nearly 20% of its potential annual revenue directly to recurring tripping events.",
+   "turn": "While winter tripping is predominantly driven by internal inverter faults and rodent damage to cables, monsoon tripping is driven by trees falling on feeder lines.",
+   "evidence_ids": [
+    "ev_5",
+    "ev_6",
+    "ev_7",
+    "ev_10",
+    "ev_12",
+    "ev_13",
+    "ev_17"
+   ]
+  },
+  {
+   "title": "PM-KUSUM Rural Solar: Hidden Grid Penalties and the 20% Oversizing Fix",
+   "question": "What practical engineering choices and contract rules can protect rural solar developers from crippling revenue losses?",
+   "hook": "Solar developers leaving plant transformers energized overnight are getting hit with monthly reactive power bills of up to INR 25,000 for zero solar generation.",
+   "turn": "Plants that added 20% extra solar panel capacity on the DC side sustained consistently higher generation without triggering grid penalties or overloading equipment.",
+   "evidence_ids": [
+    "ev_9",
+    "ev_11",
+    "ev_14",
+    "ev_15",
+    "ev_18",
+    "ev_19",
+    "ev_20",
+    "ev_21",
+    "ev_22"
+   ]
+  }
+ ]
+}
