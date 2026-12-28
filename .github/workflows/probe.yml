@@ -1,0 +1,30 @@
+name: Probe
+on:
+  push:
+    branches: [lab]
+    paths: ["lab/probe.py"]
+permissions:
+  contents: write
+concurrency:
+  group: probe
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pyyaml pypdfium2 beautifulsoup4 numpy pillow soundfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          git config user.name "podcast-bot"
+          git config user.email "podcast-bot@users.noreply.github.com"
+          save() { git add -A lab; git diff --cached --quiet || git commit -qm "$1"; git pull -q --rebase && git push -q; }
+          python -u lab/probe.py > lab/probe.txt 2>&1 &
+          while kill -0 $! 2>/dev/null; do sleep 20; save "Probe progress" || true; done
+          date >> lab/probe.txt; save "Probe results"

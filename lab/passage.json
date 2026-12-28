@@ -1,0 +1,159 @@
+{
+ "segments": [
+  {
+   "heading": "Two bad Decembers",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "There's a solar plant in Madhya Pradesh, in a district called Panna. And last December, for more than a quarter of its daylight hours, it made nothing. Zero.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "In December. So, fog?",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "amused",
+     "text": "That would be the kind answer. No. The sun was fine.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "Okay, then something broke.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "Nothing broke. The panels were fine, the inverters were fine. They switched themselves off.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "suspicious",
+     "text": "<short pause> They switched themselves off. Why would a plant do that?",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "Because of the wire it was plugged into. An inverter is always listening to the grid's voltage, |mm| and if that sags too low, below 0.8 per unit, so below 80% of what it's supposed to be, it lets go. It's designed to.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "So it's protecting itself.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "It's protecting itself. And it did that for 13.1% of the plant's solar hours that month.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "Hang on. You said more than a quarter.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "I did. Because for another 12.7%, there was no grid at all. The feeder was just dead.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "laughing, a little appalled",
+     "text": "<laugh> So half the time the line is too weak, and the other half there's no line.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "Of the hours it lost, yes, roughly. And the owner can't do a thing about either one.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "But he's the one not getting paid.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "slower",
+     "text": "He's the one not getting paid. So hold on to Panna, because now I'm going to give you its neighbour. Same state, same power company, same month. A plant in Damoh, and this one's worse. It lost 35.7% of its solar hours.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "confident",
+     "text": "Well, same grid. So, same problem.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "That's what anyone would think if all you had was the total.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "Oh no. It's not the grid.",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "It's not the grid. 31.1%, so nearly all of it, was the plant itself. Internal faults.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "thinking it through",
+     "text": "So you've got two plants, side by side on a chart, both looking terrible. And if I'm the guy who has to fix this, and I send the same crew to both...",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "",
+     "text": "You've wasted one trip. And you don't know which one.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "Unless somebody can tell them apart from the outside. Can they?",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "pleased",
+     "text": "<breath> So that is what this report is really about. It's from CEEW, the Council on Energy, Environment and Water. They took 10 of these plants, all built under the same scheme, PM-KUSUM, and they worked out how to tell. And the thing they used was already sitting there, on every single one.",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "style": "",
+     "text": "Already there? What is it?",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "style": "dry",
+     "text": "The electricity meter.",
+     "pages": []
+    }
+   ]
+  }
+ ]
+}
