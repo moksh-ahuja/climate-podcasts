@@ -24,7 +24,8 @@ jobs:
       - run: |
           git config user.name "podcast-bot"
           git config user.email "podcast-bot@users.noreply.github.com"
-          save() { git add -A lab; git diff --cached --quiet || git commit -qm "$1"; git pull -q --rebase && git push -q; }
+          save() { git add -A lab; git diff --cached --quiet || git commit -qm "$1"; git pull -q --rebase --autostash && git push -q; }
           python -u lab/run.py > lab/log.txt 2>&1 &
-          while kill -0 $! 2>/dev/null; do sleep 45; save "Lab progress" || true; done
+          pid=$!
+          while kill -0 $pid 2>/dev/null; do sleep 40; save "Lab progress" || echo "could not save"; done
           date >> lab/log.txt; save "Lab results"

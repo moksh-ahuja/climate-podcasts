@@ -30,7 +30,8 @@ AMOUNT = r"\d[\d,]*(?:\.\d+)?(?:\s+to\s+\d[\d,]*(?:\.\d+)?)?(?:\s+(?:lakh crore|
 
 def speakable(text, say_as=None):
     t = text.replace("’", "'").replace("“", '"').replace("”", '"').replace("\u00a0", " ")
-    say = {**SAY, **(say_as or {})}
+    # Respellings such as "RAH-bee" would otherwise be spelled out as acronyms. The list above knows better than the model.
+    say = {**{k: re.sub(r"[A-Z]{2,}", lambda m: m.group().title(), v) for k, v in (say_as or {}).items()}, **SAY}
     for written in sorted(say, key=len, reverse=True):
         t = re.sub(rf"(?<![\w-]){re.escape(written)}(?![\w])", say[written], t)
     t = re.sub(r"\b((?:19|20)\d\d)\s*[–—-]\s*(\d\d)\b(?!\d)", r"\1 to \2", t)       # 2023-24

@@ -20,8 +20,8 @@ script:
 
 voice:
   # Google's Indian English voices. The full list is at GET /v1beta/voices?region_code=IN
-  NAINA: en-in-podcaster-11
-  KABIR: en-in-podcaster-7
+  NAINA: en-in-podcaster-4
+  KABIR: en-in-podcaster-3
   # Each has its own free daily allowance. An episode is voiced by one model from start to finish.
   models: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
   listener: [gemini-transcribe-1, gemini-3.5-transcribe]     # hears each part back, to catch skipped or garbled lines

@@ -41,3 +41,8 @@ def test_figures_are_traced(text, missing, unit, pages):
 ])
 def test_speech(text, spoken):
     assert speakable(text) == spoken
+
+
+def test_respellings_are_not_spelled_out():
+    say = {"rabi": "RAH-bee", "PM-KUSUM": "P M KOO-soom", "CUF": "C U F"}
+    assert speakable("The rabi CUF under PM-KUSUM", say) == "The Rah-bee C U F under P M Koosum"
