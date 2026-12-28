@@ -14,10 +14,9 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Nine point seven percent against nearly twenty-four? Aren't both of those small rural solar plants built under PM-KUSUM Component A?",
+     "text": "9.7% against nearly 24%? Aren't both of those small rural solar plants built under PM-KUSUM Component A?",
      "style": "surprised",
      "pages": [
-      15,
       17
      ]
     },
@@ -69,19 +68,20 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Those high-precision billing meters recording data every fifteen minutes?",
+     "text": "Those high-precision billing meters recording data every 15 minutes?",
      "style": "confirming",
      "pages": [
-      8,
+      10,
+      11,
       18
      ]
     },
     {
      "speaker": "NAINA",
-     "text": "Every single fifteen minutes. Active energy, reactive energy, phase voltage, line current, frequency. And when they analysed that data, a massive structural divide popped up.",
+     "text": "Every single 15 minutes. Active energy, reactive energy, phase voltage, line current, frequency. And when they analysed that data, a massive structural divide popped up.",
      "style": "",
      "pages": [
-      8,
+      11,
       18
      ]
     },
@@ -249,7 +249,8 @@
      "text": "Right. Central Electricity Authority standard rules tag undervoltage below 0.91 per-unit. But if it sags all the way down past 0.8, the inverter trips to protect its internal circuitry.",
      "style": "",
      "pages": [
-      19
+      19,
+      22
      ]
     },
     {
@@ -272,7 +273,7 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Okay, twenty percent of the overall day sounds bad enough.",
+     "text": "Okay, 20% of the overall day sounds bad enough.",
      "style": "",
      "pages": [
       23,
@@ -309,10 +310,10 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Seventy-one percent of solar hours under voltage stress? In peak winter?",
+     "text": "71% of solar hours under voltage stress? In peak winter?",
      "style": "shocked",
      "pages": [
-      25,
+      12,
       26
      ]
     },
@@ -557,13 +558,11 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Four hundred and seventeen hours of lost generation in a year? What does that translate to in actual money?",
+     "text": "417 hours of lost generation in a year? What does that translate to in actual money?",
      "style": "focusing on money",
      "pages": [
       12,
-      26,
-      33,
-      34
+      29
      ]
     },
     {
@@ -597,11 +596,11 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Twenty percent of annual revenue flushed down the drain? That is massive!",
+     "text": "20% of annual revenue flushed down the drain? That is massive!",
      "style": "shocked",
      "pages": [
       12,
-      26,
+      33,
       34
      ]
     },
@@ -637,9 +636,10 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Fifty hours per year allowance. How fast are plants blowing through that cap?",
+     "text": "50 hours per year allowance. How fast are plants blowing through that cap?",
      "style": "",
      "pages": [
+      12,
       34,
       35
      ]
@@ -719,6 +719,7 @@
      "text": "Now look at Plant 2 in Damoh—the one stuck at 9.7% annual CUF. The meter data showed 4% DC undersizing: 0.96 megawatt DC installed for a 1.0 megawatt AC rating.",
      "style": "",
      "pages": [
+      12,
       29,
       36
      ]
