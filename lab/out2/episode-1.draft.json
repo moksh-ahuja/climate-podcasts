@@ -1,0 +1,499 @@
+{
+ "summary": "In Madhya Pradesh, decentralized solar plants built under PM-KUSUM show wild differences in power generation despite following identical national guidelines. By analysing granular 15-minute grid meter data across ten rural substations, CEEW researchers uncover how local grid instability, winter agricultural pumping loads, and incomplete physical installations leave megawatts of clean energy stranded.",
+ "segments": [
+  {
+   "heading": "The Discom Performance Gap",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Plant 2 in Damoh district ran at an annual capacity utilisation factor of just 9.7% last year. Under the exact same PM-KUSUM guidelines, Plant 8 in Sehore hit 23.7%.",
+     "style": "calm, setting a puzzle",
+     "pages": [
+      12,
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, both are 1 megawatt plants?",
+     "style": "surprised",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Both are 1 megawatt plants under the exact same national scheme.",
+     "style": "",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Well, Damoh and Sehore aren't in the same spot. It's got to be cloudy days, dust on the panels, or someone just isn't washing them.",
+     "style": "confident",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's what you'd think. But the Council on Energy, Environment and Water tracked ten of these rural solar plants across Madhya Pradesh to see why performance is so uneven.",
+     "style": "",
+     "pages": [
+      10,
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And it's not the sun?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "If it were weather, you'd see all plants in a region rise and fall together across seasons. Instead, the gap stays wide all year based on who owns the power lines.",
+     "style": "dryly",
+     "pages": [
+      17,
+      21
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "The discoms?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The discoms. West discom plants achieve monthly CUFs between 12.0% and 25.1%. Central discom spans 10.6% to 31.4%. But East discom stays trapped down between 5.1% and 24.6%.",
+     "style": "",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So East discom is just getting lower solar output across the board.",
+     "style": "",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Consistently. That 9.7% annual CUF at Plant 2 is in East discom, while Plant 8 at 23.7% sits in Central discom.",
+     "style": "",
+     "pages": [
+      12,
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hold on. Is ten plants really enough to blame an entire distribution company? You're looking at ten substations in a massive state.",
+     "style": "skeptical",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Fair point. They represent specific feeder interconnections, not every transformer in MP. But how do you actually prove whether missing power is the plant's fault or the grid's fault?",
+     "style": "",
+     "pages": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Diagnosing Plant vs Grid Failures",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "You look at the monthly bill? Though I suppose a standard bill just gives you one total figure for the month. It can't tell you why generation dropped on a Tuesday afternoon.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Right. A net meter just gives you total kilowatt-hours. So CEEW didn't use utility billing totals. They pulled data directly from Class 0.2S ABT meters at the point of interconnection.",
+     "style": "",
+     "pages": [
+      8,
+      10
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "ABT meter?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Availability-based tariff meter. It logs active energy, reactive energy, voltage, current, power factor, and frequency every 15 minutes.",
+     "style": "slowly, precise",
+     "pages": [
+      8,
+      18
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Every 15 minutes. That is a lot of data points.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They built an automated diagnostic tool to process those 15-minute readings across all ten plants, covering October 2023 to January 2026.",
+     "style": "",
+     "pages": [
+      10,
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And what does the tool do when it sees zero power during daylight?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It checks grid voltage and frequency in that exact 15-minute window. If the grid was dead, it flags a feeder outage. If voltage collapsed, it flags grid stress. If the grid was perfectly fine, it flags internal plant failure.",
+     "style": "",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So if the plant was broken, it can't hide behind a grid excuse.",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. Though cleaning the data was messy. Some plants were commissioned late, so data availability varied, and incomplete intervals had to be filtered out.",
+     "style": "",
+     "pages": [
+      10,
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, so once you clean all that 15-minute meter data, how much time are these plants actually losing to grid issues?",
+     "style": "",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "Tripping Hours and Lost Generation",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "I mean, how bad can grid tripping really be? A line trips, a breaker resets, you lose ten minutes. It can't dent your annual output that much.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Try 2.2% to 11.3% of all daylight solar hours lost to tripping every single year.",
+     "style": "",
+     "pages": [
+      12,
+      30
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<short pause> Up to 11%? Just sitting there off?",
+     "style": "surprised",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Across the studied plants, that is between 89 and 417 lost generation hours every year.",
+     "style": "",
+     "pages": [
+      30
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "417 hours of sun, completely wasted.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "And remember the discom gap? East discom averaged 6.7% annual tripping. That's 253 lost solar hours per year.",
+     "style": "",
+     "pages": [
+      29,
+      30
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "What about the others?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Central discom averaged 3.7%, or 140 hours. West discom was down at 2.6%, about 102 hours.",
+     "style": "",
+     "pages": [
+      29,
+      30
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So East discom plants trip almost three times as much as West discom plants.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Nearly double Central, and two-and-a-half times West discom.",
+     "style": "",
+     "pages": [
+      29
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, but wait. If a plant trips at 6:00 AM, it loses very little sun. If it trips at noon, it loses everything. Total tripping hours doesn't tell you the real money lost.",
+     "style": "thoughtful",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You're right, raw tripping hours don't weight for irradiance. But why are these lines tripping so constantly in the first place? Especially in East discom?",
+     "style": "",
+     "pages": [
+      12,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The Winter Agricultural Loading Trap",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "It has to be monsoon. Heavy rain, tree branches hitting lines, storm outages. That's when rural feeders drop.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You'd think so. The worst tripping doesn't happen in the monsoon. It happens in winter.",
+     "style": "amused",
+     "pages": [
+      25,
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Winter? Clear blue skies and the grid drops?",
+     "style": "puzzled",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Clear blue skies. It's the agricultural loading trap. Winter is the Rabi cropping season.",
+     "style": "",
+     "pages": [
+      25
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Pumps.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Thousands of heavy electric irrigation pumps turn on all at once on long rural feeders. At tail-end substations, like Plant 4, that massive demand drags the line voltage down.",
+     "style": "",
+     "pages": [
+      25,
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "How far down?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Below 0.8 per unit. Electrical engineers use per unit, or p.u., to measure voltage against the normal standard rating.",
+     "style": "",
+     "pages": [
+      19,
+      25
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So 0.8 p.u. means grid voltage fell by 20%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Right. And solar inverters are built with automatic protection shut-offs. When voltage drops below 0.8 p.u., the inverter trips offline to protect its electronics.",
+     "style": "",
+     "pages": [
+      19,
+      25
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So bright sun overhead, perfect generation weather, but the inverter locks itself out because the farmers are pumping.",
+     "style": "realising",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Look at Plant 4. In winter, between 56.0% and 71.8% of all daylight solar hours suffered severe undervoltage. In December alone, 13.1% of all solar hours tripped off specifically because of low voltage.",
+     "style": "",
+     "pages": [
+      25,
+      26,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Though, wait. Does every voltage drop force an instant trip? If it dips to 0.81 p.u., it stays on, right?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes, if it stays just above 0.8 p.u., it keeps running, but under severe grid stress. Now, meter data tells you voltage dipped. But what did the researchers find when they actually walked onto these plants?",
+     "style": "",
+     "pages": [
+      19,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Field Realities and Physical Plant Faults",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "If you have 15-minute ABT meter data, do you really need to drive out to the plant? The meter tells you if it tripped.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The meter only tells you what crossed the interconnection point. CEEW did three rounds of field visits across four plants, and found stuff no meter could ever capture.",
+     "style": "",
+     "pages": [
+      10,
+      32
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Like what?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Inverters clogged up because cooling fans failed or got blocked. Moisture seeping into junction boxes. Rodents chewing through communication and power cables.",
+     "style": "",
+     "pages": [
+      32,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<laugh> Rodents knocking out a megawatt plant.",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "And on the grid side, illegal physical tapping on feeders and disconnected jumpers creating unrecorded outages.",
+     "style": "",
+     "pages": [
+      36,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "What about Plant 2? The one in Damoh sitting at 9.7% annual CUF from our start?",
+     "style": "",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Plant 2 is the ultimate compounding disaster. It suffered implementation delays, so the developer only built 0.96 megawatts of panel capacity, even though it was contracted for 1.0 megawatt.",
+     "style": "",
+     "pages": [
+      12,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, it was physically undersized from day one?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It was never finished. So you take an incomplete, undersized plant, plug it into a unstable East discom feeder, and its CUF drops to single digits. It's not a lack of Damoh sunlight.",
+     "style": "",
+     "pages": [
+      12,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So field visits give you the qualitative context, even if four plants can't represent every single installation in Madhya Pradesh.",
+     "style": "thoughtful",
+     "pages": [
+      10
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Right. It gives you the human and physical story behind the raw meter data.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So if grid voltage stress is choking these plants, and plant owners are dealing with broken fans and rodent damage... who is actually losing money here? Is the distribution grid shutting down rural solar plants, or are plant operators failing to keep their own equipment running?",
+     "style": "intrigued",
+     "pages": []
+    }
+   ]
+  }
+ ]
+}
