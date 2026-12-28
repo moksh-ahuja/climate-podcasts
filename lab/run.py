@@ -1,22 +1,38 @@
-"""Checks what the key, the voices and CEEW's site allow from GitHub's machines."""
-import json, os
-import requests
-B = "https://generativelanguage.googleapis.com/v1beta"
-s = requests.Session()
-key = os.environ.get("GEMINI_API_KEY", "")
-print("key present:", bool(key))
-s.headers["x-goog-api-key"] = key
-r = s.get(f"{B}/models", params={"pageSize": 1000}, timeout=60)
-print("models", r.status_code)
-if r.ok:
-    print([m["name"][7:] for m in r.json()["models"] if any(w in m["name"] for w in ("flash", "tts", "transcribe"))])
-else:
-    print(r.text[:400])
-for q in ({"region_code": "IN", "page_size": 1000}, {"accent": "Indian", "page_size": 1000}):
-    r = s.get(f"{B}/voices", params=q, timeout=60)
-    print("voices", q, r.status_code, r.text[:300] if not r.ok else len(r.json().get("voices", [])))
-    if r.ok:
-        json.dump(r.json(), open(f"lab/voices-{'region' if 'region_code' in q else 'accent'}.json", "w"), indent=1, ensure_ascii=False)
-for u in ("https://www.ceew.in/sitemap.xml", "https://www.ceew.in/publications"):
-    r = requests.get(u, headers={"User-Agent": "Mozilla/5.0 (podcast feed builder)"}, timeout=60)
-    print(u, r.status_code, len(r.content))
+"""Writes one episode with the real pipeline and voices its opening."""
+import json, os, sys, traceback
+from pathlib import Path
+sys.path.insert(0, ".")
+import yaml
+from ceewcast import audio
+from ceewcast.llm import Gemini
+from ceewcast.pdf import page_texts
+from ceewcast.sources import SOURCES
+from ceewcast.writer import Writer, measure, numbered
+
+cfg = yaml.safe_load(open("config.yaml"))
+src = SOURCES["ceew"]()
+url = "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india"
+key = src.key(url)
+rep = src.resolve(key, url)
+out = Path("lab/out"); out.mkdir(exist_ok=True)
+pdf = Path("/tmp/r.pdf"); src.download(rep, pdf)
+llm = Gemini(os.environ["GEMINI_API_KEY"])
+w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
+plan = w.plan()
+print(json.dumps(plan["episodes"], indent=1))
+try:
+    script = w.episode(plan, 1)
+except Exception:
+    traceback.print_exc(); print("spent", llm.spent); raise
+print(measure(script)[1], "spent", llm.spent)
+(out / "episode-1.txt").write_text(numbered(script))
+say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
+print(say)
+first = {"segments": script["segments"][:1]}
+for name, n, k in (("a", "en-in-podcaster-11", "en-in-podcaster-7"), ("b", "en-in-podcaster-4", "en-in-podcaster-3")):
+    try:
+        wav = Path(f"/tmp/{name}.wav")
+        audio.narrate(first, {**cfg["voice"], "NAINA": n, "KABIR": k}, say, wav, llm)
+        print(name, audio.mp3(wav, out / f"{name}.mp3", "Sample", cfg["show"]["title"]))
+    except Exception:
+        traceback.print_exc()

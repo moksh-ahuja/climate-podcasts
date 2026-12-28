@@ -1,0 +1,37 @@
+# Everything you are likely to change lives here.
+source: ceew
+
+# Publication types to turn into podcasts. CEEW's own names, lower case.
+types: [report, issue brief, policy brief]
+# Older publications: process newest first. Set a year to stop there, or null for everything.
+backlog: true
+backlog_since_year: 2024
+max_reports_per_run: 2
+# Stop starting new work after this many minutes. GitHub does not charge for minutes in a public repository.
+minutes_per_run: 90
+
+script:
+  words_per_episode: [1900, 2500]     # about 12 to 16 minutes
+  max_episodes: 5
+  # Tried in order. Each has its own free daily allowance, so a used-up model falls through to the next.
+  writer_models: [gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-flash-latest]
+  checker_models: [gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3.8-flash, gemini-flash-latest]
+  max_repairs: 2
+
+voice:
+  # Google's Indian English voices. The full list is at GET /v1beta/voices?region_code=IN
+  NAINA: en-in-podcaster-11
+  KABIR: en-in-podcaster-7
+  # Each has its own free daily allowance. An episode is voiced by one model from start to finish.
+  models: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+  listener: [gemini-transcribe-1, gemini-3.5-transcribe]     # hears each part back, to catch skipped or garbled lines
+
+show:
+  title: Climate Reports, Unpacked
+  author: Independent, AI-generated
+  # Public in the feed. Spotify sends its one-time verification code here.
+  email: mokshahuja00@gmail.com
+  description: >-
+    Two voices talk through India's climate and energy research, one report at a time, with the numbers and the technical
+    detail left in. An independent, AI-generated, non-commercial adaptation of openly licensed reports, currently from the
+    Council on Energy, Environment and Water. Not made, reviewed or endorsed by the publishers. Each episode links its source.

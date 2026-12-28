@@ -1,0 +1,7 @@
+beautifulsoup4>=4.12
+numpy
+pillow
+pypdfium2>=4.30
+pyyaml
+requests>=2.32
+soundfile
