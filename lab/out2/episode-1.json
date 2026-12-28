@@ -39,12 +39,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Small plants, usually between 500 kilowatts and 2 megawatts, designed to plug straight into 33 by 11 kilovolt substations to feed agricultural pumps directly.",
+     "text": "They're larger than rooftop systems, usually between 0.5 and 5 megawatts, and they plug straight into 33 by 11 kilovolt substations to feed agricultural pumps directly.",
      "style": "",
      "pages": [
-      1,
-      7,
-      24
+      16
      ]
     },
     {
@@ -884,11 +882,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Under standard 25-year PPAs, power purchase agreements, developers only get paid for net energy exported to the grid. If the line trips, the developer absorbs the financial loss.",
+     "text": "Under these power purchase agreements, or PPAs, developers only get paid for net energy exported to the grid. If the line trips, the developer absorbs the financial loss.",
      "style": "",
      "pages": [
-      15,
-      21
+      12,
+      19
      ]
     },
     {
