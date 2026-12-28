@@ -1,0 +1,6 @@
+  schedule:
+    # Gemini's daily allowance resets at 12:30 or 13:30 IST. The second and third runs pick up what a busy spell held back.
+    # Paused until the first episode is approved.
+    - cron: "47 8 * * *"      # 14:17 IST
+    - cron: "17 14 * * *"     # 19:47 IST
+    - cron: "17 2 * * *"      # 07:47 IST
