@@ -50,3 +50,6 @@
   ]
  }
 ]
+  gemini-3.8-flash: 503 after 10 s
+  gemini-3.8-flash: 503 after 4 s
+  gemini-3.6-flash: 429 after 0 s
