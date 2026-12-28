@@ -1,0 +1,102 @@
+{
+ "opening": "At Plant 2 in Damoh district, a 1 MW solar plant commissioned under PM-KUSUM runs at an annual capacity utilisation factor of just 9.7%, while Plant 8 in Sehore achieves 23.7% under the exact same national scheme guidelines.",
+ "kabir_assumes": "Kabir assumes the stark difference in power output across rural solar plants must be driven by regional variations in solar irradiance, dirty panels, or poor plant maintenance.",
+ "beats": [
+  {
+   "heading": "The Discom Performance Gap",
+   "kabir_thinks": "Weather patterns and seasonal solar irradiance differ across Madhya Pradesh districts, causing plant generation to vary.",
+   "reveal": "Plant performance gaps are structural across distribution companies rather than seasonal, with West and Central discom plants consistently outperforming East discom plants in every season.",
+   "why": "If weather were the primary factor, performance curves across regions would align seasonally. Instead, West discom plants achieve monthly CUFs of 12.0% to 25.1% and Central discom plants reach 10.6% to 31.4%, while East discom plants lag behind at 5.1% to 24.6%.",
+   "figures": [
+    "9.7% annual CUF at Plant 2 in East discom",
+    "23.7% annual CUF at Plant 8 in Central discom",
+    "5.1% to 24.6% monthly CUF range across East discom plants"
+   ],
+   "doubt": "The 10 studied plants represent specific rural feeder interconnection points and may not reflect every substation across the discoms.",
+   "leads_to": "How can researchers isolate whether low generation is caused by grid failure or plant equipment issues?",
+   "pages": [
+    12,
+    17,
+    21
+   ]
+  },
+  {
+   "heading": "Diagnosing Plant vs Grid Failures",
+   "kabir_thinks": "Standard energy meters installed at substations only log monthly generation totals, making it impossible to pin point why output fell.",
+   "reveal": "Researchers used 15-minute interval data from Class 0.2S ABT meters to build a diagnostic tool that categorises every zero-generation interval during daylight hours.",
+   "why": "ABT meters continuously log active energy, reactive energy, phase-wise voltage, current, power factor, and grid frequency. By analysing these 15-minute intervals, the diagnostic tool attributes lost output to plant internal faults, feeder outages, or grid undervoltage.",
+   "figures": [
+    "15-minute interval data from Class 0.2S ABT meters",
+    "10 PM-KUSUM plants analysed from October 2023 to January 2026"
+   ],
+   "doubt": "Data availability varied across plants based on commissioning dates, requiring interval cleaning and quality filtering.",
+   "leads_to": "What does this granular meter diagnostic reveal about the actual volume of lost generation hours?",
+   "pages": [
+    8,
+    10,
+    18,
+    19
+   ]
+  },
+  {
+   "heading": "Tripping Hours and Lost Generation",
+   "kabir_thinks": "Grid trips happen occasionally for a few minutes, creating negligible impact on total annual output.",
+   "reveal": "Tripping causes massive cumulative downtime, with annual total tripping ranging from 2.2% to 11.3% of solar hours across the studied plants.",
+   "why": "Tripping during daylight hours directly cuts generation when solar irradiance is available. East discom plants averaged 6.7% annual tripping (253 lost generation hours), nearly double Central discom's 3.7% (140 hours) and two-and-a-half times West discom's 2.6% (102 hours).",
+   "figures": [
+    "2.2% to 11.3% of solar hours lost to tripping annually",
+    "89 to 417 lost solar generation hours per year across plants",
+    "6.7% average annual tripping in East discom"
+   ],
+   "doubt": "Total tripping hours alone do not perfectly predict income loss because an hour lost at peak noon irradiance hurts generation far more than an hour lost at dawn.",
+   "leads_to": "What specific grid condition triggers so much tripping in East discom during clear sunny days?",
+   "pages": [
+    12,
+    29,
+    30
+   ]
+  },
+  {
+   "heading": "The Winter Agricultural Loading Trap",
+   "kabir_thinks": "Feeder tripping and grid downtime are worst during the monsoon due to rain and heavy wind storms.",
+   "reveal": "Severe undervoltage tripping strikes during winter when heavy agricultural pump loads pull grid voltage down below inverter safety thresholds.",
+   "why": "During the winter Rabi cropping season, farmers switch on heavy electric irrigation pumps on long rural feeders. At tail-end substations like Plant 4, this intense demand drags grid voltage down. Solar inverters automatically trip offline when voltage drops below 0.8 per unit to protect internal electronics, shutting down generation despite clear skies.",
+   "figures": [
+    "56.0% to 71.8% of solar hours affected by undervoltage at Plant 4 in winter",
+    "13.1% of solar hours tripped specifically due to undervoltage at Plant 4 in December"
+   ],
+   "doubt": "Undervoltage violations do not always trigger inverter tripping if grid voltage stays slightly above the 0.8 per unit shutdown cutoff.",
+   "leads_to": "What physical plant and operational defects were discovered when researchers conducted field inspections?",
+   "pages": [
+    12,
+    19,
+    25,
+    26,
+    40
+   ]
+  },
+  {
+   "heading": "Field Realities and Physical Plant Faults",
+   "kabir_thinks": "Meter data at the substation captures every operational problem occurring on the ground.",
+   "reveal": "Field visits to four plants revealed physical failure modes invisible to meters, including rodent damage to cables, fan blockages, and incomplete plant construction.",
+   "why": "On the plant side, field teams found inverter outages caused by moisture ingress, blocked cooling fans, and rodents chewing through wiring. On the feeder side, illegal tapping and jumper disconnections caused unrecorded outages, while Plant 2 suffered low CUF because implementation delays left it undersized relative to its contracted capacity.",
+   "figures": [
+    "4 PM-KUSUM plants visited across three field survey rounds",
+    "0.96 MW installed capacity at Plant 2 against a 1.0 MW rating due to incomplete installation"
+   ],
+   "doubt": "Field visits covered four selected plants, offering qualitative validation rather than a complete survey of all state installations.",
+   "leads_to": "How does this combination of grid voltage stress and plant physical faults explain the opening puzzle of missing megawatts?",
+   "pages": [
+    10,
+    12,
+    32,
+    36,
+    39,
+    40,
+    41
+   ]
+  }
+ ],
+ "callback": "Plant 2's abysmal 9.7% annual CUF isn't caused by a lack of sunlight in Damoh, but by a compounding mix of an incomplete, undersized installation and severe feeder-side grid instability.",
+ "left_out": "Episode 1 excludes details on financial revenue loss calculations, reactive power billing, grid availability PPA contract caps, and DC oversizing design strategies, which are reserved for Episodes 2 and 3."
+}
