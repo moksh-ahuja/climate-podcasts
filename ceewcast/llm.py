@@ -104,10 +104,10 @@ class Gemini:
                     continue
                 print(f"  {model}: {r.status_code} after {time.monotonic() - started:.0f} s", flush=True)
                 if r.status_code == 429:
-                    if "PerDay" in r.text:
+                    m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
+                    if re.search("PerDay|per day", r.text) or (m and int(m.group(1)) > 600):
                         self.spent.add(model)
                         break
-                    m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
                     self.sleep(min(int(m.group(1)) + 2 if m else 30 * (attempt + 1), 120))
                     last = Busy(f"{model}: rate limited")
                     continue

@@ -29,7 +29,7 @@ print(measure(script)[1], "spent", llm.spent)
 say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
 print(say)
 first = {"segments": script["segments"][:1]}
-for name, n, k in (("a", "en-in-podcaster-11", "en-in-podcaster-7"), ("b", "en-in-podcaster-4", "en-in-podcaster-3")):
+for name, n, k in ():
     try:
         wav = Path(f"/tmp/{name}.wav")
         audio.narrate(first, {**cfg["voice"], "NAINA": n, "KABIR": k}, say, wav, llm)
@@ -37,4 +37,4 @@ for name, n, k in (("a", "en-in-podcaster-11", "en-in-podcaster-7"), ("b", "en-i
     except Exception:
         traceback.print_exc()
 # run 3
-# run 4
+# run 5

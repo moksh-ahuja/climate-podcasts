@@ -117,7 +117,7 @@ and no more: 1 or 2 for a short brief, usually 2 to 4 for a full report, at most
 at least one episode. Methods go where they matter to a finding, not in an episode of their own. question is a puzzle a \
 curious person would want solved, not a topic. hook is the most intriguing concrete thing in the evidence to open on. turn is \
 the finding that changes how the first half of the episode looks. A title is specific and under 70 characters, \
-makes someone want to press play, and has no number or the word "episode".
+makes someone want to press play, and has no episode number, no "episode" and not the short_title.
 
 4. short_title: the subject of the report in at most 28 characters, to start every episode title, such as "PM-KUSUM solar".
 
