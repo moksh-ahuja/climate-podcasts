@@ -1,0 +1,568 @@
+{
+ "summary": "Identical solar plants in rural Madhya Pradesh are producing vastly different amounts of power, and it isn't the weather. We look at CEEW's diagnostic study of 10 PM-KUSUM plants to see why rural grids are choking off solar generation just when the sun is brightest.",
+ "segments": [
+  {
+   "heading": "The huge performance gap between identical plants",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "In Damoh district, there is a brand new 1-megawatt solar plant sitting under a bright blue sky, and it is generating less than half the power of an identical plant a couple of districts away in Sehore.",
+     "style": "composed, slightly mysterious",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Identical? Like, same panels, same size, same everything?",
+     "style": "curious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. Both built under the PM-KUSUM scheme, specifically Component A. They are meant to be these reliable little power hubs for rural feeders. But the gap is massive.",
+     "style": "neutral",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Well, Damoh is further east. Maybe it is just cloudier there? Or they didn't wash the panels for three months.",
+     "style": "shrugging",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "I thought that too, but CEEW just put out a report looking at ten of these plants across Madhya Pradesh. The weather patterns for these sites are actually quite similar. The sun isn't the problem.",
+     "style": "dry",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "If it isn't the sun, then it's the hardware. Someone bought cheap inverters or the panels are degrading faster than they should.",
+     "style": "confident",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Even that doesn't explain it. Across these ten plants, the annual average capacity utilisation factor—the CUF—ranges from 9.7% at the bottom to 23.7% at the top.",
+     "style": "serious",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, 9.7%? That is terrible for a solar plant. That is basically a paperweight for half the year.",
+     "style": "shocked",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It is. And when you map it out, the performance tracks discom boundaries perfectly. The plants in the West and Central discoms are doing fine. The ones in the East discom are struggling.",
+     "style": "matter-of-fact",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hang on, you are saying the plant works or fails depending on who owns the wires it connects to?",
+     "style": "incredulous",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Look at the monthly numbers. In the East discom, CUF can drop as low as 5.1% in some months. |mm-hm| In the Central discom, the floor is 10.6%, and they hit peaks of 31.4%.",
+     "style": "instructional",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "But if they are the same plants, they should have the same potential. If the weather is good everywhere in winter, why would an East discom plant lag?",
+     "style": "puzzled",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is the puzzle. Even when the winter sky is perfectly clear, the East plants are falling behind. It suggests the issue isn't what the plant can generate, but what the grid can take.",
+     "style": "amused",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "But a single monthly CUF figure doesn't tell you why. Is the plant broken internally, or is the grid literally pushing back? <short pause> How do you even prove that?",
+     "style": "sharp",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You stop looking at monthly totals and start looking at what the plant is doing every few minutes.",
+     "style": "slower",
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Listening to the grid every fifteen minutes",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "So did the researchers just sit at the plants with clipboards? Or run a simulation of what 'should' happen?",
+     "style": "skeptical",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Neither. They built something they call a Plant-Grid Interaction Diagnostic Tool. And they fed it actual meter data from October 2023 all the way to January 2026.",
+     "style": "neutral",
+     "pages": [
+      8,
+      10
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Is that just the regular billing meter? Those don't tell you much more than total units.",
+     "style": "dismissive",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "These are high-precision Class 0.2S tariff meters. ABT meters—Availability Based Tariff. They record export power, import power, voltage, and frequency every 15 minutes.",
+     "style": "dry",
+     "pages": [
+      10,
+      18
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Fifteen minutes. Okay, so you can see the plant's heartbeat. You see the voltage dip and the power stop at the same time.",
+     "style": "realizing",
+     "pages": [
+      18
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. They analyzed this 15-minute stream for all ten PM-KUSUM plants. Then they did field visits to four of them to see if the data matched the reality on the ground.",
+     "style": "neutral",
+     "pages": [
+      8,
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, why only four field visits if they had data for ten?",
+     "style": "suspicious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "I assume it's a resource thing, but the meter data is the real star here. It lets them pinpoint the exact minute a plant stops exporting and see what the grid was doing at that moment.",
+     "style": "shrugging",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "But the meter just says 'zero power'. It doesn't say 'it was the grid's fault' or 'a goat chewed the wire'.",
+     "style": "arguing",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "True. That is why the diagnostic tool is key. It uses strict rules to categorize those zeros. If the voltage is zero, the feeder is out. If the voltage is weirdly low, maybe it's something else.",
+     "style": "composed",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So they are basically detectives looking at 15-minute snapshots of a crime scene.",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "And the crime is 'missing generation'. Every time the sun is up and the meter reads zero, they want to know why.",
+     "style": "dry",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And what are they finding? Are these plants just switching off for lunch?",
+     "style": "curious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They are finding that these plants are tripping offline constantly. And it adds up to a lot more than a lunch break.",
+     "style": "serious",
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Hundreds of hours lost to tripping",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "When you say 'tripping', you just mean a brief flicker, right? Like the lights at home?",
+     "style": "shrugging",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not quite. These plants are losing anywhere from 89 to 417 hours of generation every single year because they trip offline during daylight.",
+     "style": "serious",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Four hundred hours? |mm-hm| That is over an hour of sun lost every single day on average.",
+     "style": "surprised",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It is. Across the ten plants, total tripping averages between 2.2% and 11.3% of all annual solar hours.",
+     "style": "neutral",
+     "pages": [
+      29
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, so the plant just stops. But we still don't know who did it. Is it the plant's internal breaker or the substation?",
+     "style": "pressing",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The researchers divided it into three buckets. First, feeder tripping. That is when the grid is completely dead. No power coming in or going out.",
+     "style": "instructional",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "The classic blackout.",
+     "style": "nodding",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Second, plant tripping due to internal faults. Like an inverter failure or a cable issue inside the boundary.",
+     "style": "neutral",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "The operator's problem.",
+     "style": "nodding",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "And third—and this is the interesting one—plant tripping due to grid undervoltage.",
+     "style": "emphasizing",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Undervoltage. So the grid is technically 'on', but it's too weak for the solar plant to talk to it?",
+     "style": "curious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. If the voltage is too low, the plant's safety systems just... give up. And it turns out this isn't just a random event. It follows a very specific seasonal pattern.",
+     "style": "dry",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "I'm guessing monsoon? That's when the grid is messiest, right? Trees falling on lines, water in the transformers?",
+     "style": "confident",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You'd think so, wouldn't you? <short pause> But for some of these plants, the worst time is actually the middle of winter.",
+     "style": "amused",
+     "pages": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Winter farming load chokes the grid voltage",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Winter? There is no rain, the sky is clear, and it's not even hot. Why would the grid struggle in winter?",
+     "style": "puzzled",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "One word: Rabi. The winter crop season.",
+     "style": "serious",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Oh. The irrigation pumps.",
+     "style": "realizing",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Thousands of farmers turning on heavy irrigation pumps at exactly the same time. These solar plants are often on long 'tail-end' lines, far from the main substation.",
+     "style": "neutral",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And all those pumps together just drag the voltage down for everyone on that line.",
+     "style": "nodding",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. When the voltage at the Point of Interconnection—the POI—drops below 0.8 per unit, the inverters are programmed to shut down for safety.",
+     "style": "instructional",
+     "pages": [
+      19,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "0.8 per unit. So if it's supposed to be 11 kV, and it drops 20%, the solar plant just quits?",
+     "style": "checking",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It has to. It can't safely push power into a grid that is sagging that badly. At Plant 4, this undervoltage issue affected up to 71.8% of solar hours during the winter.",
+     "style": "serious",
+     "pages": [
+      12,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Seventy-one percent? That's not a glitch, that's a total failure of the system. The sun is shining, the plant is ready, and it just sits there because the neighbors turned their pumps on.",
+     "style": "shocked",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's a huge irony. The whole point of PM-KUSUM is to solarise agricultural feeders, but the agricultural load is what's killing the solar generation.",
+     "style": "dry",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "But Naina, the meter data is at the substation bus bar, right? How do they know for sure it's the voltage at the plant specifically?",
+     "style": "sharp",
+     "pages": [
+      40
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is why the field visits were so important. They confirmed that what they were seeing in the meter signatures matched the inverter logs and the operator's experience on those tail-end lines.",
+     "style": "neutral",
+     "pages": [
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So it's purely a grid problem? The plant owners are just victims of a weak network?",
+     "style": "shrugging",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not entirely. The researchers found that while the grid is a mess, some plant operators are making a bad situation worse.",
+     "style": "composed",
+     "pages": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What field visits revealed behind the meter",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Wait, don't tell me. They're not cleaning the panels?",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's more fundamental than that. During the field visits, they found blocked inverter fans, moisture getting into panel enclosures, and even rodents chewing through underground cables.",
+     "style": "dry",
+     "pages": [
+      39,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Rodents? In a million-dollar power plant?",
+     "style": "incredulous",
+     "pages": [
+      39
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "These are rural sites. If you don't maintain the cable trenches, nature moves in. At Plant 2 in the East discom, internal plant faults were actually the dominant problem.",
+     "style": "neutral",
+     "pages": [
+      12,
+      39
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "More than the grid?",
+     "style": "curious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "In December, plant-side tripping at Plant 2 hit 31.1% of solar hours. Compare that to Plant 4, where undervoltage-driven tripping was only 13.1% in that same month.",
+     "style": "serious",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So one plant is dying because the grid is weak, and the other is dying because no one is fixing the fans or stopping the rats.",
+     "style": "realizing",
+     "pages": [
+      12,
+      39
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "And the two problems reinforce each other. In the monsoon, you get illegal tapping and falling branches tripping the feeder. Then moisture gets into the plant equipment and causes an internal fault.",
+     "style": "neutral",
+     "pages": [
+      30,
+      39
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "It's a perfect storm of rural infrastructure issues. But let's go back to Damoh. That plant I started with, that generates half of what it should.",
+     "style": "thoughtful",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Right. It wasn't bad sunshine. It was likely trapped on a weak tail-end grid where the winter irrigation load just chokes the voltage until the plant gives up.",
+     "style": "dry",
+     "pages": [
+      12,
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So the big promise of agricultural solarisation... if the grid can't handle the very load it's supposed to serve, we're just building stranded assets.",
+     "style": "sober",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is the worry. If 10% to 70% of your solar hours are lost to tripping, the economics of these plants just fall apart.",
+     "style": "serious",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "But wait, if the discom knows these plants are tripping, aren't they losing money too? They have to buy expensive power from elsewhere if the local solar plant is offline.",
+     "style": "sharp",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You'd think they'd be incentivized to fix the voltage. But as we'll see next time, the incentives are... complicated.",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "I'm still stuck on the rats and the moisture. Is this a systemic failure of how we maintain rural solar, or just a few bad operators?",
+     "style": "curious",
+     "pages": []
+    }
+   ]
+  }
+ ]
+}
