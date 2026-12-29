@@ -2,3 +2,4 @@ start
 page read
 PDF downloaded
   report uploaded, 10.4 MB
+  gemini-4-hydrogen: 503 after 39 s
