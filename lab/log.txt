@@ -5,3 +5,9 @@ PDF downloaded
   gemini-3.8-flash-tts: 200 after 38 s
   gemini-transcribe-1: 200 after 2 s
   205 s voiced, 99% heard as written
+  gemini-3.8-flash-tts: 200 after 31 s
+  gemini-transcribe-1: 200 after 2 s
+  113 s voiced, 91% heard as written
+  gemini-3.8-flash-tts: 200 after 35 s
+  gemini-transcribe-1: 200 after 2 s
+  126 s voiced, 95% heard as written
