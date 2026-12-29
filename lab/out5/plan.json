@@ -1,0 +1,709 @@
+{
+ "thesis": "India's rapid rollout of distributed agricultural solar will underperform until utilities treat plant-grid interaction as an ongoing operational problem, using existing 15-minute substation meter data to separate plant faults from weak rural feeders, enforce contract commitments evenly on both sides, and target grid upgrades where voltage stress is chronic.",
+ "argument": [
+  "India has scaled distributed solar rapidly—anchoring roughly a third of its installed solar capacity across rooftop and agricultural schemes—on the expectation that small plants built near rural loads can supply cheap daytime farm power without building big transmission lines.",
+  "Yet across ten PM-KUSUM Component A solar plants operating under the same scheme design in Madhya Pradesh, annual capacity utilisation factor (CUF) varies more than twofold, from 9.7% to 23.7%, with plants in the East distribution company consistently trailing those in Central and West.",
+  "Using 15-minute data from existing billing meters at rural substations, the study separates weather-driven seasonality from operational losses and shows that tripping—cutting off 2.2% to 11.3% of annual solar hours—and grid unavailability drive the gap, costing developers between 1.5% and 19.8% of actual income.",
+  "Those failures do not share a single cause or pattern: plant-side internal faults peak in winter, feeder outages rise everywhere in monsoon, and voltage stress is highly localised, causing severe undervoltage at tail-end rural substations while pushing one plant near a high-voltage source into monsoon overvoltage.",
+  "Contractual and operational blind spots make these losses worse, because several East discom plants nearly exhaust their entire 50-hour annual grid-unavailability cap within a single month, not all states enforce minimum CUF thresholds, current unity-power-factor rules stop inverters from supporting weak feeders, and meter data misses physical causes like rodents, substandard insulators, incomplete construction, and payment delays.",
+  "Because a plant owner, a distribution company, and state policymakers each control different levers, fixing performance cannot rely on uniform grid upgrades or capacity counting alone.",
+  "The report recommends institutionalising monthly meter-data diagnostics, attributing tripping clearly and running pre-season maintenance, enforcing both grid-availability and minimum-CUF commitments, targeting reactive-power and inverter-based voltage support at chronically stressed tail-end substations, tightening pre-commissioning quality checks and payment tracking, funding grid upgrades through central convergence or low-cost finance, and training field staff jointly."
+ ],
+ "short_title": "PM-KUSUM solar grids",
+ "evidence": [
+  {
+   "id": "e1",
+   "kind": "context",
+   "statement": "Agriculture accounts for nearly one-fifth of India's electricity consumption; 13 major agrarian states spent over INR 1.3 lakh crore on farm power subsidies in FY 2025, projected on present trends to cross INR 2 lakh crore per year by 2030.",
+   "pages": [
+    6
+   ],
+   "core": false
+  },
+  {
+   "id": "e2",
+   "kind": "context",
+   "statement": "As of 31 July 2026, India had ~164.6 GW of total installed solar capacity. Distributed solar accounted for roughly a third (~56 GW): ~30.7 GW rooftop solar (~19% of total solar, including 14.8 GW across ~5 million households under PM Surya Ghar as of August 2026, rounded to ~15 GW in the executive summary) and ~25.3 GW agricultural solar (~15% of total solar, comprising ~15.3 GW under PM-KUSUM as of 30 June 2026—1.7 GW Component A, 5.2 GW Component B, and 8.3 GW Component C—plus ~10 GW under state schemes). Another ~60 GW of agricultural solar is expected by FY2030.",
+   "pages": [
+    8,
+    15
+   ],
+   "core": true
+  },
+  {
+   "id": "e3",
+   "kind": "context",
+   "statement": "Madhya Pradesh has ~6.5 GW of installed decentralised renewable energy / distributed solar capacity and more than 4 GW in the pipeline.",
+   "pages": [
+    5,
+    8
+   ],
+   "core": false
+  },
+  {
+   "id": "e4",
+   "kind": "context",
+   "statement": "Brazil offers a cautionary example of incentives outpacing grid readiness: distributed solar jumped from under 1 GW in 2018 to ~8.4 GW by January 2022 (nearly two-thirds of its 13 GW total solar then) and 40 GW by mid-2025 (~69% of total solar vs 17.9 GW utility-scale). Net-metering rules exempted owners from paying for grid upkeep, triggering utility revenue losses, cross-subsidy disputes, and a full regulatory overhaul in 2022.",
+   "pages": [
+    8,
+    15
+   ],
+   "core": false
+  },
+  {
+   "id": "e5",
+   "kind": "context",
+   "statement": "International grid-interaction lessons show similar risks: in Australia, AEMO documented distributed PV disconnecting during short transmission undervoltage dips, prompting a ride-through test procedure with only 35% of installations since January 2022 complying; in Germany, studies showed voltage-band violations on low-voltage networks emerging by 2025 under poor-quality grid equipment.",
+   "pages": [
+    15
+   ],
+   "core": false
+  },
+  {
+   "id": "e6",
+   "kind": "method",
+   "statement": "The study analyses 10 PM-KUSUM Component A distributed solar plants in Madhya Pradesh across all three discoms: six in East (Plant 1 Tikamgarh 1 MW at 11 kV; Plant 2 Damoh 1 MW at 11 kV; Plant 3 Chhindwara 1 MW at 11 kV; Plant 4 Panna 1 MW at 11 kV; Plant 5 Rewa 1 MW at 11 kV; Plant 6 Sagar 2 MW at 11 kV), two in Central (Plant 7 Harda 2 MW at 11 kV; Plant 8 Sehore 2 MW at 33 kV), and two in West (Plant 9 Mandsaur 1 MW at 11 kV; Plant 10 Barwani 2 MW at 11 kV). Plants were selected with MPUVNL and MPPMCL for geographic spread, connectivity level, and performance mix.",
+   "pages": [
+    9,
+    17
+   ],
+   "core": true
+  },
+  {
+   "id": "e7",
+   "kind": "method",
+   "statement": "Data came from Class 0.2S Availability Based Tariff (ABT) energy meters at each plant's 33/11 kV substation point of interconnection (POI), collected at 15-minute intervals by the discom's Automatic Meter Reading (AMR) cell (typically at the 132/33 kV circle-level substation). Recorded fields include active and reactive energy imported and exported (kWh, kVArh), three-phase voltage (V), line current (A), power factor, and frequency (Hz). Data spans October 2023 to January 2026 depending on commissioning date and availability; cross-plant comparisons use a 12-month three-season frame (winter Oct-Feb, summer Mar-Jun, monsoon Jul-Sep).",
+   "pages": [
+    8,
+    10,
+    18,
+    20
+   ],
+   "core": true
+  },
+  {
+   "id": "e8",
+   "kind": "method",
+   "statement": "The Plant-Grid Interaction Diagnostic Tool evaluates eight metrics from 15-minute meter data: CUF, voltage, power factor, tripping, frequency, grid availability, DC oversizing, and incremental income potential, followed by Spearman correlation analysis (CUF versus tripping and voltage) and attribution between plant and grid.",
+   "pages": [
+    11,
+    18,
+    19,
+    36
+   ],
+   "core": false
+  },
+  {
+   "id": "e9",
+   "kind": "method",
+   "statement": "Voltage compliance uses Central Electricity Authority (2024) limits: +6% (1.06 p.u.) for overvoltage and -9% (0.91 p.u.) for undervoltage, averaging all three phases in per-unit (p.u.) terms. Monthly 'solar generation hours' runs from the earliest solar output observed on any day of that month to the latest output observed in the same month.",
+   "pages": [
+    19
+   ],
+   "core": true
+  },
+  {
+   "id": "e10",
+   "kind": "method",
+   "statement": "Tripping during solar generation hours is split into three causes and two attributions: (1) feeder tripping—POI voltage is zero, meaning grid unavailability (attributed to the discom); (2) plant tripping due to undervoltage—zero output despite grid availability because POI voltage falls below the 0.8 p.u. inverter trip threshold consistent across Havells, Polycab, and Sungrow inverters studied (attributed to the discom); and (3) plant tripping due to internal conditions—zero output despite grid availability and acceptable voltage, such as inverter faults, equipment failure, or maintenance shutdowns (attributed to the plant owner).",
+   "pages": [
+    19
+   ],
+   "core": true
+  },
+  {
+   "id": "e11",
+   "kind": "method",
+   "statement": "To estimate generation loss and incremental income potential, authors trained a machine-learning regression model on stable, no-tripping intervals linking 15-minute generation to solar irradiance from Earthmetry and Copernicus Climate Data Store (ERA5 hourly irradiance converted to 15-minute intervals). Reconstructed no-tripping output minus actual output yields recoverable generation, CUF gain, and income using plant tariffs of INR 3.03 to INR 3.07 per kWh.",
+   "pages": [
+    33
+   ],
+   "core": true
+  },
+  {
+   "id": "e12",
+   "kind": "method",
+   "statement": "Field visits covered four PM-KUSUM plants and associated 33/11 kV substations across three rounds (August 2025, December 2025, March 2026), interviewing plant owners, operators, substation operators, and discom junior engineers (JEs). Selected sites represented all three discoms: Plants 9, 8, 2, and 4.",
+   "pages": [
+    10,
+    39
+   ],
+   "core": true
+  },
+  {
+   "id": "e13",
+   "kind": "caveat",
+   "statement": "Because of bad weather, researchers could not physically access Plant 9 during the August 2025 field visit and visited a nearby PM-KUSUM plant with similar capacity and operating conditions instead.",
+   "pages": [
+    39
+   ],
+   "core": false
+  },
+  {
+   "id": "e14",
+   "kind": "caveat",
+   "statement": "The study focuses primarily on operational plant-grid interaction and treats financial and economic impacts only indicatively. Because generation data was not available for the exact same set of months across all 10 plants (for example, Plant 6 has only Feb-May data and several plants have missing months), tripping frequency alone does not fully predict ranked income potential.",
+   "pages": [
+    9,
+    22,
+    34
+   ],
+   "core": true
+  },
+  {
+   "id": "e15",
+   "kind": "caveat",
+   "statement": "Current meter datasets cannot distinguish whether feeder tripping originates on the 11 kV side or upstream on the 33 kV network; substation logbooks are required to establish that before committing capital to a dedicated solar bus bar.",
+   "pages": [
+    42
+   ],
+   "core": true
+  },
+  {
+   "id": "e16",
+   "kind": "caveat",
+   "statement": "In Figure 17 (grid availability percentage), Plant 8 in August shows '8.4', which is inconsistent with Figure 18 showing only 10.0 hours of grid unavailability for Plant 8 in August and appears to be a typographical error in the printed figure.",
+   "pages": [
+    35
+   ],
+   "core": false
+  },
+  {
+   "id": "e17",
+   "kind": "finding",
+   "statement": "Annual average CUF across the 10 plants ranges more than twofold from 9.7% (Plant 2, Damoh, East) to 23.7% (Plant 8, Sehore, Central). Individual annual averages: East—Plant 1 11.4%, Plant 2 9.7%, Plant 3 17.4%, Plant 4 11.2%, Plant 5 14.6%, Plant 6 14.5%; Central—Plant 7 18.9%, Plant 8 23.7%; West—Plant 9 16.4%, Plant 10 19.2%.",
+   "pages": [
+    12,
+    17
+   ],
+   "core": true
+  },
+  {
+   "id": "e18",
+   "kind": "finding",
+   "statement": "Seasonality is universal: every plant records lower CUF in July than in February, and July is the weakest month at six of 10 plants (e.g., Plant 8 drops from 27.2% in Feb to 10.6% in Jul; Plant 3 from 24.6% to 9.2%). At representative Plant 9 (annual average 16.4%), monthly CUF stays at 12.0-12.6% in monsoon (Jul-Sep 2024), rises from 15.8% (Oct) to 21.0% (Feb 2025), and peaks at 22.8% in March before dipping to 12.4% in June.",
+   "pages": [
+    21
+   ],
+   "core": false
+  },
+  {
+   "id": "e19",
+   "kind": "finding",
+   "statement": "The discom performance gap is structural, not seasonal: monthly CUF ranges from 12.0% to 25.1% in West discom and 10.6% to 31.4% in Central discom, both consistently above East discom's 5.1% to 24.6% (excluding Plant 2's extreme plant-specific drops to 3.4% in November and 2.1% in December).",
+   "pages": [
+    21,
+    22
+   ],
+   "core": true
+  },
+  {
+   "id": "e20",
+   "kind": "finding",
+   "statement": "At representative Plant 9 (Table 3, Jul 2024-Jun 2025), overvoltage is negligible year-round (0% to 1.2% of all hours; at most 0.3% of solar hours in May), while undervoltage concentrates in winter (Nov-Feb) during heavy rabi agricultural loading: 12.7% to 20.0% of all hours, jumping to nearly double that share during solar hours at 26.0% to 42.8% (peaking at 42.8% in Nov 2024, 38.1% in Dec, 28.7% in Jan, and 26.0% in Feb).",
+   "pages": [
+    23,
+    25
+   ],
+   "core": true
+  },
+  {
+   "id": "e21",
+   "kind": "finding",
+   "statement": "Voltage problems are localised and pull in opposite directions across plants, worsening during export hours. Undervoltage dominates most plants and concentrates in East discom: Plant 4 (Panna, tail-end feeder) reaches 76.7% of solar hours in September (monsoon) and 55.9% to 71.8% in winter (Dec 56.0%, Jan 71.8%, Feb 55.9%), while Plant 7 (Central) hits 50.2% in Dec and Plant 2 hits 24.5% in Dec. Conversely, Plant 8 (33 kV connection) sees virtually no undervoltage (max 0.1% in Dec).",
+   "pages": [
+    12,
+    25,
+    26
+   ],
+   "core": true
+  },
+  {
+   "id": "e22",
+   "kind": "finding",
+   "statement": "Overvoltage is rare and concentrated at Plant 10 (Barwani, West), reaching 49.9% of solar hours in August (monsoon), 36.8% in July, 30.1% in September, 25.0% in May, 22.0% in June, and 24.6% in November. The report attributes this to proximity to a 132/33 kV substation where voltage runs naturally higher, combined with light monsoon feeder load and ongoing solar export. Plant 5 also sees moderate overvoltage (up to 15.7% in April).",
+   "pages": [
+    12,
+    25,
+    26
+   ],
+   "core": true
+  },
+  {
+   "id": "e23",
+   "kind": "finding",
+   "statement": "Monthly average power factor during solar generation hours stays tightly near unity—0.96 to 0.99 across all plants and months—reflecting unity power factor (UPF) control mode mandated under current PPAs, meaning plants export only active power and provide zero reactive power support to stressed feeders.",
+   "pages": [
+    19,
+    27
+   ],
+   "core": true
+  },
+  {
+   "id": "e24",
+   "kind": "finding",
+   "statement": "Grid frequency remains tightly bounded between roughly 49.7 and 50.3 Hz across all months with only minor brief deviations and no meaningful seasonal or daily swing, showing grid-level frequency regulation is robust and independent of local substation voltage stress.",
+   "pages": [
+    33
+   ],
+   "core": false
+  },
+  {
+   "id": "e25",
+   "kind": "finding",
+   "statement": "At representative Plant 9 (Figure 9), tripping peaks in monsoon (August 2024: 2.8% of solar hours, compounding 12.1% CUF), eases in winter (November 2024: 0.9% tripping, 17.1% CUF), and hits its low in summer (April 2025: 0.3% tripping, 21.8% CUF). Plant-side internal faults account for 72.7% to 76.9% of tripping across all three months, feeder faults 23.1% to 27.3%, and undervoltage tripping is 0.0%—even in winter—because dips stayed above the 0.8 p.u. inverter trip threshold.",
+   "pages": [
+    28,
+    29
+   ],
+   "core": false
+  },
+  {
+   "id": "e26",
+   "kind": "finding",
+   "statement": "Across all 10 plants, average annual total tripping ranges from 2.2% to 11.3% of solar hours (89 to 417 hours/year), and monthly tripping ranges from 0.2% to 35.7% of solar hours (1 to 108 hours/month). East discom averages 6.7% annually (253 hours/year)—nearly double Central's 3.7% (140 hours/year) and about two-and-a-half times West's 2.6% (102 hours/year).",
+   "pages": [
+    12,
+    29
+   ],
+   "core": true
+  },
+  {
+   "id": "e27",
+   "kind": "finding",
+   "statement": "Two distinct tripping stress windows appear: winter (Dec-Jan) and monsoon (Jun-Sep). East discom suffers the sharpest peaks in both—Plant 2 hits 35.7% total tripping in Dec, Plant 4 hits 27.4% in Dec, and Plant 5 hits 15.7% in Jun—compared with milder peaks in Central (Plant 7 at 14.6% in Sep) and West (Plant 9 at 7.1% in Jul, Plant 10 at 7.3% in Jun).",
+   "pages": [
+    29,
+    30
+   ],
+   "core": false
+  },
+  {
+   "id": "e28",
+   "kind": "finding",
+   "statement": "Across the 10 plants, peak monthly tripping by cause reaches 31.1% of solar hours for plant-side internal faults (Plant 2 in Dec), 13.1% for undervoltage tripping below 0.8 p.u. (Plant 4 in Dec, vs near zero across Central and West), and 15.0% for feeder-side grid downtime (Plant 5 in Jun). Monsoon feeder tripping compresses the discom gap (Plant 5 at 15.0% and West's Plant 10 at 6.3% in Jun), whereas plant-side tripping stays concentrated in specific plants.",
+   "pages": [
+    12,
+    30,
+    31,
+    32
+   ],
+   "core": true
+  },
+  {
+   "id": "e29",
+   "kind": "finding",
+   "statement": "Attribution differs sharply by discom: in Central and West discoms, tripping is traced almost entirely to discom/feeder issues (Plant 8's discom-attributed share stays above 90% in most months), whereas East discom faces compounding plant-side and grid-side causes.",
+   "pages": [
+    30,
+    33
+   ],
+   "core": false
+  },
+  {
+   "id": "e30",
+   "kind": "finding",
+   "statement": "Estimated incremental income from eliminating tripping ranges more than tenfold as a share of actual income: from 1.5% at Plant 9 (West; INR 0.67 lakh/MW, +0.25 percentage points CUF) to 19.8% at Plant 2 (East; INR 4.96 lakh/MW, +1.87 percentage points CUF—over seven times Plant 9's CUF gain). Other large East discom gains are Plant 5 (INR 4.48 lakh/MW, 11.5%, +1.67 pp CUF) and Plant 4 (INR 3.04 lakh/MW, 10.7%, +1.14 pp CUF); remaining plants span INR 0.83 to 1.98 lakh/MW (1.7% to 3.9% of income).",
+   "pages": [
+    12,
+    33,
+    34
+   ],
+   "core": true
+  },
+  {
+   "id": "e31",
+   "kind": "finding",
+   "statement": "Under Madhya Pradesh's Component A PPAs, grid unavailability is capped at 50 hours per contract year (~4.2 hours/month), implying required grid availability of ~98.5% to 98.7% (based on 9 to 10.5 solar hours/day, or 3,285-3,832 annual solar hours), beyond which discoms owe compensation. In practice, East discom availability falls below 95% in multiple months and below 90% at several plants—dropping to 74.2% at Plant 4 in December (37.5 unavailable hours; also 35.8 hours in April) and 85.0% at Plant 5 in June (45.0 hours; plus 43.2 hours in July and 40.5 hours in September), nearly exhausting the entire annual cap in one month.",
+   "pages": [
+    12,
+    34,
+    35
+   ],
+   "core": true
+  },
+  {
+   "id": "e32",
+   "kind": "finding",
+   "statement": "DC oversizing helps explain top CUF performance: Plant 7, Plant 8 (Central), and Plant 10 (West) all have 20% DC oversizing (2.4 MW DC vs 2.0 MW AC sanctioned) and consistently record the highest CUFs across seasons. Conversely, Plant 2 (East) is 4% undersized (0.96 MW DC vs 1.0 MW AC rating), and field visits confirmed incomplete installation—only close to 1 MW installed against a sanctioned capacity of 2 MW.",
+   "pages": [
+    17,
+    36
+   ],
+   "core": true
+  },
+  {
+   "id": "e33",
+   "kind": "finding",
+   "statement": "Spearman correlations show tripping is consistently negatively correlated with CUF across all three discoms (East -0.32, Central -0.46, West -0.39; strongest individual plants: Plant 9 -0.78, Plant 2 -0.64, Plant 7 -0.61; exceptions Plant 6 +0.20 and Plant 10 +0.01 due to limited data or seasonal effects).",
+   "pages": [
+    36,
+    37,
+    38
+   ],
+   "core": false
+  },
+  {
+   "id": "e34",
+   "kind": "finding",
+   "statement": "Undervoltage's correlation with CUF flips sign by discom: it is negative in East (-0.23, led by Plant 4 at -0.76 and Plant 2 at -0.32) where severe voltage drops breach the 0.8 p.u. inverter trip threshold and shut plants off, but positive in Central (+0.57) and West (+0.28, e.g., Plant 7 +0.64, Plant 8 +0.50, Plant 9 +0.33) because winter dips stay within operating limits while clear winter irradiance boosts CUF.",
+   "pages": [
+    36,
+    37,
+    38
+   ],
+   "core": true
+  },
+  {
+   "id": "e35",
+   "kind": "finding",
+   "statement": "A typical 33/11 kV rural substation (Plant 9 schematic) has a 5 MVA power transformer, segregated domestic (~8 km) and agricultural (~15-20 km) feeders run in rotational shifts with rising daytime overlap during solar hours, a 1,500 kVAr capacitor bank, and the PM-KUSUM plant connected ~0.6 km away through an ABT meter. All four visited plants use 250-350 kVA string inverters (no central inverters) and mostly non-DCR bifacial/polycrystalline panels; typical restart after full shutdown takes 2-3 minutes.",
+   "pages": [
+    20,
+    39,
+    40
+   ],
+   "core": false
+  },
+  {
+   "id": "e36",
+   "kind": "finding",
+   "statement": "Field visits exposed physical causes invisible in meter data. On the plant side: inverter faults, fan blockage, moisture ingress into inverter panels, rodent damage to cables and terminations, relay/transformer issues, incomplete build at Plant 2, and substandard insulators installed on Plant 4's connecting line. On the feeder side: illegal tapping and overloading, jumper disconnections, open conductor faults, inadequate upkeep, and high monsoon winds/rain knocking trees onto lines.",
+   "pages": [
+    12,
+    39,
+    40,
+    41
+   ],
+   "core": true
+  },
+  {
+   "id": "e37",
+   "kind": "finding",
+   "statement": "Substation operators flagged non-operational feeder protection: a single downstream feeder fault—especially in monsoon storms—frequently escalates to trip the entire 11 kV mains, taking the connected solar plant down to zero even when the fault is elsewhere.",
+   "pages": [
+    42
+   ],
+   "core": true
+  },
+  {
+   "id": "e38",
+   "kind": "finding",
+   "statement": "In one of four visited substations, the capacitor bank was non-functional. Across all visited substations, capacitor banks are switched on only during the winter rabi season—leaving tail-end substations like Plant 4 without reactive power support in other seasons.",
+   "pages": [
+    40
+   ],
+   "core": true
+  },
+  {
+   "id": "e39",
+   "kind": "finding",
+   "statement": "Separate from tripping, two financial pressures emerged in field visits: electricity bill payment delays of one to two months at two of four visited plants (squeezing cash flow for maintenance), and overnight reactive power billing when plant transformers remain energised during non-solar hours—one owner reported bills of INR 20,000-25,000 per month versus INR 4,000-5,000 for owners who switch transformers off overnight.",
+   "pages": [
+    13,
+    40,
+    41,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e40",
+   "kind": "finding",
+   "statement": "Observed best practices track top performance: Plant 8 (23.7% CUF) pairs a 33 kV connection with 20% DC oversizing and robotic module cleaning (weekly dry, fortnightly wet, versus ~2-week manual cleaning elsewhere). Only two of four visited plants run regular preventive maintenance: Plant 9 cleans inverter fans and inspects gear every two weeks in non-solar hours, uses rodenticides and seals ground openings, runs transformer oil/leak checks, and coordinates closely with discom staff. Three of four visited plants keep fixed ~21-degree tilt; Plant 9 shifts tilt seasonally (5-27 degrees), though some owners fear micro-cracks.",
+   "pages": [
+    39,
+    41
+   ],
+   "core": true
+  },
+  {
+   "id": "e41",
+   "kind": "finding",
+   "statement": "Field visits found a wide technical-awareness gap among plant operators, discom field staff, and EPC contractors—contributing to uneven maintenance, protection settings, and grid interaction.",
+   "pages": [
+    13,
+    41,
+    44
+   ],
+   "core": false
+  },
+  {
+   "id": "e42",
+   "kind": "recommendation",
+   "statement": "Discoms should institutionalise recurring performance monitoring by mandating monthly collection and annual analysis of ABT meter data (using a tool like the Plant-Grid Interaction Diagnostic Tool), paired with periodic on-site visits and eventual remote automation to catch underperformance early and spread best practices.",
+   "pages": [
+    13,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e43",
+   "kind": "recommendation",
+   "statement": "Discoms should classify tripping events by cause (undervoltage, feeder downtime, plant-internal) to assign clear accountability, then act ahead of known seasonal stress windows: pre-monsoon vegetation clearance, line patrolling, and insulator inspection on 11 kV mains and feeders; pre-rabi undervoltage upkeep; and standardised preventive maintenance including rodent-proofing by plant owners.",
+   "pages": [
+    13,
+    42,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e44",
+   "kind": "recommendation",
+   "statement": "Enforce PPA commitments equally on both sides: track discom grid availability against the 50-hour annual cap and apply compensation consistently; introduce minimum CUF or generation thresholds in future PPAs where missing (not every state has them), pitched to local solar resource, enforce existing thresholds, and tighten them as the sector matures.",
+   "pages": [
+    13,
+    42,
+    44
+   ],
+   "core": true
+  },
+  {
+   "id": "e45",
+   "kind": "recommendation",
+   "statement": "Target voltage support selectively at chronically undervoltaged tail-end substations (some up to ~100 km from 132/33 kV EHV source substations) rather than uniformly across the grid. Repair and operate capacitor banks year-round where needed, evaluate dynamic D-STATCOMs selectively, and scale Madhya Pradesh's early move to draw reactive power support from plant inverters via software-level controls (with proper compensation) plus ride-through capability so inverters stay online through brief dips and spikes.",
+   "pages": [
+    14,
+    42,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e46",
+   "kind": "recommendation",
+   "statement": "Assess installing a dedicated solar bus bar above the 11 kV mains (INR 1-2 lakh per substation, or INR 10-15 lakh if new switchgear is needed) to isolate solar plants from cascading downstream feeder faults—only after checking substation logbooks to confirm most tripping starts on the 11 kV side rather than upstream at 33 kV.",
+   "pages": [
+    42
+   ],
+   "core": false
+  },
+  {
+   "id": "e47",
+   "kind": "recommendation",
+   "statement": "Strengthen EPC quality and commissioning accountability: current acceptance checks verify capacity, not performance. Establish standardised pre-commissioning protocols (equipment certification, protection settings, performance testing) alongside performance bonds, milestone-linked payments, and a grievance channel for EPCs facing legitimate land or payment delays. Treat DC oversizing (such as 20%) as a standard design option within scheme caps that prevent misreporting or grid penalties.",
+   "pages": [
+    14,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e48",
+   "kind": "recommendation",
+   "statement": "Enforce timely, transparent payments through online billing-and-tracking portals showing invoice status, approvals, and release in real time, and have regulators separately review whether reactive power charges should apply to distributed solar plants during non-solar hours.",
+   "pages": [
+    43
+   ],
+   "core": false
+  },
+  {
+   "id": "e49",
+   "kind": "recommendation",
+   "statement": "Fund grid upgrades through central-scheme convergence or low-cost financing (citing the Asian Development Bank's 2025 USD 460 million loan for agricultural solarisation) backed by cost-benefit analysis, embed solarisation targets inside discom resource adequacy planning rather than treating them as external targets, and deliver joint ongoing training with annual site visits for plant operators, EPCs, and discom field staff.",
+   "pages": [
+    14,
+    43,
+    44,
+    46
+   ],
+   "core": true
+  }
+ ],
+ "terms": [
+  {
+   "term": "PM-KUSUM",
+   "gloss": "India's flagship central scheme for solarising agricultural pumps and rural feeders.",
+   "say_as": "P M KUSUM"
+  },
+  {
+   "term": "Component A",
+   "gloss": "PM-KUSUM track for 0.5-2 MW decentralised solar plants connected to rural substations.",
+   "say_as": ""
+  },
+  {
+   "term": "DRE",
+   "gloss": "Distributed renewable energy generated close to where electricity is consumed.",
+   "say_as": "D R E"
+  },
+  {
+   "term": "Discom",
+   "gloss": "Electricity distribution company that runs local wires and bills consumers.",
+   "say_as": ""
+  },
+  {
+   "term": "CUF",
+   "gloss": "Capacity utilisation factor: actual output divided by maximum possible full-capacity output.",
+   "say_as": "C U F"
+  },
+  {
+   "term": "ABT meter",
+   "gloss": "Availability-based tariff meter recording power, voltage, and frequency every 15 minutes.",
+   "say_as": "A B T meter"
+  },
+  {
+   "term": "AMR cell",
+   "gloss": "Automatic meter reading unit that collects 15-minute substation meter data remotely.",
+   "say_as": "A M R cell"
+  },
+  {
+   "term": "POI",
+   "gloss": "Point of interconnection where a solar plant plugs into the utility substation.",
+   "say_as": "P O I"
+  },
+  {
+   "term": "p.u.",
+   "gloss": "Per-unit voltage expressed as a fraction of the line's nominal voltage.",
+   "say_as": "per unit"
+  },
+  {
+   "term": "PPA",
+   "gloss": "Power purchase agreement specifying tariff, grid availability caps, and plant obligations.",
+   "say_as": "P P A"
+  },
+  {
+   "term": "Feeder",
+   "gloss": "Outgoing 11 kV distribution line carrying power from a substation to villages or farms.",
+   "say_as": ""
+  },
+  {
+   "term": "11 kV mains",
+   "gloss": "Shared substation bus feeding multiple outgoing agricultural, domestic, and solar lines.",
+   "say_as": "11 K V mains"
+  },
+  {
+   "term": "Tail-end substation",
+   "gloss": "Substation far from its high-voltage source, making its voltage sag under load.",
+   "say_as": ""
+  },
+  {
+   "term": "Undervoltage",
+   "gloss": "Voltage dropping more than 9% below nominal, or below 0.8 p.u. tripping inverters.",
+   "say_as": ""
+  },
+  {
+   "term": "Overvoltage",
+   "gloss": "Voltage rising more than 6% above nominal under light load and solar export.",
+   "say_as": ""
+  },
+  {
+   "term": "Reactive power",
+   "gloss": "Grid electricity measured in kVArh that regulates voltage rather than doing useful work.",
+   "say_as": ""
+  },
+  {
+   "term": "UPF",
+   "gloss": "Unity power factor mode where inverters export only active power and zero voltage support.",
+   "say_as": "U P F"
+  },
+  {
+   "term": "Capacitor bank",
+   "gloss": "Substation equipment that injects reactive power to lift sagging feeder voltage.",
+   "say_as": ""
+  },
+  {
+   "term": "D-STATCOM",
+   "gloss": "Fast dynamic electronic device that stabilises voltage as rural loads shift.",
+   "say_as": "D STATCOM"
+  },
+  {
+   "term": "Ride-through",
+   "gloss": "Inverter setting letting solar stay online during brief voltage dips or spikes.",
+   "say_as": ""
+  },
+  {
+   "term": "DC oversizing",
+   "gloss": "Installing more solar panel capacity than the plant's sanctioned AC inverter rating.",
+   "say_as": "D C oversizing"
+  },
+  {
+   "term": "EPC contractor",
+   "gloss": "Firm hired for engineering, procurement, and construction of a solar plant.",
+   "say_as": "E P C contractor"
+  },
+  {
+   "term": "Rabi season",
+   "gloss": "India's winter cropping season, roughly November to February or March, with heavy irrigation.",
+   "say_as": ""
+  },
+  {
+   "term": "Solar bus bar",
+   "gloss": "Dedicated substation connection separating a solar plant from faults on other feeders.",
+   "say_as": ""
+  },
+  {
+   "term": "EHV substation",
+   "gloss": "Extra-high-voltage 132/33 kV source substation supplying downstream rural grids.",
+   "say_as": "E H V substation"
+  }
+ ],
+ "episodes": [
+  {
+   "title": "Same scheme, tenfold gap in lost solar income",
+   "question": "Why do ten small solar plants built under the same government scheme perform wildly differently once plugged into Madhya Pradesh's rural grid?",
+   "hook": "Two solar plants under the same scheme in Madhya Pradesh sit worlds apart: Plant 2 in Damoh runs at 9.7% annual CUF and loses nearly 20% of its actual income to tripping—and investigators later discover only about half of its sanctioned 2 MW was built—while Plant 8 in Sehore reaches 23.7% CUF.",
+   "turn": "The performance split across rural solar is not just sunshine or weather; existing 15-minute billing meters can already split losses between the plant owner and the utility, revealing that a handful of East discom plants burn through almost an entire year's 50-hour grid-unavailability allowance in a single month.",
+   "evidence_ids": [
+    "e2",
+    "e6",
+    "e7",
+    "e10",
+    "e11",
+    "e14",
+    "e17",
+    "e19",
+    "e26",
+    "e28",
+    "e30",
+    "e31",
+    "e42",
+    "e44"
+   ]
+  },
+  {
+   "title": "Why rural voltage breaks solar in two directions",
+   "question": "How does weak rural voltage actually shut solar plants off, and why does voltage push opposite ways at different substations?",
+   "hook": "At Plant 4 in Panna, feeder voltage breaks legal limits during 76.7% of solar hours in September and up to 71.8% in winter—yet across the state at Plant 10 in Barwani, the exact opposite happens, with overvoltage hitting 49.9% of solar hours in August.",
+   "turn": "Voltage stress is sharply local, not grid-wide, and undervoltage correlates negatively with solar output only where it plunges past the 0.8 p.u. inverter trip cliff—which is why East discom loses generation while Central and West actually look positively correlated with winter dips, even as current unity-power-factor rules leave inverters sitting idle instead of helping stabilise the line.",
+   "evidence_ids": [
+    "e9",
+    "e10",
+    "e15",
+    "e20",
+    "e21",
+    "e22",
+    "e23",
+    "e24",
+    "e34",
+    "e37",
+    "e38",
+    "e39",
+    "e45",
+    "e46"
+   ]
+  },
+  {
+   "title": "What smart meters miss: rats, half-built plants, and bills",
+   "question": "When 15-minute substation data flags a failing solar plant, what is actually happening behind the fence—and how do we fix the contracts and skills that caused it?",
+   "hook": "A Class 0.2S substation meter can record a solar plant dropping to zero every 15 minutes, yet it cannot see rodents chewing through cables, substandard insulators bolted onto the connecting line, or a developer stopping halfway through a 2 MW contract.",
+   "turn": "Meter diagnostics catch the symptoms, but field visits reveal why good policy keeps slipping after commissioning: uneven build quality, 1-to-2-month bill delays starving maintenance, overnight reactive power charges, and a training gap across plant operators, builders, and utility engineers—meaning fixes require pre-commissioning performance tests, clear accountability, joint training, and planned grid funding before scaling another 60 GW.",
+   "evidence_ids": [
+    "e4",
+    "e12",
+    "e13",
+    "e32",
+    "e35",
+    "e36",
+    "e39",
+    "e40",
+    "e41",
+    "e43",
+    "e47",
+    "e48",
+    "e49"
+   ]
+  }
+ ]
+}
