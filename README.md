@@ -13,6 +13,8 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 5. Run it once: Actions > Podcast > Run workflow.
 6. When the first episode is out, go to https://creators.spotify.com, choose Add a new show > Find an existing show, and paste `https://OWNER.github.io/REPOSITORY/feed.xml`. Spotify checks the feed by itself from then on.
 
+The show runs from the `lab` branch, which is the default branch, because GitHub only runs schedules and publishes Pages from there. Experiments go on `trial`.
+
 ## What a run does
 
 1. Reads CEEW's sitemap and publications page. Anything unseen goes to the front of the queue. On the first run, everything already published becomes the backlog, newest first, back to the year in `config.yaml`.
