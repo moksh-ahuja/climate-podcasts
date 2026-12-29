@@ -24,3 +24,4 @@ gemini-4-helium 1048576 65536 200  []
 antigravity-preview-05-2026 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
 antigravity-preview-09-2026 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
 antigravity-preview-latest 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
+Tue Dec 29 09:57:28 UTC 2026
