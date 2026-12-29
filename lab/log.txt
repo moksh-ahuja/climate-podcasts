@@ -2,3 +2,4 @@ start
 page read
 PDF downloaded
   report uploaded, 10.4 MB
+  gemini-helium: 200 after 111 s
