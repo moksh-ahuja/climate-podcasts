@@ -34,7 +34,10 @@ class FakeLLM:
     def ask(self, models, system, prompt, schema, **kw):
         if prompt.lstrip().startswith("Design episode"):
             return {"opening": "o"}
+        if prompt.startswith("You are the show's most demanding listener"):
+            return {"problems": [{"turns": "1", "problem": "It drags.", "instead": "Cut it."}], "keep": ["the opening"]}
         if prompt.startswith("You are the producer"):
+            self.producer = prompt
             return {"segments": []}         # too short, so the draft is kept
         self.prompts.append(prompt)
         a = self.answers.pop(0)
@@ -173,7 +176,15 @@ def test_robotic_lines_are_caught():
     lines = [("KABIR", "And the financial impact? What did they find?"), ("KABIR", "Which three?"), ("NAINA", "Exactly. It was massive."),
              ("NAINA", "It went from 9.7% to 23.7% in 2024."), ("KABIR", "Oh. He isn't choosing two o'clock."), ("NAINA", "There is a subsidy for exactly one thing.")]
     report = caught({"segments": [{"heading": "h", "turns": [{"speaker": s, "text": t} for s, t in lines]}]})
-    assert [line[3] for line in report.splitlines()] == ["2", "3", "4"]
+    assert [line[3] for line in report.splitlines()[:3]] == ["2", "3", "4"]
+    assert "crumbs" in report                 # six short lines in a row
+
+
+def test_teasing_after_the_opening_is_caught():
+    turns = [{"speaker": "NAINA", "text": "The feeder sags every winter afternoon because the pumps all start together, and the plant then trips on low voltage."}] * 9
+    turns = turns + [{"speaker": "NAINA", "text": "And it gets worse, because the plant trips again in the evening when the same pumps are switched off one after another."}]
+    report = caught({"segments": [{"heading": "h", "turns": turns}]})
+    assert report.startswith("- [10] teases") and "\n" not in report
 
 
 def test_agreeing_noises_and_gestures_are_removed():
@@ -211,3 +222,21 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
 def test_names_in_front_of_a_repaired_line_are_not_read_aloud():
     from ceewcast.writer import LABEL
     assert LABEL.sub("", "[12] NAINA: They can.") == "They can." and LABEL.sub("", "Kabir, 20% more: really?") == "Kabir, 20% more: really?"
+
+
+def test_the_rewrite_answers_the_listeners_review(tmp_path):
+    llm = FakeLLM(plan(1), script("There are 79 million meters."), OK)
+    w = writer(llm, tmp_path)
+    w.episode(w.plan(), 1)
+    assert "It drags. Instead: Cut it." in llm.producer and "keep: the opening" in llm.producer
+
+
+def test_a_loosely_put_point_does_not_sink_an_episode_but_a_false_one_does(tmp_path):
+    def issue(severity):
+        return {"issues": [{"turn": 1, "problem": "p", "report_says": "r", "page": 1, "severity": severity}], "confirmed": []}
+    fix = {"turns": [{"turn": 1, "text": "There are 79 million meters.", "pages": [1]}]}
+    w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("serious"), fix, issue("minor")), tmp_path / "a")
+    assert w.episode(w.plan(), 1)["checked"]
+    w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("minor"), fix, issue("serious")), tmp_path / "b")
+    with pytest.raises(NeedsReview):
+        w.episode(w.plan(), 1)

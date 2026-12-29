@@ -7,7 +7,7 @@ from ceewcast import audio
 from ceewcast.llm import LLMError, QuotaExhausted
 
 VOICE = {"NAINA": "n", "KABIR": "k", "models": ["one", "two"], "listener": ["ear"]}
-SCRIPT = {"segments": [{"heading": h, "turns": [{"speaker": "NAINA", "text": "Solar plants <laugh> tripping |right| again at 9.7%", "style": "dry"},
+SCRIPT = {"segments": [{"heading": h, "turns": [{"speaker": "NAINA", "text": f"{h}. Solar plants <laugh> tripping |right| again at 9.7%", "style": "dry"},
                                                 {"speaker": "KABIR", "text": "Because the feeder failed", "style": ""}]} for h in ("A", "B")]}
 
 
@@ -51,3 +51,12 @@ def test_long_segments_are_cut_without_stubs():
     turns = [{"speaker": "NAINA", "text": "word " * 100}] * 6
     assert [len(p) for p in audio.parts_of({"turns": turns})] == [6]
     assert [len(p) for p in audio.parts_of({"turns": turns * 2})] == [5, 7]
+
+
+def test_parts_voiced_before_the_allowance_ran_out_are_not_voiced_again(tmp_path):
+    one = {**VOICE, "models": ["one"]}
+    with pytest.raises(QuotaExhausted):
+        audio.narrate(SCRIPT, one, {}, tmp_path / "a.wav", FakeVoices(quota=1))
+    tomorrow = FakeVoices()
+    audio.narrate(SCRIPT, one, {}, tmp_path / "a.wav", tomorrow)
+    assert len(tomorrow.asked) == 1

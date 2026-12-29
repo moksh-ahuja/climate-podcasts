@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import base64
 import difflib
+import hashlib
+import json
 import re
 import subprocess
 
@@ -81,10 +83,16 @@ def _level(sound):
     return sound * min(0.08 / (np.sqrt(np.mean(loud ** 2)) if len(loud) else 1), 8)
 
 
-def _part(llm, model, listener, turns, voice, say_as):
+def _part(llm, model, listener, turns, voice, say_as, keep):
+    """Voices one part, or takes it from an earlier run that was cut short by the daily allowance."""
+    request = speech_request(turns, voice, say_as)
+    saved = keep / (hashlib.sha256(json.dumps([model, request], sort_keys=True).encode()).hexdigest()[:20] + ".flac")
+    if saved.exists():
+        print("  part already voiced", flush=True)
+        return sf.read(saved, dtype="float32")[0]
     best, score = None, -1.0
     for _ in range(2):
-        sound = llm.send([model], speech_request(turns, voice, say_as), _sound)
+        sound = llm.send([model], request, _sound)
         try:
             match = heard(llm, listener, sound, turns, say_as)
         except (QuotaExhausted, LLMError) as e:
@@ -94,7 +102,10 @@ def _part(llm, model, listener, turns, voice, say_as):
         if match > score:
             best, score = sound, match
         if score >= MIN_MATCH:
-            return _level(best)
+            best = _level(best)
+            keep.mkdir(parents=True, exist_ok=True)
+            sf.write(saved, best, RATE)
+            return best
     raise LLMError(f"the voices garbled a passage twice ({score:.0%} heard as written)")
 
 
@@ -112,7 +123,7 @@ def narrate(script, voice, say_as, wav, llm, closing=""):
             for seg in segments:
                 chapters.append((length, seg["heading"]))
                 for turns in parts_of(seg):
-                    sound = _part(llm, model, voice["listener"], turns, voice, say_as)
+                    sound = _part(llm, model, voice["listener"], turns, voice, say_as, wav.parent / "parts")
                     chunks += [sound, np.zeros(int(RATE * 0.35), dtype=np.float32)]
                     length += len(sound) / RATE + 0.35
         except QuotaExhausted:
