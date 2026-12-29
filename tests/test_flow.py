@@ -180,3 +180,17 @@ def test_agreeing_noises_and_gestures_are_removed():
     turns = [{"speaker": "NAINA", "text": "Exactly. When it sags, it trips.", "style": "shrugging"}, {"speaker": "KABIR", "text": "Exactly.", "style": "amused"}]
     tidy({"segments": [{"turns": turns}]})
     assert [(t["text"], t["style"]) for t in turns] == [("When it sags, it trips.", ""), ("Exactly.", "amused")]
+
+
+def test_busy_models_get_another_round_later():
+    from ceewcast.llm import Busy
+    waits, answers = [], [Busy("a"), Busy("b"), "ok"]
+    g = Gemini("k", sleep=waits.append, rounds=3)
+
+    def one_round(models, body, read):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+    g._round = one_round
+    assert g.send(["m"], {}, None) == "ok" and waits == [900, 900]

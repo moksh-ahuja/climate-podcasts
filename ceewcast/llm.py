@@ -28,7 +28,8 @@ class KeyRefused(LLMError):
 
 
 class Gemini:
-    def __init__(self, key, sleep=time.sleep):
+    def __init__(self, key, sleep=time.sleep, rounds=1):
+        self.rounds = rounds              # how often to go round all the models when Google is overloaded
         self.http = requests.Session()
         self.http.headers["x-goog-api-key"] = key
         self.sleep = sleep
@@ -88,6 +89,17 @@ class Gemini:
         return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
 
     def send(self, models, body, read):
+        """One round of the models, and more after a quarter of an hour's wait each if Google is overloaded."""
+        for left in reversed(range(self.rounds)):
+            try:
+                return self._round(models, body, read)
+            except Busy as e:
+                if not left:
+                    raise
+                print(f"  all busy ({e}), waiting", flush=True)
+                self.sleep(900)
+
+    def _round(self, models, body, read):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
         last = None
         for model in models:
