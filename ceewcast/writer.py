@@ -36,12 +36,14 @@ def numbered(script):
 
 def measure(script):
     """Word count, and what the producer needs to know about the rhythm."""
-    lengths = [len(t["text"].split()) for t in turns_of(script)] or [0]
+    turns = turns_of(script)
+    lengths = [len(t["text"].split()) for t in turns] or [0]
     words = sum(lengths)
-    kabir = sum(len(t["text"].split()) for t in turns_of(script) if t["speaker"] == P.HOSTS[1])
-    return words, (f"{words} words in {len(lengths)} turns, {words / len(lengths):.0f} words a turn on average (aim for 15 to 22), "
-                   f"{sum(n > 45 for n in lengths)} turns over 45 words, {sum(n < 10 for n in lengths)} under 10. "
-                   f"Kabir has {100 * kabir / max(1, words):.0f}% of the words (aim for 35 to 45).")
+    kabir = sum(n for n, t in zip(lengths, turns) if t["speaker"] == P.HOSTS[1])
+    long = sum(n >= 60 for n in lengths)
+    return words, (f"{words} words in {len(lengths)} turns, {words / len(lengths):.0f} words a turn on average (aim for 32 to 50), "
+                   f"{long} full explanations of 60 words or more (aim for 10 to 16), {sum(n < 10 for n in lengths)} turns under 10 words (aim for fewer than 12). "
+                   f"Kabir has {100 * kabir / max(1, words):.0f}% of the words (aim for 25 to 35).")
 
 
 AGREEING = re.compile(r"^(?:exactly|absolutely|spot on|makes sense|right)[.!,]\s+(?=\S)", re.I)
@@ -64,15 +66,22 @@ LABEL = re.compile(rf"^\s*(?:\[?\d+\]?\s*)?(?:{'|'.join(P.HOSTS)})\s*:\s*", re.I
 def caught(script):
     """Lines that break the show's rules in ways code can see."""
     out = []
+    short = 0
     for i, t in enumerate(turns_of(script), 1):
         spoken = re.sub(r"<[^>]*>|\|[^|]*\|", "", t["text"]).strip()
         if m := P.BANNED.search(spoken):
             out.append(f'- [{i}] says "{m.group()}"')
         count = sum(value > 10 or value % 1 != 0 for _, value, _ in figures(spoken))
-        if count > 2:
+        long = len(spoken.split()) >= 60
+        if count > (4 if long else 2):
             out.append(f"- [{i}] has {count} figures in one turn")
-        if len(spoken.split()) > 70:
+        if len(spoken.split()) > 170:
             out.append(f"- [{i}] runs to {len(spoken.split())} words")
+        if i > 8 and (m := P.TEASE.search(spoken)):
+            out.append(f'- [{i}] teases ("{m.group()}") when it should just say it')
+        short = short + 1 if len(spoken.split()) < 15 else 0
+        if short == 6:
+            out.append(f"- [{i - 5}] to [{i}] and maybe beyond are crumbs. Merge them into one or two proper turns")
         if t["speaker"] == P.HOSTS[1] and P.FEEDER.match(spoken):
             out.append(f"- [{i}] is an empty question")
     return "\n".join(out) or "(none)"
@@ -138,7 +147,7 @@ class Writer:
             P.TREATMENT_SCHEMA, temperature=0.9))
         # Writing without the report in view stops the script from sounding like it.
         script = self._kept(f"episode-{n}.draft.json", lambda: self._ask("writer_models", P.WRITE.format(
-            **story, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), low=low, high=high, ending=ending, example=P.EXAMPLE,
+            **story, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), low=low, high=high, seg=(low + high) // 2 // max(1, len(treatment.get("beats", []))), ending=ending, example=P.EXAMPLE,
             terms="\n".join(f"- {t['term']}: {t['gloss']}" for t in plan["terms"])), P.SCRIPT_SCHEMA, report=False, temperature=1.0))
         words, metrics = measure(script)
         if words >= low * 0.6:

@@ -173,7 +173,15 @@ def test_robotic_lines_are_caught():
     lines = [("KABIR", "And the financial impact? What did they find?"), ("KABIR", "Which three?"), ("NAINA", "Exactly. It was massive."),
              ("NAINA", "It went from 9.7% to 23.7% in 2024."), ("KABIR", "Oh. He isn't choosing two o'clock."), ("NAINA", "There is a subsidy for exactly one thing.")]
     report = caught({"segments": [{"heading": "h", "turns": [{"speaker": s, "text": t} for s, t in lines]}]})
-    assert [line[3] for line in report.splitlines()] == ["2", "3", "4"]
+    assert [line[3] for line in report.splitlines()[:3]] == ["2", "3", "4"]
+    assert "crumbs" in report                 # six short lines in a row
+
+
+def test_teasing_after_the_opening_is_caught():
+    turns = [{"speaker": "NAINA", "text": "The feeder sags every winter afternoon because the pumps all start together, and the plant then trips on low voltage."}] * 9
+    turns = turns + [{"speaker": "NAINA", "text": "And it gets worse, because the plant trips again in the evening when the same pumps are switched off one after another."}]
+    report = caught({"segments": [{"heading": "h", "turns": turns}]})
+    assert report.startswith("- [10] teases") and "\n" not in report
 
 
 def test_agreeing_noises_and_gestures_are_removed():

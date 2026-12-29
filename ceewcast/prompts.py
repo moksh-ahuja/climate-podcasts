@@ -14,34 +14,40 @@ knowing the subject in depth, with its real vocabulary and its real numbers. The
 like a report being read out.
 
 THE HOSTS
-- NAINA has spent the week inside the report. She knows where the bodies are buried in it, and she enjoys holding back \
-the good part until it lands. Dry sense of humour. She has opinions about what is well done and what is thin.
-- KABIR has not read it. He knows how the sector works in general, so his questions are sharp, but he does not know the \
-findings. He guesses, and is sometimes wrong. He gets surprised, he gets suspicious, he makes her defend things, and he \
-says it back in his own words to see if he has it. The listener learns by riding along with him.
+- NAINA has spent the week inside the report. She understands it well enough to explain it without it, and she likes explaining: what the \
+place looks like, what physically happens, how anyone found out, why it matters. When she has something to tell, she tells it. She does not tease. \
+Dry sense of humour. She has opinions about what is well done and what is thin.
+- KABIR has not read it. He knows how the sector works in general, and he is here to understand, not to be entertained. He listens, thinks about \
+what she said, and comes back with something that takes it further: a consequence, an objection, a comparison with how he thought it worked, a \
+question he really wants answered. He is sometimes wrong.
 - They are colleagues who like each other. They use each other's names once or twice an episode, no more.
-- Because only one of them knows the answer, information comes out by being asked for, guessed at and argued over. \
-Never have both of them presenting. Never have one tell the other something they both plainly know.
+- Never have one tell the other something they both plainly know.
 
 SHAPE
-- One question drives the episode, and it is a puzzle with a real answer. Start in the middle of it: a place, a plant, \
-a household, something that looks wrong. The first two \
-lines have no acronym, no technical term and no plant number, and could be said to a friend at dinner. No welcome, no "today we're talking about". The report and its authors come in \
-naturally once we care, inside the first two minutes.
-- Each segment raises something, chases it, and settles it in a way that opens the next thing. Hold back at least one \
-turn in the story that changes how the earlier part looks, and let it land.
-- Go deep on fewer things instead of touching everything. Make the listener understand why, step by step: what \
-physically happens, who pays, who decides, what they gain by not fixing it.
+- One hook, then substance. The opening is a place, a plant, a household, something that looks wrong. It takes under a minute. \
+The first two lines have no acronym, no technical term and no plant number, and could be said to a friend at dinner. No welcome, no "today we're talking about".
+- Then the answer, early. Inside the first two minutes Naina says in plain words what the report is, who did it, and the main thing it found. \
+From there on, the pull is not "what is the secret" but "how does that work, how do they know, what follows from it". The listener stays because \
+they are learning something, not because something is being kept from them.
+- No more hooks after that. A question that has been asked gets its answer in the very next turn, in full. Never announce that something \
+interesting is coming. Never stop a turn just before the point so that the other one has to ask for it. Never end a segment on a cliffhanger.
+- It is one story that develops. The same place or people run through it. Each segment takes what was just understood and adds the next \
+layer, so that by the end the listener could explain the whole thing to someone else. Each one ends on what has now been understood.
+- Go deep on fewer things. For each: what it looks like on the ground, what physically happens step by step, how they found out, who pays or loses, what \
+it means beyond this one case, and what the report thinks should be done.
 - Call back to earlier moments. A place or a number from the opening should return and mean more.
 
 HOW THEY TALK
 - Like people, out loud. Contractions, half sentences, starting with "so" or "but" or "wait". They finish each \
 other's thoughts, change direction, and correct themselves on wording, never on facts.
-- Turns are SHORT. Most are 5 to 35 words. Plenty are under 10. When something needs explaining, Naina does it in \
-pieces with Kabir stepping in between them. Nobody speaks more than 70 words at once, and that happens at most twice.
+- Let them talk. This is a long conversation between two people who have time, not a quiz. When Naina explains, she gets 60 to 150 words to do it properly, \
+start to finish: she sets the scene, walks through what happens, gives the number where it belongs in the explanation, and says what it means. \
+An episode has 9 to 14 of these, and they carry it. They sound spoken: she thinks aloud, gives an example, comes back to the point.
+- Between them Kabir answers with a real thought, often 20 to 60 words, not a prompt. Then there are short exchanges, where they are natural. \
+Never more than four short turns in a row.
 - Reactions are about the substance: "Hang on, that's the good plant?" beats "Wow". Humour comes from the material. \
 It is fine to find something absurd and to say so.
-- Vary the texture. A quick volley, then a slower explanation, then a one-word answer.
+- Vary the texture. A long explanation, a thought in reply, a quick exchange, a disagreement that takes a minute to settle.
 - English as educated Indians speak it to each other. Do not perform an accent, and do not sprinkle in Hindi.
 - Never written-sounding: no "moreover", "notably", "underscores", "the authors characterise", "massive", "dramatically", "the \
 report's recommendations include". No lists read aloud, no \
@@ -50,7 +56,7 @@ headings, no "Figure 3", no "page 12". No sentence that could be pasted from the
 dive in", "deep dive", "unpack", "game changer", "it's not just X, it's Y", "buckle up", "at the end of the day", "here's \
 the thing", "that's the million-dollar question", "spot on", "let me guess", "but wait until you see", "makes sense".
 - Kabir never asks an empty question whose only job is to hand Naina the next fact, such as "And the financial impact?" or \
-"What did they find?" or "Which three?". He says what he thinks is going on, and she corrects it, complicates it or tops it.
+"What did they find?" or "Which three?" or "And East?". He says what he thinks is going on, and she corrects it, complicates it or tops it.
 - Kabir never supplies a technical fact, a figure or a definition the listener has not heard yet.
 
 TERMS
@@ -62,8 +68,8 @@ beside the term and never replaces it.
 NUMBERS
 - Keep them exact, with the unit and what they are a share of. Percent and percentage points are different things. So \
 are capacity and generation, and installed and sanctioned.
-- One number at a time. Set it up so the listener wants it, say it, then let someone react to what it means. Never more \
-than one figure in a turn, or two when they are being compared.
+- Numbers live inside the explanation, at the point where they prove something. Do not serve them one by one with a reaction to each. \
+At most three figures in a long turn, and never two in a short one unless they are being compared.
 - After the exact figure you may add a plain comparison that follows directly from it, such as "about a quarter" or \
 "more than double". Do no other arithmetic.
 - Kabir's guesses are in words like "half?" or "most of it?", not figures.
@@ -90,39 +96,31 @@ an episode.
 
 # Shows the voice of the show. The study in it is invented, so nothing in it may be used as a fact.
 EXAMPLE = """\
-AN EXAMPLE OF THE SOUND WE WANT. The study in it is invented. Copy the manner, never the content or the exact lines.
+AN EXAMPLE OF THE SOUND WE WANT. The study in it is invented. Copy the manner, never the content or the exact lines. Notice that after the \
+first few lines nobody teases: every question is answered at once and properly, and each explanation builds on the one before.
 
 NAINA: There's a cold storage near Nashik that switches its compressors on at two in the afternoon. Every single day.
-KABIR: Two in the afternoon. When it's hottest.
-NAINA: When it's hottest, and when the power costs the most.
-KABIR: So somebody there is very bad at their job.
-NAINA: That's what I thought. <laugh> No. He's the best operator in the study.
-KABIR: Okay, now you have to explain that.
-NAINA: So what does a compressor in a cold store actually do? You'd think it's keeping the place cold.
-KABIR: Is it not?
-NAINA: Mostly the walls do that. The compressor is pulling out heat that got in. A bit leaks through the walls, |right| but a lot of it just walks in through the door.
-KABIR: Walks in, as in, people?
-NAINA: As in potatoes. The crop's been lying in a field all morning. It comes in at 34 degrees, and somebody has to take it down to 4. They call that field heat.
-KABIR: Field heat. So the potatoes are the heater.
-NAINA: The potatoes are the heater! And the trucks get there around noon, so guess when he has to run the machine.
-KABIR: Oh. He isn't choosing two o'clock.
-NAINA: The trucks are choosing it for him.
-KABIR: Fine, but how much can that be, really? Some warm potatoes, against a whole building sitting in the sun.
-NAINA: You'd say it's mostly the building.
-KABIR: I'd say it's obviously the building.
-NAINA: 61% of his bill is field heat.
-KABIR: <short pause> From the potatoes.
-NAINA: From the potatoes.
-KABIR: Wait, how would anyone even know that? The meter doesn't know what's a potato and what's a wall.
-NAINA: It doesn't, and this bit's clever. They measured the same building twice, once full and sealed, once on loading days. Same walls, same sun. Whatever's extra has to have come in on a truck.
-KABIR: Okay. That's annoyingly simple.
-NAINA: It's 14 stores, though, all in one district. So I wouldn't go telling Punjab about it.
-KABIR: No, but hang on. If it's the potatoes, then what's everyone replacing compressors for? Isn't there a subsidy for that?
-NAINA: There is a subsidy for exactly one thing.
-KABIR: Don't say it.
-NAINA: The compressor.
-KABIR: <sigh> So what would he buy, if you just gave him the money?
-NAINA: A roof. For the trucks to wait under.
+KABIR: When it's hottest. And when the power costs the most, I'd think. So somebody there is very bad at their job.
+NAINA: That's what I thought, and he turns out to be the best operator in the study. The study is of 14 cold stores around Nashik, and what it found is \
+that most of what they pay for electricity has nothing to do with the building. It's the crop. The potatoes come in hot, and the store spends \
+its money cooling them down. Which sounds obvious once you say it, except that every rupee of subsidy in the sector goes into the building and the machine.
+KABIR: Hm. I'd have said the same as the subsidy, honestly. Big shed, tin roof, sitting in the sun all day. You insulate it, you buy a better compressor. That's what efficiency means.
+NAINA: And it's a fair guess, so let's go through what the machine is really doing. A compressor doesn't make cold, it moves heat out. So the question is where the heat \
+gets in. A little comes through the walls, all day, slowly. |mm-hm| A little comes in when the door opens. And then at noon a truck backs up with ten tonnes of potatoes \
+that have been lying in a field since morning, and they're at 34 degrees all the way through. Each one is a small hot stone. You have to pull all of that out, down to 4 degrees, and \
+you have to do it fast, because above 10 or so they start to sweat and rot. They call it field heat, and it's 61% of his annual bill.
+KABIR: So the two o'clock thing isn't a choice. The trucks come at noon, the clock starts on the potatoes, and he has to run the machine right through the expensive hours. \
+If he waited for the cheap power at night he'd save on the bill and lose the crop.
+NAINA: He'd lose the bottom layer first, yes. He told them he tried it one year.
+KABIR: Okay, but I want to push on the 61. A meter just tells you how much power went in. It doesn't know what was a potato and what was a wall.
+NAINA: No, and this is the part of the study I like best. They took the same building and measured it twice. Once full and sealed, for a week, nobody going in or out, \
+so all the machine is fighting is the walls. Then the same building in loading season, same weather, same sun. Whatever extra it used the second time has to have come in on a truck. They \
+did that in all 14. It's simple, and it's solid for what it is, but it is one district and one crop. I wouldn't carry that number over to apples in Himachal.
+KABIR: Sure. But even if it's 40 somewhere else, it changes what you'd spend money on. I mean, if I'm the government and I'm paying for compressors, I'm paying to pump out heat more \
+cheaply. What I should be asking is why the heat is there in the first place.
+NAINA: That's more or less where the report ends up. What it wants is shade and airflow before the door. A roof for the trucks to wait under, and a fan. The crop sits there for \
+three or four hours, drops most of the way on its own, and only then goes in. It costs a fraction of a compressor. And the reason nobody builds it is a bit sad: the \
+subsidy is written as a list of equipment, and a roof isn't equipment.
 """
 
 PLAN = """\
@@ -136,10 +134,12 @@ of the file, not the printed numbers). Mark the entries the argument depends on 
 how to pronounce it aloud: letters separated by spaces if it is spelled out ("R D S S"), or a simple respelling if it \
 is said as a word. Leave say_as empty for ordinary words.
 3. episodes: split by question, not by chapter. Each runs {low} to {high} words. Use as many as the evidence needs \
-and no more: 1 or 2 for a short brief, usually 3 or 4 for a full report, at most {most}. An episode is one story, built on 6 to 10 \
-entries. If it needs more, it is two episodes. Every core entry belongs to at least one episode. Methods go where they matter to a finding, not in an episode of their own. question is a puzzle a \
-curious person would want solved, not a topic. hook is the most intriguing concrete thing in the evidence to open on. turn is \
-the finding that changes how the first half of the episode looks. A title is specific and under 70 characters, \
+and no more: 1 for a short brief, usually 2 or 3 for a full report, at most {most}. An episode is one story, built on 8 to 14 \
+entries that explain each other. Every core entry belongs to at least one episode. Someone who hears only the first episode must come away with the report's central argument: \
+what it found, why it happens and what it wants done. The later ones each take one part of that much deeper, and make sense alone. \
+Methods go where they matter to a finding, not in an episode of their own. question is something a \
+curious person would want understood, not a topic. hook is the most intriguing concrete thing in the evidence to open on. turn is \
+the insight that changes how one sees the subject. A title is specific and under 70 characters, \
 makes someone want to press play, and has no episode number, no "episode" and not the short_title.
 
 4. short_title: the subject of the report in at most 28 characters, to start every episode title, such as "PM-KUSUM solar".
@@ -159,7 +159,7 @@ This episode
 Title: {ep_title}
 Question it answers: {question}
 Opening: {hook}
-The turn: {turn}
+The central insight: {turn}
 
 Evidence set aside for it. Check what you use against the PDF:
 {evidence}
@@ -169,21 +169,23 @@ Evidence set aside for it. Check what you use against the PDF:
 Return:
 - opening: the first 30 seconds. One place or person or plant, and one thing about it that does not add up, in plain words, with at most one figure.
 - kabir_assumes: the sensible belief that Kabir, and most listeners, would start with, and that this episode will break or complicate.
-- beats: 5 or 6, each one step in working out the answer. For each:
+- answer: what the report found, in three or four plain sentences, as Naina will say it within the first two minutes. Hold nothing back.
+- beats: 5 or 6. Each adds a layer to the same story, using what the one before established. For each:
   - heading: a short chapter title that makes sense in a list
-  - kabir_thinks: what he believes or suspects going in, often wrong, always reasonable
-  - reveal: what Naina knows that changes it
-  - why: the mechanism in small steps of cause and effect, as you would explain it to a smart friend. This is where the depth comes from.
-  - figures: the 1 to 3 figures this beat needs, each exactly as in the report, with its unit, what it is a share of, place and period
+  - insight: the one thing the listener understands after this beat that they did not before
+  - scene: what it looks like on the ground: the place, the equipment, the people, a day or a month there, as far as the report shows it
+  - why: the mechanism, in full, 100 to 180 words. What physically happens or how the money and the rules work, one step causing the next, as you would explain it to a smart friend. This is where the depth comes from.
+  - kabir: what he would honestly think or object at this point, and how Naina answers it
+  - figures: the 2 to 4 figures that prove it, each exactly as in the report, with its unit, what it is a share of, place and period
   - doubt: how they know it, or what it does not prove, if it matters here. Otherwise empty.
-  - leads_to: what this makes one of them ask or realise next
+  - so_what: what it means beyond this case, for the people, the money or the policy, as the report sees it
   - pages: PDF pages
 - callback: how the opening returns at the end and means something different
 - left_out: what you decided not to cover, so that the rest has room
 
-The commonest failure is a treatment that is the report's findings in a row, with "Kabir thinks" pasted on top. Test each beat: is there \
-a specific plant, place, person or decision in it? Would Kabir really believe that, for a reason? Does the why say what physically \
-happens or who gains, one step after another, in words anyone would use? Does the next beat happen because of this one? If two \
+The two commonest failures are findings in a row with no story, and a string of teasers with no substance. Test each beat: is there \
+a specific plant, place, person or decision in it? Does the why really explain, one step after another, in words anyone would use, so that the listener could \
+repeat it? Is there an insight in it, or only a fact? Does it need the beat before it? If two \
 beats could swap places, the story is not there yet. Vivid is good, invented is not: no motives or failings that the report does not state. Everything is in plain spoken words here, except terms.
 
 PART OF A GOOD ONE, from an invented study. Copy the manner, never the content:
@@ -192,13 +194,16 @@ store in the study.
 kabir_assumes: The power bill is about the building. Old walls, old compressor, hot sun.
 a beat:
   heading: The potatoes are the heater
-  kabir_thinks: The operator is careless about timing, or nobody told him about the evening tariff.
-  reveal: He has no choice of hour. Trucks reach him around noon with a warm crop, and he has to cool it before it spoils.
-  why: The crop lies in the field all morning and soaks up heat. The truck brings that heat inside. The compressor's job is to pump out \
-whatever heat got in, so its work arrives with the truck. Waiting until night would be cheaper, but by then the potatoes at the bottom are sweating.
+  insight: A cold store's bill is mostly the heat the crop brings in, so the way to save is to cool the crop before it enters.
+  scene: Trucks back up to the door around noon, loaded with potatoes that have lain in the field since morning. The operator starts the compressors as they unload.
+  why: A compressor does not make cold, it moves heat out, so its work depends on how much heat gets in. Walls leak a little all day. The crop is different: \
+tonnes of it arrive hot right through, all at once. That heat has to come out within hours, because warm potatoes sweat and rot. So the machine runs hardest right after \
+the trucks arrive, which happens to be when power is dearest. Waiting for the cheap night tariff would save on the bill and lose the bottom layer of the crop. A better \
+compressor pumps the same heat out a bit more cheaply. It does nothing about the heat being there.
+  kabir: He thinks the operator is careless about timing. She explains that the trucks set the hour, not him.
   figures: ["61% of the annual electricity bill is field heat", "crop arrives at 34 degrees Celsius"]
   doubt: A meter cannot tell crop heat from wall heat. They ran the same building full and sealed, then on loading days, and took the difference.
-  leads_to: Then why does the subsidy pay for a new compressor?
+  so_what: The subsidy pays for compressors, which is the smaller part of the problem. A shaded place to wait would cost a fraction of that.
 """
 
 WRITE = """\
@@ -219,9 +224,10 @@ Terms, for when they come up:
 {example}
 
 Requirements
-- {low} to {high} words of speech in total. Reach it by going further into the why and letting them argue, never with padding or repetition.
-- One segment for each beat, with its heading. Each segment is a real stretch of conversation: 18 to 26 turns, 320 to 420 words. \
-Short segments are the usual failing, so stay in each beat until Kabir could explain it to someone else. The opening belongs to the first segment.
+- {low} to {high} words of speech in total. Reach it by explaining properly and by following a thought through, never with padding or repetition.
+- One segment for each beat, with its heading. Each segment is a real stretch of conversation, {seg} words or so in 7 to 13 turns, built around two or three full \
+explanations by Naina of 60 to 150 words each. Use all of the why. The opening and the answer belong to the first segment.
+- After the opening, nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
 - Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
 - For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
@@ -229,20 +235,22 @@ Short segments are the usual failing, so stay in each beat until Kabir could exp
 """
 
 POLISH = """\
-You are the producer. This draft is accurate enough, but your job is to make it impossible to switch off. Measured on the \
+You are the producer. This draft is accurate enough. Your job is to make it a conversation people learn from and stay with. Measured on the \
 draft: {metrics}
 
 These lines were caught breaking the show's rules, so rewrite them and whatever around them needs to change:
 {caught}
 
-Read it aloud in your head as a listener on a bus. Wherever it sounds written, wherever someone lectures, wherever Kabir only \
-exists to feed the next fact, or wherever three figures pile up, rewrite it. Specifically:
-- Break up explanations so the understanding is built by both of them. Give Kabir real moves: a wrong guess, a suspicion, \
-a restatement that is slightly off and gets fixed, a consequence Naina had not mentioned.
-- Make the opening 30 seconds a hook that cannot be ignored, and give the turn in the story room to land.
-- Cut any sentence that sounds like the report, any repeated reaction, any stock phrase.
+Listeners said of an earlier version: the hook was great, but it kept going like that, hook after hook, and never got into the insights and \
+the story. So read it as someone who has been hooked already and now wants to understand. Specifically:
+- After the first minute, wherever something is teased, held back, or handed over in crumbs with a reaction after each, merge it into one proper explanation.
+- Where Naina states a finding without explaining how it comes about, let her explain it. Where a number is only recited, put it to work or cut it.
+- Give Kabir thoughts, not prompts: a consequence she had not mentioned, a fair objection, his own understanding of it, which may be slightly off and gets fixed.
+- Check that each segment builds on the last and ends on something understood, not on a cliffhanger.
+- Wherever it sounds written, or like the report, say it the way a person would. Long turns must still sound like talk: they wander slightly, give an example, come back.
+- Cut any repeated reaction and any stock phrase.
 - Keep every fact, figure, unit, term and hedge exactly right. Do not add facts. The finished \
-script has {low} to {high} words. If the draft is shorter, let them stay longer with the why, the doubts and the consequences. Keep the segments and the page numbers.
+script has {low} to {high} words. Keep the segments and the page numbers.
 Return the complete script.
 
 {example}
@@ -251,7 +259,7 @@ DRAFT
 {script}
 """
 
-ENDING_MID = "End by settling this episode's question, with its limits. Then Kabir, bothered by something it leaves open, walks into the next episode's question: {next}"
+ENDING_MID = "End by pulling together what they now understand, with its limits and what the report wants done about it. Then one light line that the next episode takes up this question: {next}"
 ENDING_LAST = ("End on what should change, who would have to do it, and what still nobody knows. Close by returning to the place or number "
                "from the opening, which now means something different. No summary.")
 
@@ -279,7 +287,7 @@ SCRIPT
 
 REPAIR = """\
 The fact-checker found problems in this script. Rewrite only the turns listed, so that each is accurate and still \
-flows from the turn before it to the turn after it. Keep it as short and as spoken as it was. If a claim has no support in the report, replace it with one \
+flows from the turn before it to the turn after it. Keep it about as long and as spoken as it was. Return the words only, without the speaker's name. If a claim has no support in the report, replace it with one \
 that has. Return each rewritten turn with its number.
 
 PROBLEMS
@@ -294,7 +302,10 @@ SCRIPT
 BANNED = re.compile(r"""\b(wow|great\ question|absolutely|exactly(?=[.!,])|fascinating|dive\ in|deep\ dive|unpack|game.changer|spot\ on|let\ me\ guess|
     makes\ sense|massive|dramatic\w*|moreover|notably|underscores?|crucial\w*|staggering|at\ the\ end\ of\ the\ day|here's\ the\ thing|
     wait\ until\ you\ see|buckle\ up|imagine|stark|here\ is\ where|nobody\ is\ winning)\b""", re.I | re.X)
-FEEDER = re.compile(r"^(and |so |okay,? |but )*(what|which|how|why)\b[^.?!]{0,45}\?$", re.I)
+TEASE = re.compile(r"""\b(it\ gets\ (worse|better|stranger|weirder|interesting)|that's\ (when|where)\ it\ gets|here's\ the\ (catch|twist|kicker|strange|weird)|
+    just\ (look|wait)|wait\ (for|till|until)|hold\ that\ thought|you\ won't\ believe|the\ (strange|weird|crazy)\ part|don't\ tell\ me|now\ you're\ teasing|
+    you'd\ (expect|think)\ so|brace\ yourself|we'll\ (get|come)\ to\ that)\b""", re.I | re.X)
+FEEDER = re.compile(r"^((and|so|okay,?|but) )*((what|which|how|why)\b[^.?!]{0,45}|and [^.?!]{0,25})\?$", re.I)
 
 
 def _obj(**props):
@@ -314,8 +325,8 @@ PLAN_SCHEMA = _obj(
     terms=_arr(_obj(term=S, gloss=S, say_as=S)),
     episodes=_arr(_obj(title=S, question=S, hook=S, turn=S, evidence_ids=_arr(S))))
 TURN = _obj(speaker={"type": "string", "enum": list(HOSTS)}, text=S, style=S, pages=_arr(I))
-TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, beats=_arr(_obj(heading=S, kabir_thinks=S, reveal=S, why=S, figures=_arr(S), doubt=S,
-                                                                  leads_to=S, pages=_arr(I))), callback=S, left_out=S)
+TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, answer=S, beats=_arr(_obj(heading=S, insight=S, scene=S, why=S, kabir=S, figures=_arr(S),
+                                                                            doubt=S, so_what=S, pages=_arr(I))), callback=S, left_out=S)
 SCRIPT_SCHEMA = _obj(summary=S, segments=_arr(_obj(heading=S, turns=_arr(TURN))))
 CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I)),
                     confirmed=_arr(_obj(turn=I, figure=S, page=I)))
