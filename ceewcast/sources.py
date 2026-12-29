@@ -45,10 +45,11 @@ class Ceew:
             time.sleep(wait)
         for attempt in range(3):
             try:
-                r = self.http.get(url, timeout=120, **kw)
+                r = self.http.get(url, timeout=60, **kw)
                 if r.status_code < 500:
                     break
-            except requests.RequestException:
+            except requests.RequestException as e:
+                print(f"  {url}: {type(e).__name__}", flush=True)
                 if attempt == 2:
                     raise
             time.sleep(self.crawl_delay * (attempt + 1))

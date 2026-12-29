@@ -48,7 +48,7 @@ class Gemini:
                                         "X-Goog-Upload-Header-Content-Length": str(len(data)),
                                         "X-Goog-Upload-Header-Content-Type": "application/pdf"})
         self._ok(start)
-        done = self.http.post(start.headers["X-Goog-Upload-URL"], data=data, timeout=600,
+        done = self.http.post(start.headers["X-Goog-Upload-URL"], data=data, timeout=180,
                               headers={"X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize"})
         self._ok(done)
         info = done.json()["file"]
@@ -62,6 +62,7 @@ class Gemini:
         if info.get("state") != "ACTIVE":
             raise LLMError(f"Google could not process the PDF (state {info.get('state')})")
         self.uploads[path] = info["uri"]
+        print(f"  report uploaded, {len(data) / 1e6:.1f} MB", flush=True)
         return info["uri"]
 
     @staticmethod
@@ -89,7 +90,7 @@ class Gemini:
         return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
 
     def send(self, models, body, read):
-        """One round of the models, and more after a quarter of an hour's wait each if they are overloaded."""
+        """One round of the models, and more after a wait if they are overloaded: 5 minutes, then 15 each."""
         for left in reversed(range(self.rounds)):
             try:
                 return self._round(models, body, read)
@@ -97,7 +98,7 @@ class Gemini:
                 if not left:
                     raise
                 print(f"  all busy ({e}), waiting", flush=True)
-                self.sleep(900)
+                self.sleep(300 if left == self.rounds - 1 else 900)
 
     def _round(self, models, body, read):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
