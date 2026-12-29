@@ -109,7 +109,7 @@ class Gemini:
             for attempt in range(4):
                 started = time.monotonic()
                 try:
-                    r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=300)
+                    r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=540)
                 except requests.RequestException as e:
                     print(f"  {model}: {type(e).__name__} after {time.monotonic() - started:.0f} s", flush=True)
                     last = Busy(f"{model}: {type(e).__name__}")

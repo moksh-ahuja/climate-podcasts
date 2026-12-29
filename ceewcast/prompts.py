@@ -321,7 +321,8 @@ Compare every turn of the script with the PDF, charts and tables included. Repor
 - replaces the report's technical term with a vague one
 KABIR has not read the report. Do not report his questions, guesses or doubts, as long as NAINA puts a wrong one right. \
 Do not report opinions the hosts give as their own, jokes, everyday comparisons, or general explanations of how equipment and institutions work, unless they are wrong. \
-Do not report style. For each, give the turn number, what is wrong, what the report says, and the PDF page.
+Do not report style. severity is "serious" if a listener would come away believing something false that matters, or if a real party is treated unfairly: \
+any wrong figure, unit, place, cause or finding is serious. It is "minor" if the point is true in substance and only loosely put, such as which part of the study a correct figure came from. For each, give the turn number, what is wrong, what the report says, and the PDF page.
 If the script is sound, return an empty list.
 An automatic check could not find these in the PDF's text. They may be read from a chart, or be errors. Settle each one: \
 if the report supports it, list it in confirmed with the page, otherwise report it as an issue:
@@ -333,7 +334,9 @@ SCRIPT
 
 REPAIR = """\
 The fact-checker found problems in this script. Rewrite only the turns listed, so that each is accurate and still \
-flows from the turn before it to the turn after it. Keep it about as long and as spoken as it was. Return the words only, without the speaker's name. If a claim has no support in the report, replace it with one \
+flows from the turn before it to the turn after it. Correct by making it simpler, not by adding: drop or loosen the part that is wrong, and choose words that are plainly true, \
+such as "most plants" or "nearly every plant". Never pile on exceptions, thresholds, dataset names or extra figures to cover every case. The turn must not get longer, and must sound as spoken as before. \
+Return the words only, without the speaker's name. If a claim has no support in the report, replace it with one \
 that has. Return each rewritten turn with its number.
 
 PROBLEMS
@@ -376,6 +379,6 @@ TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, answer=S, argument=_arr(S), 
                                                                             view=S, doubt=S, so_what=S, pages=_arr(I))), callback=S, left_out=S)
 SCRIPT_SCHEMA = _obj(summary=S, segments=_arr(_obj(heading=S, turns=_arr(TURN))))
 REVIEW_SCHEMA = _obj(problems=_arr(_obj(turns=S, problem=S, instead=S)), keep=_arr(S))
-CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I)),
+CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I, severity={"type": "string", "enum": ["serious", "minor"]})),
                     confirmed=_arr(_obj(turn=I, figure=S, page=I)))
 REPAIR_SCHEMA = _obj(turns=_arr(_obj(turn=I, text=S, pages=_arr(I))))

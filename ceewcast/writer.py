@@ -201,7 +201,13 @@ class Writer:
                 save(path, script)
                 return
             if attempt == self.cfg["max_repairs"]:
-                break
+                serious = {x["turn"] for x in verdict["issues"] if x.get("severity") != "minor"} | {i for i, _m in hard}
+                problems = [p for p in problems if p[0] in serious]
+                if problems:
+                    break
+                script["checked"] = True         # what is left is true in substance and only loosely put
+                save(path, script)
+                return
             if not attempt:                  # while turns are being rewritten anyway, stock phrases go too
                 problems += [(int(m[1]), f"It {m[2]}. Say it plainly instead, and change no fact.") for m in re.finditer(r"^- \[(\d+)\] ((?:says|teases).*)$", caught(script), re.M)]
             fixed = self._ask("writer_models", P.REPAIR.format(issues="\n".join(f"- turn {i}: {m}" for i, m in problems),

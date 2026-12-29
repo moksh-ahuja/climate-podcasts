@@ -21,7 +21,7 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 4. Once every episode of the report has passed, voices them with Google's Indian English voices, both hosts in one conversation, listens back to catch skipped lines, and stores the audio in a GitHub release.
 5. Saves progress to `state.json` and `library/`, and publishes the feed. If a free allowance runs out, the next run carries on from there, without duplicates.
 
-A script that still has an unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. GitHub emails you only when a run achieves nothing because something is broken, such as a refused key.
+A script that still has a false or unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. GitHub emails you only when a run achieves nothing because something is broken, such as a refused key.
 
 ## Turn the schedule on or off
 

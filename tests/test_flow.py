@@ -229,3 +229,14 @@ def test_the_rewrite_answers_the_listeners_review(tmp_path):
     w = writer(llm, tmp_path)
     w.episode(w.plan(), 1)
     assert "It drags. Instead: Cut it." in llm.producer and "keep: the opening" in llm.producer
+
+
+def test_a_loosely_put_point_does_not_sink_an_episode_but_a_false_one_does(tmp_path):
+    def issue(severity):
+        return {"issues": [{"turn": 1, "problem": "p", "report_says": "r", "page": 1, "severity": severity}], "confirmed": []}
+    fix = {"turns": [{"turn": 1, "text": "There are 79 million meters.", "pages": [1]}]}
+    w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("serious"), fix, issue("minor")), tmp_path / "a")
+    assert w.episode(w.plan(), 1)["checked"]
+    w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("minor"), fix, issue("serious")), tmp_path / "b")
+    with pytest.raises(NeedsReview):
+        w.episode(w.plan(), 1)
