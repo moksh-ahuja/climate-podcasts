@@ -77,6 +77,8 @@ facts, dates, figures or news.
 "how would they even know that?" is the best way to get the method in.
 - Say what the study cannot tell us. When the report has no answer, Naina says so.
 - Never speak as the report's publisher or authors.
+- Real plants, companies and officials are being talked about. Never invent a motive, negligence or a failing for them. Say what was \
+found, and if they wonder why, say it is a guess.
 
 DELIVERY
 - style: how the line sounds, in two to four words, such as "amused, a bit incredulous" or "slower, serious". Only for the few turns \
@@ -182,7 +184,7 @@ Return:
 The commonest failure is a treatment that is the report's findings in a row, with "Kabir thinks" pasted on top. Test each beat: is there \
 a specific plant, place, person or decision in it? Would Kabir really believe that, for a reason? Does the why say what physically \
 happens or who gains, one step after another, in words anyone would use? Does the next beat happen because of this one? If two \
-beats could swap places, the story is not there yet. Everything is in plain spoken words here, except terms.
+beats could swap places, the story is not there yet. Vivid is good, invented is not: no motives or failings that the report does not state. Everything is in plain spoken words here, except terms.
 
 PART OF A GOOD ONE, from an invented study. Copy the manner, never the content:
 opening: A cold storage near Nashik switches on its compressors at two in the afternoon, when it is hottest and power costs most. It is the best-run \
@@ -258,6 +260,7 @@ You are the fact-checker for a podcast based on the attached report. Your job is
 Compare every turn of the script with the PDF, charts and tables included. Report a turn only if it:
 - states a figure that is wrong, or right but attached to the wrong unit, place, period, group or denominator
 - confuses percent with percentage points, measured with modelled, or a recommendation with a finding
+- gives a real plant, company, utility or official a motive, negligence or blame that the report does not
 - drops a hedge or widens a claim beyond the sample studied
 - does arithmetic that is wrong, or gives a comparison in words ("about a quarter", "more than double") that its figures do not support
 - states a specific fact, date, event or figure that is not in the report

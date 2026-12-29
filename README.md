@@ -7,13 +7,11 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 ## Set it up (once)
 
 1. Keep this repository **public**. Free GitHub Pages needs that, and Spotify has to be able to download the audio.
-2. Create a Gemini key at https://aistudio.google.com/apikey, in a project with billing off, so it cannot charge you. Save it under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.
+2. Create a Gemini key at https://aistudio.google.com/apikey, in a project with billing off, so it cannot charge you. Save it under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`. Then create a key on Mistral's free Experiment plan at https://console.mistral.ai and save it as `MISTRAL_API_KEY`. It steps in when Google's free models are overloaded, which is often.
 3. Under Settings > Pages, set Source to **GitHub Actions**.
 4. Put a contact address in `config.yaml` under `show: email`. It is public. Spotify sends its verification code there.
 5. Run it once: Actions > Podcast > Run workflow.
 6. When the first episode is out, go to https://creators.spotify.com, choose Add a new show > Find an existing show, and paste `https://OWNER.github.io/REPOSITORY/feed.xml`. Spotify checks the feed by itself from then on.
-
-The show runs from the `lab` branch, which is the default branch, because GitHub only runs schedules and publishes Pages from there. Experiments go on `trial`.
 
 ## What a run does
 
@@ -27,7 +25,6 @@ A script that still has an unsupported claim after two rewrites is never publish
 
 ## Change things
 
-- `cover.jpg`: the show's cover.
 - `config.yaml`: show name, publication types, how far back, reports per run, episode length, voices.
 - `ceewcast/prompts.py`: how the show sounds. Edit the EDITORIAL and EXAMPLE text.
 - `ceewcast/speech.py`: pronunciation. Add names to `SAY` as you hear them go wrong.
@@ -41,4 +38,4 @@ python -m ceewcast make URL --no-publish   # leave the MP3s in work/
 python -m ceewcast status                  # what is published, failed or skipped
 python -m pytest tests                     # needs pip install pytest
 ```
-`make` and `run` read `GEMINI_API_KEY` from the environment.
+`make` and `run` read `GEMINI_API_KEY` and, if set, `MISTRAL_API_KEY` from the environment. ffmpeg must be installed.

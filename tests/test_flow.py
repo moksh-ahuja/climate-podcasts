@@ -180,3 +180,35 @@ def test_agreeing_noises_and_gestures_are_removed():
     turns = [{"speaker": "NAINA", "text": "Exactly. When it sags, it trips.", "style": "shrugging"}, {"speaker": "KABIR", "text": "Exactly.", "style": "amused"}]
     tidy({"segments": [{"turns": turns}]})
     assert [(t["text"], t["style"]) for t in turns] == [("When it sags, it trips.", ""), ("Exactly.", "amused")]
+
+
+def test_busy_models_get_another_round_later():
+    from ceewcast.llm import Busy
+    waits, answers = [], [Busy("a"), Busy("b"), "ok"]
+    g = Gemini("k", sleep=waits.append, rounds=3)
+
+    def one_round(models, body, read, other):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+    g._round = one_round
+    assert g.send(["m"], {}, None) == "ok" and waits == [900, 900]
+
+
+def test_mistral_steps_in_when_google_is_overloaded(monkeypatch):
+    g = Gemini("google-key", sleep=lambda s: None, mistral_key="mk")
+    tries, sent = [], {}
+    g.http.post = lambda url, **kw: (tries.append(url), Reply(503, {}))[1]
+
+    def post(url, **kw):
+        sent.update(kw, url=url)
+        return Reply(200, {"choices": [{"message": {"content": [{"type": "thinking", "thinking": []}, {"type": "text", "text": '{"a": 2}'}]}}]})
+    monkeypatch.setattr("ceewcast.llm.requests.post", post)
+    assert g.ask(["gemini-x", "mistral-y"], "sys", "hello", {}) == {"a": 2}
+    assert len(tries) == 1 and "mistral.ai" in sent["url"] and "google-key" not in str(sent)
+    assert sent["json"]["messages"][1]["content"] == "hello"
+    g.mistral_key = None
+    from ceewcast.llm import Busy
+    with pytest.raises(Busy):
+        g.ask(["gemini-x", "mistral-y"], "", "", {})

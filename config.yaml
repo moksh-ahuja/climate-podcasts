@@ -14,8 +14,8 @@ script:
   words_per_episode: [1700, 2300]     # about 10 to 14 minutes
   max_episodes: 6
   # Tried in order. Each has its own free daily allowance, so a used-up model falls through to the next.
-  writer_models: [gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-flash-latest]
-  checker_models: [gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-3.8-flash, gemini-flash-latest]
+  writer_models: [gemini-3.8-flash, mistral-large-4, gemini-3.6-flash, gemini-3.5-flash]      # weaker models write noticeably worse, so wait instead
+  checker_models: [gemini-3.6-flash, mistral-large-4, gemini-3.5-flash, gemini-3.8-flash]
   max_repairs: 2
 
 voice:

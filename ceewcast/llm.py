@@ -1,4 +1,4 @@
-"""Gemini over plain HTTPS, built around the free tier's small daily allowance."""
+"""Gemini and Mistral over plain HTTPS, built around free tiers: small daily allowances and overloaded models."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,7 @@ import time
 import requests
 
 BASE = "https://generativelanguage.googleapis.com"
+MISTRAL = "https://api.mistral.ai/v1/chat/completions"
 MAX_PDF = 48 * 1024 * 1024
 
 
@@ -20,7 +21,7 @@ class LLMError(Exception):
 
 
 class Busy(LLMError):
-    """Google's free models are overloaded. Nothing is wrong with the report, so try again later."""
+    """The free models are overloaded. Nothing is wrong with the report, so try again later."""
 
 
 class KeyRefused(LLMError):
@@ -28,7 +29,9 @@ class KeyRefused(LLMError):
 
 
 class Gemini:
-    def __init__(self, key, sleep=time.sleep):
+    def __init__(self, key, sleep=time.sleep, rounds=1, mistral_key=None):
+        self.rounds = rounds              # how often to go round all the models when they are overloaded
+        self.mistral_key = mistral_key    # models named mistral-... are skipped without it
         self.http = requests.Session()
         self.http.headers["x-goog-api-key"] = key
         self.sleep = sleep
@@ -85,21 +88,46 @@ class Gemini:
                                      "maxOutputTokens": 60000}}
         if temperature is not None:
             body["generationConfig"]["temperature"] = temperature
-        return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
+        text = [system, "\n\n".join(f"[PDF page {i}]\n{t}" for i, t in enumerate(pages, 1)) + "\n\n" + prompt if pdf is not None else prompt]
+        other = {"messages": [{"role": role, "content": t} for role, t in zip(("system", "user"), text)],
+                 "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}}
+        if temperature is not None:
+            other["temperature"] = min(temperature, 0.8)
+        return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))), other)
 
-    def send(self, models, body, read):
+    def send(self, models, body, read, other=None):
+        """One round of the models, and more after a quarter of an hour's wait each if they are overloaded.
+
+        other is the same request in Mistral's form."""
+        for left in reversed(range(self.rounds)):
+            try:
+                return self._round(models, body, read, other)
+            except Busy as e:
+                if not left:
+                    raise
+                print(f"  all busy ({e}), waiting", flush=True)
+                self.sleep(900)
+
+    def _round(self, models, body, read, other=None):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
         last = None
+        models = [m for m in models if not m.startswith("mistral") or (self.mistral_key and other)]
         for model in models:
             if model in self.spent:
                 continue
+            ours = not model.startswith("mistral")
             for attempt in range(4):
                 started = time.monotonic()
                 try:
-                    r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=600)
+                    if ours:
+                        r = self.http.post(f"{BASE}/v1beta/models/{model}:generateContent", json=body, timeout=300)
+                    else:               # not through self.http, which carries the Gemini key
+                        r = requests.post(MISTRAL, json={"model": model, **other}, timeout=600, headers={"Authorization": f"Bearer {self.mistral_key}"})
                 except requests.RequestException as e:
                     print(f"  {model}: {type(e).__name__} after {time.monotonic() - started:.0f} s", flush=True)
                     last = Busy(f"{model}: {type(e).__name__}")
+                    if attempt or isinstance(e, requests.Timeout):      # a model that hangs once will likely hang again
+                        break
                     self.sleep(20 * (attempt + 1))
                     continue
                 print(f"  {model}: {r.status_code} after {time.monotonic() - started:.0f} s", flush=True)
@@ -116,16 +144,22 @@ class Gemini:
                     break
                 if r.status_code >= 500:
                     last = Busy(f"{model} returned {r.status_code}")
-                    if attempt:            # refused requests seem to use up the daily allowance too, so do not insist
-                        break
-                    self.sleep(15)
-                    continue
-                self._ok(r)
+                    break                  # Google counts refused requests against the daily allowance, so do not insist
+                if not ours and not r.ok:
+                    print(f"  {model}: {r.text[:300]}", flush=True)
+                    last = LLMError(f"Mistral returned {r.status_code}: {r.text[:300]}")
+                    self.spent.add(model)       # a refused key or request will not get better during this run
+                    break
+                if ours:
+                    self._ok(r)
                 try:
+                    if not ours:
+                        said = r.json()["choices"][0]["message"]["content"]
+                        return read([{"text": said}] if isinstance(said, str) else [c for c in said if c.get("type") == "text"])
                     cand = r.json()["candidates"][0]
                     return read(cand["content"]["parts"])
                 except (KeyError, IndexError, ValueError) as e:
                     last = LLMError(f"{model} sent an unusable answer ({type(e).__name__})")
-        if all(m in self.spent for m in models):
+        if all(m in self.spent for m in models) and not (last and not isinstance(last, Busy)):
             raise QuotaExhausted
         raise last or QuotaExhausted()

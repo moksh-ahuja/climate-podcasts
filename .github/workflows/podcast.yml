@@ -24,6 +24,7 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     env:
       GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       REPORT: ${{ inputs.report }}
     steps:
