@@ -7,7 +7,7 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 ## Set it up (once)
 
 1. Keep this repository **public**. Free GitHub Pages needs that, and Spotify has to be able to download the audio.
-2. Create a Gemini key at https://aistudio.google.com/apikey, in a project with billing off, so it cannot charge you. Save it under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`. Then create a key on Mistral's free Experiment plan at https://console.mistral.ai and save it as `MISTRAL_API_KEY`. It steps in when Google's free models are overloaded, which is often.
+2. Create a Gemini key at https://aistudio.google.com/apikey, in a project with billing off, so it cannot charge you. Save it under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`. Then create a key on Mistral's free Experiment plan at https://console.mistral.ai and save it as `CLIMATE_PODCASTS_MISTRAL`. It steps in when Google's free models are overloaded, which is often.
 3. Under Settings > Pages, set Source to **GitHub Actions**.
 4. Put a contact address in `config.yaml` under `show: email`. It is public. Spotify sends its verification code there.
 5. Run it once: Actions > Podcast > Run workflow.
