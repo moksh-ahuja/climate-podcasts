@@ -1,9 +1,4 @@
 start
 page read
 PDF downloaded
-1877 words in 127 turns, 15 words a turn on average (aim for 15 to 22), 0 turns over 45 words, 28 under 10. Kabir has 40% of the words (aim for 35 to 45). spent set()
-  gemini-3.8-flash-tts: 200 after 37 s
-  gemini-transcribe-1: 200 after 2 s
-  199 s voiced, 99% heard as written
-  gemini-3.8-flash-tts: 503 after 1 s
-  all busy (gemini-3.8-flash-tts returned 503), waiting
+1874 words in 127 turns, 15 words a turn on average (aim for 15 to 22), 0 turns over 45 words, 28 under 10. Kabir has 40% of the words (aim for 35 to 45). spent set()
