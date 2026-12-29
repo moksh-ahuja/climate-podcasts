@@ -6,3 +6,4 @@ ministral-14b-2512 ministral-14b-2512 262144 402 {"object":"error","message":"Yo
 ministral-3b-2512 ministral-3b-2512 131072 402 {"object":"error","message":"You need a subscription to access this API.","type":"billing_no_api_budget_configured","param":null,"code":"2314","raw_status_code" {}
 ministral-8b-2512 ministral-8b-2512 262144 402 {"object":"error","message":"You need a subscription to access this API.","type":"billing_no_api_budget_configured","param":null,"code":"2314","raw_status_code" {}
 voxtral-small-2507 Voxtral Small Transcribe 32768 402 {"object":"error","message":"You need a subscription to access this API.","type":"billing_no_api_budget_configured","param":null,"code":"2314","raw_status_code" {}
+Tue Dec 29 09:53:48 UTC 2026
