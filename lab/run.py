@@ -1,4 +1,4 @@
-"""Writes one whole episode with the real pipeline and voices it. Files go to lab/out3."""
+"""Writes one whole episode with the real pipeline and voices it once lab/voice-it exists. Files go to lab/out3."""
 import json, os, sys
 from pathlib import Path
 sys.path.insert(0, ".")
