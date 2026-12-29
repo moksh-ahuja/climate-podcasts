@@ -1,0 +1,96 @@
+{
+ "opening": "In Damoh district, a brand new 1-megawatt rural solar plant sits under a bright blue sky, but generates less than half the power of an identical plant just a couple of districts away in Sehore.",
+ "kabir_assumes": "Kabir assumes underperforming plants must have low-quality equipment, unwashed panels, or poor local weather conditions like heavy cloud cover.",
+ "beats": [
+  {
+   "heading": "The huge performance gap between identical plants",
+   "kabir_thinks": "Some regions in Madhya Pradesh must just get less sun, or some developers bought cheaper solar panels.",
+   "reveal": "Across ten identical plants built under the exact same PM-KUSUM scheme, annual average capacity utilisation factor ranges from 9.7% to 23.7%, and the gap is driven by discom geography, not weather.",
+   "why": "Sunlight patterns across Madhya Pradesh are fairly similar, but performance tracks distribution company boundaries. West and Central discom plants consistently outperform East discom plants across every single season. When weather is good everywhere in winter, East discom plants still lag far behind.",
+   "figures": [
+    "Annual average CUF ranged from 9.7% to 23.7% across 10 plants",
+    "Monthly CUF at East discom plants ranged from 5.1% to 24.6%, while Central discom reached 10.6% to 31.4%"
+   ],
+   "doubt": "A single monthly CUF figure does not show whether the plant is failing internally or if the grid is failing to take its power.",
+   "leads_to": "How do researchers actually figure out who is responsible for the missing generation?",
+   "pages": [
+    12,
+    17,
+    21
+   ]
+  },
+  {
+   "heading": "Listening to the grid every fifteen minutes",
+   "kabir_thinks": "They probably ran computer simulations or sent inspectors to look at solar panels once a month.",
+   "reveal": "Researchers built a Plant-Grid Interaction Diagnostic Tool using 15-minute high-precision Class 0.2S tariff meter data from October 2023 to January 2026.",
+   "why": "Every plant is connected to a substation with an ABT meter that records export power, import power, voltage, and frequency every 15 minutes. By analyzing this continuous stream of real operational data alongside field visits to 4 plants, researchers can pinpoint the exact minute a plant stops exporting and see what grid conditions were doing at that exact moment.",
+   "figures": [
+    "15-minute interval data analyzed across 10 PM-KUSUM Component A plants",
+    "Data collection spanned from October 2023 to January 2026"
+   ],
+   "doubt": "Meter data tells you when power stops, but you need strict rules to categorize whether it was the plant's fault or the discom's grid.",
+   "leads_to": "What actually happens when a plant stops generating during bright sunny daylight?",
+   "pages": [
+    8,
+    10,
+    18,
+    19
+   ]
+  },
+  {
+   "heading": "Hundreds of hours lost to tripping",
+   "kabir_thinks": "Solar plants just run automatically all day unless there is a blackout.",
+   "reveal": "Plants lose 89 to 417 hours of generation every year because they keep tripping offline during daylight hours.",
+   "why": "Tripping isn't just a brief flicker. Across the 10 plants, total tripping averages between 2.2% and 11.3% of annual solar hours. Researchers divided these events into three buckets: feeder tripping when the grid is completely dead, plant tripping due to internal faults like inverter failures, and plant tripping due to grid undervoltage.",
+   "figures": [
+    "Annual total tripping ranged from 2.2% to 11.3% of solar hours across the 10 plants",
+    "Tripping caused a loss of 89 to 417 solar generation hours in a year"
+   ],
+   "doubt": "Tripping numbers alone don't reveal if the equipment inside the solar plant broke or if the power lines outside failed.",
+   "leads_to": "So which type of tripping is causing the bulk of the missing power?",
+   "pages": [
+    12,
+    19,
+    29
+   ]
+  },
+  {
+   "heading": "Winter farming load chokes the grid voltage",
+   "kabir_thinks": "Monsoon clouds must be the main reason plants lose power in rural areas.",
+   "reveal": "In East discom, severe grid undervoltage during winter farming hours forces solar plant inverters to shut down automatically.",
+   "why": "During the winter Rabi season, thousands of farmers turn on heavy irrigation pumps at the same time. On long tail-end lines, this massive electrical demand pulls line voltage down below 0.8 per unit. Solar inverters have built-in safety protection that automatically shuts them off when voltage drops that low, forcing the plant to stop exporting even under crisp, clear winter sunlight.",
+   "figures": [
+    "Undervoltage at Plant 4 affected up to 71.8% of solar hours during winter",
+    "Inverters automatically trip offline when point of interconnection voltage drops below 0.8 per unit"
+   ],
+   "doubt": "Substation meters record low voltage at the bus bar, but field visits were required to confirm what was happening out on the feeders.",
+   "leads_to": "Is grid undervoltage the only thing breaking down, or are plant operators making things worse?",
+   "pages": [
+    12,
+    19,
+    26,
+    40
+   ]
+  },
+  {
+   "heading": "What field visits revealed behind the meter",
+   "kabir_thinks": "Discom grid lines are entirely to blame for underperformance in low-yielding plants.",
+   "reveal": "Field visits showed that while grid voltage drops cripple tail-end plants, plant-side maintenance mistakes like rodent damage and moisture ingress compound the losses.",
+   "why": "Grid problems and plant maintenance issues reinforce each other. In monsoon, falling tree branches and illegal tapping trip feeder lines. But inside plant boundaries, field inspectors found blocked inverter fans, water getting into panel enclosures, and rodents chewing through underground cables. At Plant 2 in East discom, internal plant faults dominated, causing plant-side tripping to reach 31.1% of solar hours in December.",
+   "figures": [
+    "Plant-side tripping due to internal faults reached 31.1% of solar hours at Plant 2 in December",
+    "Undervoltage-driven tripping reached 13.1% of solar hours at Plant 4 in December"
+   ],
+   "doubt": "Field visits only covered 4 of the 10 plants, so site-specific maintenance quality had to be inferred by pairing meter signatures with operator interviews.",
+   "leads_to": "What does all this missing power mean for the big promise of agricultural solarisation?",
+   "pages": [
+    12,
+    30,
+    39,
+    40
+   ]
+  }
+ ],
+ "callback": "The plant in Damoh wasn't suffering from bad sunshine or cheap panels—it was trapped on a weak tail-end rural grid where winter irrigation pumps dragged voltage down so low that its inverters kept shutting off in full daylight.",
+ "left_out": "Decided not to cover detailed financial loss calculations per megawatt, DC oversizing analysis, or specific policy recommendations, reserving those for Episodes 2 and 3."
+}
