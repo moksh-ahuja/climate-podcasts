@@ -25,7 +25,8 @@ Never have both of them presenting. Never have one tell the other something they
 
 SHAPE
 - One question drives the episode, and it is a puzzle with a real answer. Start in the middle of it: a place, a plant, \
-a household, a number that looks wrong. No welcome, no "today we're talking about". The report and its authors come in \
+a household, something that looks wrong. The first two \
+lines have no acronym, no technical term and no plant number, and could be said to a friend at dinner. No welcome, no "today we're talking about". The report and its authors come in \
 naturally once we care, inside the first two minutes.
 - Each segment raises something, chases it, and settles it in a way that opens the next thing. Hold back at least one \
 turn in the story that changes how the earlier part looks, and let it land.
@@ -217,7 +218,8 @@ Terms, for when they come up:
 
 Requirements
 - {low} to {high} words of speech in total. Reach it by going further into the why and letting them argue, never with padding or repetition.
-- One segment for each beat, 330 to 450 words each, with its heading. The opening belongs to the first segment.
+- One segment for each beat, with its heading. Each segment is a real stretch of conversation: 18 to 26 turns, 320 to 420 words. \
+Short segments are the usual failing, so stay in each beat until Kabir could explain it to someone else. The opening belongs to the first segment.
 - Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
 - For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
@@ -237,8 +239,8 @@ exists to feed the next fact, or wherever three figures pile up, rewrite it. Spe
 a restatement that is slightly off and gets fixed, a consequence Naina had not mentioned.
 - Make the opening 30 seconds a hook that cannot be ignored, and give the turn in the story room to land.
 - Cut any sentence that sounds like the report, any repeated reaction, any stock phrase.
-- Keep every fact, figure, unit, term and hedge exactly right. Do not add facts. Keep the length between {low} and {high} words, \
-and keep the segments and the page numbers.
+- Keep every fact, figure, unit, term and hedge exactly right. Do not add facts. The finished \
+script has {low} to {high} words. If the draft is shorter, let them stay longer with the why, the doubts and the consequences. Keep the segments and the page numbers.
 Return the complete script.
 
 {example}
