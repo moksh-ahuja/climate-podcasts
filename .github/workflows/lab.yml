@@ -19,8 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -q requests pyyaml pypdfium2 beautifulsoup4 numpy pillow soundfile
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q requests pyyaml pypdfium2 beautifulsoup4 numpy imageio-ffmpeg soundfile
       - run: |
           git config user.name "podcast-bot"
           git config user.email "podcast-bot@users.noreply.github.com"

@@ -7,7 +7,7 @@ import pytest
 from ceewcast import __main__ as app
 from ceewcast import publish
 from ceewcast.llm import Gemini, QuotaExhausted
-from ceewcast.writer import NeedsReview, Writer, caught
+from ceewcast.writer import NeedsReview, Writer, caught, tidy
 
 PAGES = ["Meters installed: 79 million. " * 20, "Efficiency rose 11 percentage points. " * 20]
 CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1}
@@ -24,7 +24,7 @@ def plan(n=2):
 
 
 def script(text):
-    return {"summary": "s", "segments": [{"heading": "h", "turns": [{"speaker": "NAINA", "text": text + " word" * 30, "pages": [1]}]}]}
+    return {"summary": "s", "segments": [{"heading": "h", "turns": [{"speaker": "NAINA", "style": "", "text": text + " word" * 30, "pages": [1]}]}]}
 
 
 class FakeLLM:
@@ -174,3 +174,9 @@ def test_robotic_lines_are_caught():
              ("NAINA", "It went from 9.7% to 23.7% in 2024."), ("KABIR", "Oh. He isn't choosing two o'clock."), ("NAINA", "There is a subsidy for exactly one thing.")]
     report = caught({"segments": [{"heading": "h", "turns": [{"speaker": s, "text": t} for s, t in lines]}]})
     assert [line[3] for line in report.splitlines()] == ["2", "3", "4"]
+
+
+def test_agreeing_noises_and_gestures_are_removed():
+    turns = [{"speaker": "NAINA", "text": "Exactly. When it sags, it trips.", "style": "shrugging"}, {"speaker": "KABIR", "text": "Exactly.", "style": "amused"}]
+    tidy({"segments": [{"turns": turns}]})
+    assert [(t["text"], t["style"]) for t in turns] == [("When it sags, it trips.", ""), ("Exactly.", "amused")]
