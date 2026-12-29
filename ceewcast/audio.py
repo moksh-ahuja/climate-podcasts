@@ -1,15 +1,14 @@
-"""Script to MP3: Google's Indian English voices, a listening check, even loudness, chapter times, and the show cover."""
+"""Script to MP3: Google's Indian English voices, a listening check, even loudness and chapter times."""
 from __future__ import annotations
 
 import base64
 import difflib
 import re
 import subprocess
-import textwrap
 
+import imageio_ffmpeg
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw, ImageFont
 
 from .llm import LLMError, QuotaExhausted
 from .prompts import HOSTS
@@ -123,27 +122,8 @@ def narrate(script, voice, say_as, wav, llm, closing=""):
     raise QuotaExhausted
 
 
-def _font(size, bold=False):
-    for name in ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", "LiberationSans-Bold.ttf" if bold else "LiberationSans-Regular.ttf"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            pass
-    return ImageFont.load_default(size)
-
-
-def cover(path, title):
-    """Square show cover, deliberately plain so it cannot pass for the publisher's own."""
-    img = Image.new("RGB", (1600, 1600), "#10312b")
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, 1600, 36), fill="#e8b04a")
-    d.multiline_text((130, 330), "\n".join(textwrap.wrap(title, 14)[:5]), font=_font(168, True), fill="white", spacing=40)
-    d.multiline_text((130, 1330), "Unofficial. AI-generated from\nopenly licensed reports.", font=_font(58), fill="#c9d8d2", spacing=22)
-    img.save(path, quality=90)
-
-
 def mp3(wav, out, title, show):
     """Even loudness, 128 kbps, which is Spotify's minimum. Returns the length in seconds."""
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
                     "-c:a", "libmp3lame", "-b:a", "128k", "-id3v2_version", "3", "-metadata", f"title={title}", "-metadata", f"album={show}", str(out)], check=True)
     return sf.info(str(wav)).duration

@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import os
 import re
+import shutil
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -114,12 +115,11 @@ def chapter_time(s):
     return f"{int(s) // 3600:02}:{int(s) % 3600 // 60:02}:{int(s) % 60:02}"
 
 
-def write_site(folder: Path, show, site, episodes, cover):
+def write_site(folder: Path, show, site, episodes):
     """Everything GitHub Pages serves."""
     folder.mkdir(exist_ok=True)
     (folder / "feed.xml").write_text(feed(show, site, episodes), encoding="utf-8")
-    if not (folder / "cover.jpg").exists():
-        cover(folder / "cover.jpg", show["title"])
+    shutil.copy("cover.jpg", folder / "cover.jpg")
     rows = "".join(f"<li><a href={quoteattr(e['audio'])}>{escape(e['title'])}</a></li>" for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True))
     (folder / "index.html").write_text(f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>{escape(show['title'])}</title>"
         f"<body style='font:18px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem'><h1>{escape(show['title'])}</h1><p>{escape(show['description'])}</p>"

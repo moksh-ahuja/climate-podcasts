@@ -168,7 +168,7 @@ def main():
     cfg = yaml.safe_load(Path("config.yaml").read_text(encoding="utf-8"))
     if args.command == "site":
         _, site = publish.from_environment()
-        publish.write_site(Path("docs"), cfg["show"], site, published(state), audio.cover)
+        publish.write_site(Path("docs"), cfg["show"], site, published(state))
         return 0
     source = SOURCES[cfg["source"]]()
     llm = Gemini(os.environ["GEMINI_API_KEY"])

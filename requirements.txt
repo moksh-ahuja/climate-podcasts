@@ -1,6 +1,6 @@
 beautifulsoup4>=4.12
+imageio-ffmpeg
 numpy
-pillow
 pypdfium2>=4.30
 pyyaml
 requests>=2.32

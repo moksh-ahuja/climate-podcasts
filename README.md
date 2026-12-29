@@ -27,6 +27,7 @@ A script that still has an unsupported claim after two rewrites is never publish
 
 ## Change things
 
+- `cover.jpg`: the show's cover.
 - `config.yaml`: show name, publication types, how far back, reports per run, episode length, voices.
 - `ceewcast/prompts.py`: how the show sounds. Edit the EDITORIAL and EXAMPLE text.
 - `ceewcast/speech.py`: pronunciation. Add names to `SAY` as you hear them go wrong.
@@ -40,4 +41,4 @@ python -m ceewcast make URL --no-publish   # leave the MP3s in work/
 python -m ceewcast status                  # what is published, failed or skipped
 python -m pytest tests                     # needs pip install pytest
 ```
-`make` and `run` read `GEMINI_API_KEY` from the environment. ffmpeg must be installed.
+`make` and `run` read `GEMINI_API_KEY` from the environment.
