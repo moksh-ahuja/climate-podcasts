@@ -31,3 +31,4 @@ if VOICE:
     wav = Path("/tmp/e.wav")
     chapters = audio.narrate(script, cfg["voice"], say, wav, llm, closing=CLOSING.format(source="CEEW"))
     print(chapters, audio.mp3(wav, out / "episode-1.mp3", plan["episodes"][0]["title"], "Green Flag"))
+# voicing, second run
