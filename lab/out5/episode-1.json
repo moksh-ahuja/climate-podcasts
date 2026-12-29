@@ -124,14 +124,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They stay split in every season. Central and West discoms consistently beat East whether it is July or January. Over the year, Damoh in East discom averages just 9.7% CUF, while Sehore in Central hits 23.7%—more than double. Even outside Damoh, East lags sharply behind Central, which climbs as high as 31.4% in a single month. One quick caveat before we lean on annual rankings: these sites are a diagnostic sample, not a state census, and not every plant has a full year of records—Sagar only had data from February to May.",
+     "text": "No, they split even in winter. Broadly, Central and West sit well ahead of East in every season, though not plant for plant—Rewa edges out Sehore in July, and Chhindwara beats Harda, Mandsaur, and Barwani in January. Still, over the year, Damoh in East averages just 9.7% CUF, while Sehore in Central hits 23.7%—more than double—and Central climbs as high as 31.4% in a single month. One quick caveat before we lean on annual rankings: these sites are a diagnostic sample, not a state census, and not every plant has a full year of records—Sagar only had data from February to May.",
      "style": "",
      "pages": [
-      12,
       17,
       21,
-      22,
-      30
+      22
      ]
     },
     {
@@ -167,7 +165,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "You read a box already bolted to the substation wall. At the point of interconnection—the POI, where the solar plant meets the substation—sits an Availability Based Tariff meter, or ABT meter, used for billing. Every 15 minutes it logs active and reactive power, phase voltages, current, power factor, and frequency, spanning October 2023 to January 2026.",
+     "text": "You read a box already bolted to the substation wall. At the point of interconnection—the POI, where the solar plant meets the substation—sits an Availability Based Tariff meter, or ABT meter, used for billing. Every 15 minutes it logs active and reactive energy imported and exported, along with phase voltages, line current, power factor, and frequency, spanning October 2023 to January 2026.",
      "style": "",
      "pages": [
       10,
@@ -306,6 +304,7 @@
      "text": "Look at December. Damoh loses 31.1% of its solar hours—almost a third of the month—to internal faults inside its own fence. That same month, Panna loses 13.1% to outright undervoltage tripping below 0.8 p.u., on top of feeder outages. |right| It helps to keep the two voltage thresholds separate here: Panna's regulatory undervoltage violations—dipping below the 0.91 p.u. limit—spike hard in the monsoon too, reaching 76.7% of solar hours in September, whereas actual inverter tripping below 0.8 p.u. peaks in winter and stays much lower in those wet months. And here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
      "style": "",
      "pages": [
+      22,
       26,
       30,
       31,
@@ -461,7 +460,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with 43.2 unavailable hours in July and 40.5 in September—crossing that annual cap repeatedly, even noting uneven data months. The contract remedy already exists; it just isn't tracked routinely.",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with 43.2 unavailable hours in July and 40.5 in September. None of those single months crosses 50 hours on its own, yet added together—even with a few months missing from the data—they push Rewa past that annual cap more than once. The contract remedy already exists; it just isn't tracked routinely.",
      "style": "cautious, factual",
      "pages": [
       34,
