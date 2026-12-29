@@ -1,21 +1,3 @@
-start
-page read
-PDF downloaded
-1874 words in 127 turns, 15 words a turn on average (aim for 15 to 22), 0 turns over 45 words, 28 under 10. Kabir has 40% of the words (aim for 35 to 45). spent set()
-  gemini-3.8-flash-tts: 200 after 38 s
-  gemini-transcribe-1: 200 after 2 s
-  205 s voiced, 99% heard as written
-  gemini-3.8-flash-tts: 200 after 31 s
-  gemini-transcribe-1: 200 after 2 s
-  113 s voiced, 91% heard as written
   gemini-3.8-flash-tts: 200 after 35 s
-  gemini-transcribe-1: 200 after 2 s
-  126 s voiced, 95% heard as written
-  gemini-3.8-flash-tts: 200 after 34 s
-  gemini-transcribe-1: 200 after 2 s
-  136 s voiced, 95% heard as written
-  gemini-3.8-flash-tts: 200 after 35 s
-  gemini-transcribe-1: 200 after 2 s
-  175 s voiced, 97% heard as written
-[(0.3, 'Why small rural plants became a multi-lakh-crore bet'), (205.37075000000002, 'The twofold gap and the monsoon alibi'), (319.1815, 'Stacking the utilities breaks the weather excuse'), (445.40225000000004, 'Packing extra panels behind the inverter'), (582.173, 'The half-built plant in Damoh')] 757.85375
-Tue Dec 29 10:31:59 UTC 2026
+  gemini-transcribe-1: 200 after 3 s
+  189 s voiced, 97% heard as written
