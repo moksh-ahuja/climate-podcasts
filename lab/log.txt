@@ -3,3 +3,5 @@
   gemini-3.6-flash: 503 after 12 s
   gemini-3.6-flash: 503 after 7 s
   gemini-3.5-flash: 503 after 6 s
+  gemini-3.5-flash: 503 after 13 s
+  all busy (gemini-3.5-flash returned 503), waiting
