@@ -1,6 +1,3 @@
-  gemini-3.8-flash: 503 after 5 s
-  gemini-3.8-flash: 503 after 3 s
-  gemini-3.6-flash: 200 after 124 s
 [
  {
   "title": "PM-KUSUM Rural Solar: The Missing Megawatts in Madhya Pradesh",
@@ -50,15 +47,4 @@
   ]
  }
 ]
-  gemini-3.8-flash: 503 after 10 s
-  gemini-3.8-flash: 503 after 4 s
-  gemini-3.6-flash: 429 after 0 s
-  gemini-3.5-flash: 200 after 68 s
-  gemini-3.8-flash: 503 after 1 s
   gemini-3.8-flash: 429 after 0 s
-  gemini-3.5-flash: 200 after 334 s
-  gemini-3.5-flash: 200 after 157 s
-  gemini-3.5-flash: 200 after 34 s
-  gemini-3.5-flash: 429 after 0 s
-  gemini-3-flash-preview: 200 after 21 s
-Mon Dec 28 20:41:47 UTC 2026
