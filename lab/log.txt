@@ -47,3 +47,4 @@ PDF downloaded
   gemini-3.5-transcribe: 200 after 2 s
   175 s voiced, 97% heard as written
 [(0.3, 'Why counting megawatts stopped being enough'), (136.41075, 'Same scheme, different utility, twofold gap'), (268.9815, 'Reading the billing meter like a black box'), (445.79224999999997, 'Two seasons of trouble, and one very different discom'), (565.913, 'A tenfold income gap and a broken 50-hour promise'), (874.2445, 'Fix the scorecards before pouring more concrete')] 1049.34525
+Tue Dec 29 19:39:35 UTC 2026
