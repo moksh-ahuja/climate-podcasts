@@ -1,0 +1,101 @@
+{
+ "opening": "In Damoh district, a one-megawatt solar plant loses nearly a fifth of its potential income every single month, while an almost identical plant in Mandsaur loses barely one percent. Both were built under the exact same national scheme.",
+ "kabir_assumes": "The plant in Damoh is losing money because of bad weather, dust on the panels, or a careless operator who fails to clean them.",
+ "beats": [
+  {
+   "heading": "The sunny day illusion",
+   "kabir_thinks": "Madhya Pradesh is massive, so the plants in the east must simply be getting less sunshine or more monsoon clouds than the west.",
+   "reveal": "Every single plant in the study follows the exact same seasonal sun curve, yet their yearly performance ranges from 9.7% to 23.7%.",
+   "why": "Solar output naturally drops during the monsoon and climbs during cool, bright winter days across the entire state. But even in the best winter months, when plants in Central and West discoms surge past 25% capacity utilisation, East discom plants stay pinned down in the low teens. The sun is shining on them, but the energy is not reaching the meter.",
+   "figures": [
+    "annual capacity utilisation factor ranged from 9.7% to 23.7% across the 10 plants",
+    "Plant 8 reached 27.2% CUF in February while Plant 2 reached only 11.3%"
+   ],
+   "doubt": "These numbers are not rough utility estimates; they come directly from Class 0.2S ABT meters logging power every 15 minutes at the substation boundary.",
+   "leads_to": "If the sun is hitting the panels, why is the power not crossing the meter?",
+   "pages": [
+    12,
+    17,
+    21,
+    22
+   ]
+  },
+  {
+   "heading": "The two sides of a trip",
+   "kabir_thinks": "If power stops flowing on a sunny afternoon, an inverter must have blown or an operator forgot to flip a switch.",
+   "reveal": "The meters prove that plants are frequently forced off because the local grid wire either goes dead or drops its voltage so low that the inverters shut down.",
+   "why": "A solar plant does not push electricity into a void; it needs a stable grid to push against. If voltage on the rural line sags below 0.8 per unit, modern inverters trip automatically to protect their internal components. In the East discom, tripping steals hundreds of hours of prime daylight, with the utility grid being the culprit far more often than the plant itself.",
+   "figures": [
+    "East discom plants averaged 6.7% of solar hours lost to tripping (253 hours a year)",
+    "West discom plants averaged 2.6% of solar hours lost to tripping (102 hours a year)"
+   ],
+   "doubt": "The 15-minute ABT meter records voltage and current simultaneously, allowing researchers to verify whether generation stopped because the grid died or because the plant tripped internally.",
+   "leads_to": "How do you calculate what that missing power would have actually earned?",
+   "pages": [
+    12,
+    19,
+    29,
+    31,
+    32
+   ]
+  },
+  {
+   "heading": "Reconstructing the ghost generation",
+   "kabir_thinks": "Lost income from tripping is just guesswork, because you cannot prove how much power a silent plant would have produced.",
+   "reveal": "A machine learning model trained only on stable, un-tripped sunny intervals reconstructed the exact generation profile for every missing hour.",
+   "why": "By combining localized satellite irradiance data with actual plant behavior on clear, uninterrupted days, the model recreates what the plant physically would have generated during every 15-minute tripping interval. Multiplying that lost power by the feed-in tariff reveals that the financial hit is ten times worse for some developers.",
+   "figures": [
+    "Plant 2 in East discom lost incremental income equal to 19.8% of its actual income",
+    "Plant 9 in West discom lost just 1.5% of its actual income",
+    "feed-in tariffs ranged from INR 3.03 to INR 3.07 per kWh"
+   ],
+   "doubt": "The model relies on satellite and reanalysis irradiance aligned to 15-minute slots, trained strictly when no plant or grid tripping was active.",
+   "leads_to": "Why are the lines in the East discom collapsing while the West discom stays stable?",
+   "pages": [
+    26,
+    33,
+    34
+   ]
+  },
+  {
+   "heading": "The tail-end trap",
+   "kabir_thinks": "A state grid is a state grid; the wires and substations belong to the same power system, so network quality should be fairly uniform.",
+   "reveal": "The divide follows the corporate boundaries of the discoms, with East discom plants stranded at the end of long, decaying agricultural feeders.",
+   "why": "Several East discom substations sit at the tail end of lines running up to 100 kilometers from the extra-high-voltage transmission substations. When farmers turn on their irrigation pumps during the rabi season, agricultural demand drains the line voltage, causing persistent undervoltage that shuts the solar plant down during peak generation hours.",
+   "figures": [
+    "grid availability dropped as low as 74% in December at Plant 4",
+    "undervoltage violations at Plant 4 reached 76.7% of solar hours in September"
+   ],
+   "doubt": "Meter logs prove the voltage crashed, but only physical site visits could verify whether it was caused by downstream pump loads or broken substation capacitor banks.",
+   "leads_to": "Does this mean the plant owners in the East are blameless victims of a failing grid?",
+   "pages": [
+    12,
+    33,
+    34,
+    35,
+    43
+   ]
+  },
+  {
+   "heading": "The half-built plant",
+   "kabir_thinks": "If the grid is that bad, the developers must have done everything humanly possible inside their boundary walls to squeeze out revenue.",
+   "reveal": "Plant 2 in Damoh was fundamentally compromised from the day it opened: it was built undersized and left half-finished.",
+   "why": "Field inspections showed Plant 2 had only about 1 MW installed on the ground despite a sanctioned capacity of 2 MW, leaving it with a 4% undersized DC rating. By contrast, top performers in Central and West discoms deliberately installed 20% extra DC panel capacity to generate more power during weak morning and evening sun.",
+   "figures": [
+    "Plant 2 had 4% DC undersizing with 0.96 MW installed against a 1.0 MW rating",
+    "Plants 7, 8, and 10 used 20% DC oversizing with 2.4 MW DC against 2.0 MW AC"
+   ],
+   "doubt": "ABT meters only see the alternating current exported to the substation; only on-ground physical inspection revealed that the developer had never installed the full capacity.",
+   "leads_to": "What happens to the entire business model when a weak grid collides with a cut-corner plant?",
+   "pages": [
+    13,
+    29,
+    34,
+    36,
+    41
+   ]
+  }
+ ],
+ "callback": "That 20% income loss in Damoh is not just bad luck with rural weather. It is an unholy collision between a dying feeder that cannot hold its voltage and a developer who built half a plant.",
+ "left_out": "Details of rodent infestations chewing through inverter wiring and robotic panel cleaning methods, which belong to the maintenance discussion in Episode 3; the legal 50-hour grid unavailability compensation threshold, which anchors Episode 4; and inverter reactive power compensation dynamics, reserved for Episode 2."
+}
