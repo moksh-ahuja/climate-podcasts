@@ -25,12 +25,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's a fair guess, and weather isn't the main story. This is a December 2026 study by the Council on Energy, Environment and Water, done with Madhya Pradesh's renewable energy agency and power management company. They pulled billing-meter readings from 10 rural farm-solar plants across all three state distribution companies. Weather isn't the main driver: daytime interruptions cost plant owners up to 19.8% of their actual income.",
+     "text": "That's a fair guess, and weather isn't the main story. This is a December 2026 study by the Council on Energy, Environment and Water, done with Madhya Pradesh's renewable energy agency and power management company. They pulled billing-meter readings from 10 rural solar plants across all three state distribution companies. Weather isn't the main driver: daytime interruptions cause major lost generation, and the authors' indicative modelling estimates recoverable income of up to 19.8% of a plant's actual income if those trips stopped.",
      "style": "",
      "pages": [
-      8,
+      1,
+      9,
       12,
-      18
+      33,
+      34
      ]
     },
     {
@@ -63,12 +65,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Just the farm-feeder plants under PM-KUSUM, India's agricultural solar scheme, not household rooftops. Farm plants are larger—typically 0.5 to 5 MW—and each sits on its own substation meter, unlike millions of dispersed rooftops, which makes them a practical stress test for that next wave of solar.",
+     "text": "Just ground-mounted plants under Component A of PM-KUSUM, India's agricultural solar scheme—not household rooftops, and not the separate feeder-level solarisation track. PM-KUSUM plants are larger, typically 0.5 to 5 MW, and these sit directly on substation meters at 11 or 33 kV, unlike millions of dispersed rooftops. That makes them a practical stress test for that next wave of solar.",
      "style": "",
      "pages": [
-      8,
       15,
-      16
+      16,
+      17
      ]
     }
    ]
@@ -87,11 +89,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant connects to an 11 kV village line; only Sehore connects at 33 kV.",
+     "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant connects to the 11 kV mains at the 33/11 kV substation, alongside the separate outgoing domestic and agricultural feeders; only Sehore connects at 33 kV.",
      "style": "",
      "pages": [
-      9,
-      17
+      17,
+      20
      ]
     },
     {
@@ -104,10 +106,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Weather shows up right away, just not as the thing pulling them apart. Month by month, every plant dips in the monsoon from cloud cover, then climbs through cool, clear winter days toward a late-winter peak. Engineers track that using capacity utilisation factor, or CUF—the electricity actually produced divided by what the plant would make running flat-out all hours. |mm-hm| July is weaker than February at every single plant. If sky ran the story, plants built under the same central scheme would move together in one tight band.",
+     "text": "Weather shows up right away, just not as the thing pulling them apart. Month by month, plants dip in the monsoon from cloud cover, then climb through cool, clear winter days into early summer—with most plants peaking in March or April before heat and monsoon clouds pull output back down. Engineers track that using capacity utilisation factor, or CUF—the electricity actually produced divided by what the plant would make running flat-out all hours. |mm-hm| For every plant that has both months recorded—nine of the ten, since Sagar has no July data—July is weaker than February. If sky ran the story, plants built under the same central scheme would move together in one tight band.",
      "style": "",
      "pages": [
-      18,
       21,
       22
      ]
@@ -281,12 +282,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "No, the mix of causes is the real separation. In Central and West, tripping is almost entirely the utility's feeder going down—at Sehore, over 90% of outages in most months sit on the discom's feeder, with undervoltage tripping near zero and internal faults tiny. In the monsoon, storms pull everyone closer together on feeder cuts: Barwani in West climbs to 6.3% of solar hours in June, while Rewa in East hits 15.0%. |mm-hm| What pulls East brutally away is winter, when East stacks all three buckets—feeder cuts, internal faults, and undervoltage—at once.",
+     "text": "No, it isn't one clean split between utilities. At Sehore in Central, over 90% of outages in most months sit on the discom's feeder, with undervoltage tripping at zero in every recorded month. Yet elsewhere outside East, the mix is messier: Harda in Central gets hit mostly by internal plant faults in November and September, and Mandsaur in West is dominated by internal faults inside its own fence in most months—its overall tripping rate is just far smaller than East's. In the monsoon, storms pull everyone closer together on feeder cuts: Barwani in West climbs to 6.3% of solar hours in June, while Rewa in East hits 15.0%. |mm-hm| What pulls East brutally away is winter, when East stacks all three buckets—feeder cuts, internal faults, and undervoltage—at once.",
      "style": "",
      "pages": [
+      29,
       30,
       31,
-      32
+      32,
+      33
      ]
     },
     {
@@ -300,16 +303,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Look at December. Damoh loses 31.1% of its solar hours—almost a third of the month—to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage below 0.8 p.u., on top of feeder outages. |right| Panna's undervoltage also spikes during the monsoon, and here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
+     "text": "Look at December. Damoh loses 31.1% of its solar hours—almost a third of the month—to internal faults inside its own fence. That same month, Panna loses 13.1% to outright undervoltage tripping below 0.8 p.u., on top of feeder outages. |right| It helps to keep the two voltage thresholds separate here: Panna's regulatory undervoltage violations—dipping below the 0.91 p.u. limit—spike hard in the monsoon too, reaching 76.7% of solar hours in September, whereas actual inverter tripping below 0.8 p.u. peaks in winter and stays much lower in those wet months. And here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
      "style": "",
      "pages": [
-      12,
-      25,
       26,
       30,
       31,
-      32,
-      40
+      32
      ]
     },
     {
@@ -328,10 +328,12 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Right—different owners and different seasons. And to see how much those lost hours actually cost, you can't just read the meter once a plant cuts out, because it stops measuring what the sun would have made. So the researchers trained a regression model on each plant's clean, non-tripping intervals, linking 15-minute output to local satellite and weather-reanalysis irradiance data from Earthmetry and Copernicus. Running that over tripped hours rebuilds a no-tripping profile, priced at tariffs of INR 3.03 to INR 3.07 per kWh. The report doesn't list model error margins, and treats these rupee figures strictly as indicative estimates, not audited cash ledgers.",
+     "text": "Right—different owners and different seasons. And to see how much those lost hours actually cost, you can't just read the meter once a plant cuts out, because it stops measuring what the sun would have made. So the researchers trained a regression model on each plant's clean, non-tripping intervals, linking 15-minute output to hourly irradiance data from Earthmetry and the Copernicus Climate Data Store's ERA5 weather reanalysis, converted to 15-minute steps. Running that over tripped hours rebuilds a no-tripping profile, priced at tariffs of INR 3.03 to INR 3.07 per kWh. The report doesn't list model error margins, and treats these rupee figures strictly as indicative estimates, not audited cash ledgers.",
      "style": "",
      "pages": [
-      33
+      9,
+      33,
+      46
      ]
     },
     {
@@ -501,12 +503,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Start with what is already bolted to the wall. Once a month, a discom engineer should pull those billing-meter files for every plant, sort outages into the three buckets, and send a team out wherever voltage or tripping spikes before small faults compound. Alongside that, enforce the contract equally on both sides: track grid availability honestly against the 50-hour cap—roughly 98.5% to 98.7% availability during solar hours—and pay compensation when the utility misses it.",
+     "text": "Start with what is already bolted to the wall. Discoms should collect those billing-meter files every month across all plants, run a structured annual analysis to sort outages by cause and flag underperforming plants, and pair that with periodic on-site visits by utility officials to fix grid-side issues directly. Alongside that, enforce the contract equally on both sides: track grid availability honestly against the 50-hour cap—roughly 98.5% to 98.7% availability during solar hours—and apply compensation consistently when the utility misses it.",
      "style": "",
      "pages": [
       12,
       13,
-      42,
       43
      ]
     },
@@ -516,6 +517,7 @@
      "style": "pushing back",
      "pages": [
       13,
+      26,
       42,
       44
      ]
@@ -540,7 +542,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Right—you hold a developer to a minimum generation floor only after stripping out feeder cuts and undervoltage trips, and holding the discom to its 50-hour cap. Both rules have to move together.",
+     "text": "Well, the report doesn't actually spell out a formula that deducts dead-grid hours from the minimum CUF math. What it calls for is pairing clear cause-by-cause attribution with equal contract enforcement—holding discoms to the 50-hour availability cap while introducing or enforcing minimum CUF floors, pitched to each site's solar resource, for plant owners. Both standards have to move together.",
      "style": "",
      "pages": [
       13,
