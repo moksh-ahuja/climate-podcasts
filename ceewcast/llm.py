@@ -48,7 +48,7 @@ class Gemini:
                                         "X-Goog-Upload-Header-Content-Length": str(len(data)),
                                         "X-Goog-Upload-Header-Content-Type": "application/pdf"})
         self._ok(start)
-        done = self.http.post(start.headers["X-Goog-Upload-URL"], data=data, timeout=600,
+        done = self.http.post(start.headers["X-Goog-Upload-URL"], data=data, timeout=180,
                               headers={"X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize"})
         self._ok(done)
         info = done.json()["file"]
@@ -62,6 +62,7 @@ class Gemini:
         if info.get("state") != "ACTIVE":
             raise LLMError(f"Google could not process the PDF (state {info.get('state')})")
         self.uploads[path] = info["uri"]
+        print(f"  report uploaded, {len(data) / 1e6:.1f} MB", flush=True)
         return info["uri"]
 
     @staticmethod
