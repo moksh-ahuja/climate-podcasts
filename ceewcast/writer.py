@@ -44,6 +44,20 @@ def measure(script):
                    f"Kabir has {100 * kabir / max(1, words):.0f}% of the words (aim for 35 to 45).")
 
 
+AGREEING = re.compile(r"^(?:exactly|absolutely|spot on|makes sense|right)[.!,]\s+(?=\S)", re.I)
+GESTURE = re.compile(r"neutral|nod|shrug|lean|smil|gestur|matter-of-fact|composed|instruction|checking|curious$", re.I)
+
+
+def tidy(script):
+    """Fixes the two habits no prompt cures: opening on "Exactly", and a direction on every line."""
+    for t in turns_of(script):
+        rest = AGREEING.sub("", t["text"])
+        t["text"] = rest[0].upper() + rest[1:]
+        if GESTURE.search(t["style"]):
+            t["style"] = ""
+    return script
+
+
 def caught(script):
     """Lines that break the show's rules in ways code can see."""
     out = []
@@ -133,7 +147,7 @@ class Writer:
             (self.dir / f"episode-{n}.{name}.json").unlink()
         if words < low * 0.6:
             raise NeedsReview(f"episode {n} came back at only {words} words")
-        return script
+        return tidy(script)
 
     def _kept(self, name, make):
         """Saves each step, so a busy spell between two of them costs nothing."""
