@@ -186,7 +186,7 @@ def main():
         publish.write_site(Path("docs"), cfg["show"], site, published(state))
         return 0
     source = SOURCES[cfg["source"]]()
-    llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=4, mistral_key=os.environ.get("MISTRAL_API_KEY"))
+    llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=4)
     releases = None if args.no_publish else publish.from_environment()[0]
     only = None
     if args.command == "make":
