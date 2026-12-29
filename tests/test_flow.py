@@ -212,3 +212,15 @@ def test_mistral_steps_in_when_google_is_overloaded(monkeypatch):
     from ceewcast.llm import Busy
     with pytest.raises(Busy):
         g.ask(["gemini-x", "mistral-y"], "", "", {})
+
+
+def test_only_named_older_reports_are_made_when_the_backlog_is_off():
+    class S:
+        key = staticmethod(lambda url: url.rsplit("/", 1)[-1] if "/publications/" in url else None)
+    state = {"reports": {}}
+    app.update_queue(state, {"a": "u", "b": "u", "c": "u"})
+    app.add_wanted(state, ["https://x/publications/c", "https://x/publications/a", "nonsense"], S)
+    assert app.next_up(state, {"backlog": False}) == ["c", "a"]
+    app.update_queue(state, {"new": "u", "a": "u"})
+    assert app.next_up(state, {"backlog": False}) == ["new", "c", "a"]
+    assert app.next_up(state, {"backlog": True}) == ["new", "c", "a", "b"]
