@@ -3,8 +3,11 @@ source: ceew
 
 # Publication types to turn into podcasts. CEEW's own names, lower case.
 types: [report, issue brief, policy brief]
-# Older publications: process newest first. Set a year to stop there, or null for everything.
-backlog: true
+# Older reports to make, one address per line, in the order you want them. For example:
+#   - https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india
+wanted: []
+# Every other older publication, newest first. Set the year to stop at, or null for everything.
+backlog: false
 backlog_since_year: 2024
 max_reports_per_run: 2
 # Stop starting new work after this many minutes. GitHub does not charge for minutes in a public repository.

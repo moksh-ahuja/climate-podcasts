@@ -43,17 +43,31 @@ def update_queue(state, found):
     return [] if first else fresh
 
 
+def add_wanted(state, urls, source):
+    """Older reports asked for by name in config.yaml. They wait their turn behind new ones."""
+    for i, url in enumerate(urls or []):
+        key = source.key(url)
+        if not key:
+            summary(f"`{url}` under `wanted` is not the address of a publication page.")
+            continue
+        r = state["reports"].setdefault(key, {"url": url, "status": "queued", "queue": "wanted", "seen": date.today().isoformat(), "order": i})
+        if r["queue"] == "backlog":
+            r.update(queue="wanted", order=i)
+            if r["status"] == "skipped" and "too old" in r.get("reason", ""):
+                r["status"] = "queued"
+
+
 def next_up(state, cfg):
     def ready(r):
-        if r["queue"] != "new" and not cfg["backlog"]:
+        if r["queue"] == "backlog" and not cfg["backlog"]:
             return False
         if r["status"] == "failed":      # give it another go each week, in case the cause has gone
             return (date.today() - date.fromisoformat(r["tried"])).days >= 7
         return r["status"] == "queued" and r.get("tried") != date.today().isoformat()
 
     waiting = [(k, r) for k, r in state["reports"].items() if ready(r)]
-    # New reports first, then anything part-finished, then the backlog, newest first.
-    waiting.sort(key=lambda kr: (kr[1]["queue"] != "new", "report" not in kr[1], kr[1]["order"]))
+    # New reports first, then the ones asked for by name, then the backlog. Part-finished ones lead their group.
+    waiting.sort(key=lambda kr: (["new", "wanted", "backlog"].index(kr[1]["queue"]), "report" not in kr[1], kr[1]["order"]))
     return [k for k, _ in waiting]
 
 
@@ -122,6 +136,7 @@ def run(cfg, state, source, llm, releases, only=None):
     state["last_run"] = publish.now().isoformat()     # also gives GitHub a daily commit, so it keeps the schedule on
     if only is None:
         fresh = update_queue(state, source.discover())
+        add_wanted(state, cfg.get("wanted"), source)
         save(STATE, state)
         summary(f"{len(fresh)} new on {source.name}'s site. {len(next_up(state, cfg))} waiting.")
     for key in only or next_up(state, cfg):
@@ -131,10 +146,10 @@ def run(cfg, state, source, llm, releases, only=None):
         try:
             made += make(key, entry, source, cfg, llm, releases, state)
         except QuotaExhausted:
-            summary("Gemini's free allowance is used up for today. The next run carries on from here.")
+            summary("The free allowances are used up for today. The next run carries on from here.")
             break
         except Busy as e:
-            summary(f"Google's free models are overloaded ({e}). The next run carries on from here.")
+            summary(f"The free models are overloaded ({e}). The next run carries on from here.")
             break
         except KeyRefused:
             save(STATE, state)
@@ -178,8 +193,9 @@ def main():
         key = source.key(args.report) if "/" in (args.report or "") else args.report
         if not key:
             ap.error("make needs the address of a publication page")
-        entry = state["reports"].setdefault(key, {"url": args.report, "queue": "backlog", "seen": date.today().isoformat(), "order": -1})
-        entry.update(status="queued", attempts=0, queue=entry.get("queue", "backlog"))
+        entry = state["reports"].setdefault(key, {"url": args.report, "queue": "wanted", "seen": date.today().isoformat(), "order": -1})
+        # "wanted", so that later runs finish it if this one is cut short
+        entry.update(status="queued", attempts=0, queue="new" if entry["queue"] == "new" else "wanted")
         only = [key]
     return 1 if run(cfg, state, source, llm, releases, only) else 0
 
