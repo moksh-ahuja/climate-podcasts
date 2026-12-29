@@ -34,7 +34,10 @@ class FakeLLM:
     def ask(self, models, system, prompt, schema, **kw):
         if prompt.lstrip().startswith("Design episode"):
             return {"opening": "o"}
+        if prompt.startswith("You are the show's most demanding listener"):
+            return {"problems": [{"turns": "1", "problem": "It drags.", "instead": "Cut it."}], "keep": ["the opening"]}
         if prompt.startswith("You are the producer"):
+            self.producer = prompt
             return {"segments": []}         # too short, so the draft is kept
         self.prompts.append(prompt)
         a = self.answers.pop(0)
@@ -219,3 +222,10 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
 def test_names_in_front_of_a_repaired_line_are_not_read_aloud():
     from ceewcast.writer import LABEL
     assert LABEL.sub("", "[12] NAINA: They can.") == "They can." and LABEL.sub("", "Kabir, 20% more: really?") == "Kabir, 20% more: really?"
+
+
+def test_the_rewrite_answers_the_listeners_review(tmp_path):
+    llm = FakeLLM(plan(1), script("There are 79 million meters."), OK)
+    w = writer(llm, tmp_path)
+    w.episode(w.plan(), 1)
+    assert "It drags. Instead: Cut it." in llm.producer and "keep: the opening" in llm.producer

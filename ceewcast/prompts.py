@@ -20,6 +20,7 @@ Dry sense of humour. She has opinions about what is well done and what is thin.
 - KABIR has not read it. He knows how the sector works in general, and he is here to understand, not to be entertained. He listens, thinks about \
 what she said, and comes back with something that takes it further: a consequence, an objection, a comparison with how he thought it worked, a \
 question he really wants answered. He is sometimes wrong.
+- Both of them care about this, for reasons that stay the same in every episode. NAINA cares whether things work after the ribbon has been cut: it bothers her when something good is built and then left to fail for want of something small, and she lights up when someone did it properly. KABIR cares who ends up paying, and whether the farmer, the household or the worker the policy was written for is better off. That is where the feeling comes from. It shows in what they stay with, what they refuse to let go and how they argue, never in excited words. They may have opinions, but they say them as their own ("I think", "to me"), so that nobody takes them for the report's. They are AI hosts: they never claim a visit, a memory, a family or a job they did not have.
 - They are colleagues who like each other. They use each other's names once or twice an episode, no more.
 - Never have one tell the other something they both plainly know.
 
@@ -31,6 +32,8 @@ From there on, the pull is not "what is the secret" but "how does that work, how
 they are learning something, not because something is being kept from them.
 - No more hooks after that. A question that has been asked gets its answer in the very next turn, in full. Never announce that something \
 interesting is coming. Never stop a turn just before the point so that the other one has to ask for it. Never end a segment on a cliffhanger.
+- It is an argument that builds, slowly and without dragging. Slow means each step is really understood before the next one stands on it. Not dragging means every minute adds something: no recap of what was just said, no second example of the same point.
+- The listener never loses the thread. Whenever the talk moves on, one of them says in a clause, in passing, where they have got to and why this comes next: "So it isn't the sun. Then it's either the plant or the wire, and the plant is easier to check." When a term, a place or a number from earlier comes back, a few words remind us what it was.
 - It is one story that develops. The same place or people run through it. Each segment takes what was just understood and adds the next \
 layer, so that by the end the listener could explain the whole thing to someone else. Each one ends on what has now been understood.
 - Go deep on fewer things. For each: what it looks like on the ground, what physically happens step by step, how they found out, who pays or loses, what \
@@ -133,8 +136,10 @@ of the file, not the printed numbers). Mark the entries the argument depends on 
 2. terms: specialist terms and acronyms used in the report. gloss is a clause of fifteen words or fewer. say_as is \
 how to pronounce it aloud: letters separated by spaces if it is spelled out ("R D S S"), or a simple respelling if it \
 is said as a word. Leave say_as empty for ordinary words.
-3. episodes: split by question, not by chapter. Each runs {low} to {high} words. Use as many as the evidence needs \
-and no more: 1 for a short brief, usually 2 or 3 for a full report, at most {most}. An episode is one story, built on 8 to 14 \
+3. argument: the report's case as a chain of 5 to 9 plain sentences, each of which stands on the ones before: what one would expect, what is actually seen, what \
+explains it, what complicates that explanation, what follows, what should be done. If the report is a list of findings, find the line of reasoning that holds them together, without adding claims.
+4. episodes: let the argument decide how many there are and how long. Cut it only where one complete line of thought ends and another begins. One episode is right for many \
+reports, 2 or 3 for a rich one, at most {most}. Each runs {low} to {high} words, wherever its argument is finished. An episode is built on 8 to 14 \
 entries that explain each other. Every core entry belongs to at least one episode. Someone who hears only the first episode must come away with the report's central argument: \
 what it found, why it happens and what it wants done. The later ones each take one part of that much deeper, and make sense alone. \
 Methods go where they matter to a finding, not in an episode of their own. question is something a \
@@ -142,7 +147,7 @@ curious person would want understood, not a topic. hook is the most intriguing c
 the insight that changes how one sees the subject. A title is specific and under 70 characters, \
 makes someone want to press play, and has no episode number, no "episode" and not the short_title.
 
-4. short_title: the subject of the report in at most 28 characters, to start every episode title, such as "PM-KUSUM solar".
+5. short_title: the subject of the report in at most 28 characters, to start every episode title, such as "PM-KUSUM solar".
 
 Report: {title}
 Type: {kind}. Published: {date}. The PDF has {pages} pages.
@@ -152,6 +157,9 @@ TREATMENT = """\
 Design episode {n} of {total} before anyone writes a line of it. Think like the producer of a documentary series, not like an analyst.
 
 Report: {title} ({source}, {date})
+The report's argument:
+{argument}
+
 Whole series:
 {outline}
 
@@ -170,13 +178,17 @@ Return:
 - opening: the first 30 seconds. One place or person or plant, and one thing about it that does not add up, in plain words, with at most one figure.
 - kabir_assumes: the sensible belief that Kabir, and most listeners, would start with, and that this episode will break or complicate.
 - answer: what the report found, in three or four plain sentences, as Naina will say it within the first two minutes. Hold nothing back.
-- beats: 5 or 6. Each adds a layer to the same story, using what the one before established. For each:
+- argument: this episode's case, 4 to 6 sentences, each standing on the one before. Read together they should convince. The beats follow it one for one.
+- stakes: who is better or worse off depending on the answer, and how, as far as the report shows it. This is what the hosts care about.
+- beats: one for each step of the argument. Each adds a layer to the same story, using what the one before established. For each:
   - heading: a short chapter title that makes sense in a list
   - insight: the one thing the listener understands after this beat that they did not before
+  - so_far: one spoken clause that places it: what they have established, and why this is the next thing to look at
   - scene: what it looks like on the ground: the place, the equipment, the people, a day or a month there, as far as the report shows it
   - why: the mechanism, in full, 100 to 180 words. What physically happens or how the money and the rules work, one step causing the next, as you would explain it to a smart friend. This is where the depth comes from.
   - kabir: what he would honestly think or object at this point, and how Naina answers it
   - figures: the 2 to 4 figures that prove it, each exactly as in the report, with its unit, what it is a share of, place and period
+  - view: what one of the two hosts feels about it and why, given what each cares about, or where they disagree. Clearly their own opinion, not the report's. Empty where it would be forced.
   - doubt: how they know it, or what it does not prove, if it matters here. Otherwise empty.
   - so_what: what it means beyond this case, for the people, the money or the policy, as the report sees it
   - pages: PDF pages
@@ -234,6 +246,29 @@ explanations by Naina of 60 to 150 words each. Use all of the why. The opening a
 - summary: 2 or 3 sentences for the episode notes that make someone want to listen. Plain and specific.
 """
 
+REVIEW = """\
+You are the show's most demanding listener. You know the energy and climate sector, you have twenty minutes, and you will stop the moment you are bored, lost or being played. \
+You did not write this script and you owe nobody politeness. Read it from start to finish, in order, as if hearing it once.
+
+What listeners have told the show so far:
+{notes}
+
+Judge it on these, and be specific about where it fails:
+- hook: does the opening catch, and does the substance start within two minutes? Is anything after that teased, withheld or served in crumbs?
+- depth: after each segment, what do you understand that you did not before? If you could not explain the mechanism to a colleague, it fails.
+- argument: does each segment stand on the one before and take it further? Could any be moved or dropped without loss? By the end, are you convinced of something?
+- thread: is there any point where you would lose track of where you are, what a term meant, or why they are talking about this?
+- pace: where does it drag, repeat or recap?
+- care: do these two care about the subject, for reasons you can feel in what they pursue? Or is it neutral, or excited for no reason?
+- talk: where does it sound written, scripted or like a report?
+
+SCRIPT
+{script}
+
+Return problems: at most 10, the most damaging first. For each, the turns it covers, what is wrong as you felt it, and what to do instead, concretely. \
+Then keep: the passages that work and must survive the rewrite.
+"""
+
 POLISH = """\
 You are the producer. This draft is accurate enough. Your job is to make it a conversation people learn from and stay with. Measured on the \
 draft: {metrics}
@@ -241,8 +276,13 @@ draft: {metrics}
 These lines were caught breaking the show's rules, so rewrite them and whatever around them needs to change:
 {caught}
 
-Listeners said of an earlier version: the hook was great, but it kept going like that, hook after hook, and never got into the insights and \
-the story. So read it as someone who has been hooked already and now wants to understand. Specifically:
+A demanding listener has heard the draft. Fix what they found, at the root, even if it means rewriting a whole segment. Keep what they liked:
+{review}
+
+You may take more from the treatment it was written from:
+{treatment}
+
+And in general:
 - After the first minute, wherever something is teased, held back, or handed over in crumbs with a reaction after each, merge it into one proper explanation.
 - Where Naina states a finding without explaining how it comes about, let her explain it. Where a number is only recited, put it to work or cut it.
 - Give Kabir thoughts, not prompts: a consequence she had not mentioned, a fair objection, his own understanding of it, which may be slightly off and gets fixed.
@@ -270,11 +310,12 @@ Compare every turn of the script with the PDF, charts and tables included. Repor
 - confuses percent with percentage points, measured with modelled, or a recommendation with a finding
 - gives a real plant, company, utility or official a motive, negligence or blame that the report does not
 - drops a hedge or widens a claim beyond the sample studied
+- presents a host's own opinion as the report's, or has a host claim to have visited, seen or lived something
 - does arithmetic that is wrong, or gives a comparison in words ("about a quarter", "more than double") that its figures do not support
 - states a specific fact, date, event or figure that is not in the report
 - replaces the report's technical term with a vague one
 KABIR has not read the report. Do not report his questions, guesses or doubts, as long as NAINA puts a wrong one right. \
-Do not report opinions, jokes, everyday comparisons, or general explanations of how equipment and institutions work, unless they are wrong. \
+Do not report opinions the hosts give as their own, jokes, everyday comparisons, or general explanations of how equipment and institutions work, unless they are wrong. \
 Do not report style. For each, give the turn number, what is wrong, what the report says, and the PDF page.
 If the script is sound, return an empty list.
 An automatic check could not find these in the PDF's text. They may be read from a chart, or be errors. Settle each one: \
@@ -319,15 +360,17 @@ def _arr(items):
 S, I, B = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
 PLAN_SCHEMA = _obj(
     thesis=S,
+    argument=_arr(S),
     short_title=S,
     evidence=_arr(_obj(id=S, kind={"type": "string", "enum": ["finding", "method", "caveat", "recommendation", "context"]},
                        statement=S, pages=_arr(I), core=B)),
     terms=_arr(_obj(term=S, gloss=S, say_as=S)),
     episodes=_arr(_obj(title=S, question=S, hook=S, turn=S, evidence_ids=_arr(S))))
 TURN = _obj(speaker={"type": "string", "enum": list(HOSTS)}, text=S, style=S, pages=_arr(I))
-TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, answer=S, beats=_arr(_obj(heading=S, insight=S, scene=S, why=S, kabir=S, figures=_arr(S),
-                                                                            doubt=S, so_what=S, pages=_arr(I))), callback=S, left_out=S)
+TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, answer=S, argument=_arr(S), stakes=S, beats=_arr(_obj(heading=S, insight=S, so_far=S, scene=S, why=S, kabir=S, figures=_arr(S),
+                                                                            view=S, doubt=S, so_what=S, pages=_arr(I))), callback=S, left_out=S)
 SCRIPT_SCHEMA = _obj(summary=S, segments=_arr(_obj(heading=S, turns=_arr(TURN))))
+REVIEW_SCHEMA = _obj(problems=_arr(_obj(turns=S, problem=S, instead=S)), keep=_arr(S))
 CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I)),
                     confirmed=_arr(_obj(turn=I, figure=S, page=I)))
 REPAIR_SCHEMA = _obj(turns=_arr(_obj(turn=I, text=S, pages=_arr(I))))

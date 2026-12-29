@@ -5,8 +5,13 @@ from __future__ import annotations
 import json
 import re
 
+from pathlib import Path
+
 from . import prompts as P
 from .grounding import Source, figures
+
+
+NOTES = Path("listener-notes.md")      # what listeners have asked for, open to anyone who runs the show
 
 
 class NeedsReview(Exception):
@@ -141,7 +146,7 @@ class Writer:
         story = {"n": n, "total": len(eps), "title": self.report.title, "source": self.source_name, "date": self.report.date,
                  "ep_title": ep["title"], "previous": previous}
         treatment = self._kept(f"episode-{n}.treatment.json", lambda: self._ask("writer_models", P.TREATMENT.format(
-            **story, question=ep["question"], hook=ep["hook"], turn=ep.get("turn") or "(find one)",
+            **story, argument="\n".join(f"{i}. {a}" for i, a in enumerate(plan.get("argument", []), 1)), question=ep["question"], hook=ep["hook"], turn=ep.get("turn") or "(find one)",
             outline="\n".join(f"{i}. {e['title']}: {e['question']}" for i, e in enumerate(eps, 1)),
             evidence="\n".join(f"- [{e['kind']}{', core' if e['core'] else ''}] {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in items)),
             P.TREATMENT_SCHEMA, temperature=0.9))
@@ -151,12 +156,16 @@ class Writer:
             terms="\n".join(f"- {t['term']}: {t['gloss']}" for t in plan["terms"])), P.SCRIPT_SCHEMA, report=False, temperature=1.0))
         words, metrics = measure(script)
         if words >= low * 0.6:
-            # A second pass with one job, which is to make it sound like two people talking.
-            polished = self._ask("writer_models", P.POLISH.format(metrics=metrics, caught=caught(script), low=low, high=high, example=P.EXAMPLE,
+            # Someone who did not write it reads it as a listener would, and the rewrite answers them.
+            notes = NOTES.read_text(encoding="utf-8") if NOTES.exists() else "(nothing yet)"
+            review = self._kept(f"episode-{n}.review.json", lambda: self._ask("checker_models", P.REVIEW.format(
+                notes=notes, script=numbered(script)), P.REVIEW_SCHEMA, report=False))
+            brief = "\n".join([f"- turns {x['turns']}: {x['problem']} Instead: {x['instead']}" for x in review["problems"]] + [f"- keep: {k}" for k in review["keep"]])
+            polished = self._ask("writer_models", P.POLISH.format(review=brief, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), metrics=metrics, caught=caught(script), low=low, high=high, example=P.EXAMPLE,
                                  script=numbered(script)), P.SCRIPT_SCHEMA, report=False, temperature=1.0)
             script = polished if measure(polished)[0] >= words * 0.7 else script
-        for name in ("treatment", "draft"):
-            (self.dir / f"episode-{n}.{name}.json").unlink()
+        for name in ("treatment", "draft", "review"):
+            (self.dir / f"episode-{n}.{name}.json").unlink(missing_ok=True)
         if words < low * 0.6:
             raise NeedsReview(f"episode {n} came back at only {words} words")
         return tidy(script)

@@ -17,7 +17,7 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 
 1. Reads CEEW's sitemap and publications page. Anything unseen goes to the front of the queue. On the first run, everything already published becomes the backlog, which is off unless `backlog: true` is set in `config.yaml`. Older reports listed there under `wanted` are made after any new ones.
 2. Downloads the PDF and checks its licence. The writing model reads it whole and lists the evidence before any script is written.
-3. Writes each episode from that list as a conversation between Naina, who has read the report, and Kabir, who has not. A second pass makes it sound spoken. Then it checks it twice: code looks up every figure in the PDF's text, and a second model call compares each claim with the report. Mistakes are rewritten and checked again.
+3. Writes each episode from that list as a conversation between Naina, who has read the report, and Kabir, who has not. A second model then reviews it as a demanding listener, and it is rewritten to answer that review. Then it checks it twice: code looks up every figure in the PDF's text, and a second model call compares each claim with the report. Mistakes are rewritten and checked again.
 4. Once every episode of the report has passed, voices them with Google's Indian English voices, both hosts in one conversation, listens back to catch skipped lines, and stores the audio in a GitHub release.
 5. Saves progress to `state.json` and `library/`, and publishes the feed. If a free allowance runs out, the next run carries on from there, without duplicates.
 
@@ -50,6 +50,7 @@ Open the Actions tab and click the latest Podcast run. The summary says what hap
 ## Change things
 
 - `config.yaml`: show name, older reports you want, publication types, reports per run, episode length, models, voices.
+- `listener-notes.md`: what listeners liked and did not. Every script is reviewed against it before recording, so this is the easiest way to change the show.
 - `ceewcast/prompts.py`: how the show sounds. Edit the EDITORIAL and EXAMPLE text.
 - `ceewcast/speech.py`: pronunciation. Add names to `SAY` as you hear them go wrong.
 - Another voice service: `narrate` in `ceewcast/audio.py` is the only part that knows about voices.

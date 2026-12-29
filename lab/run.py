@@ -25,7 +25,7 @@ llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=12)
 w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
 plan = w.plan()
 script = w.episode(plan, 1)
-print(measure(script)[1], "spent", llm.spent, flush=True)
+print(plan["argument"], measure(script)[1], "spent", llm.spent, flush=True)
 if VOICE:
     say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
     wav = Path("/tmp/e.wav")
