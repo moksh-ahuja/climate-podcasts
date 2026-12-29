@@ -1,7 +1,7 @@
 name: Lab
 on:
   push:
-    branches: [lab]
+    branches: [trial]
     paths: ["lab/run.py"]
 permissions:
   contents: write
