@@ -163,7 +163,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "You read a box already bolted to the substation wall. At the point of interconnection—the POI, where the solar plant meets the substation—sits an Availability Based Tariff meter, or ABT meter, used for billing. Every 15 minutes it logs active and reactive power, phase voltages, current, power factor, and frequency, spanning October 2023 to January 2026.",
+     "text": "You read a box already bolted to the substation wall. At the point of interconnection—the POI, where the solar plant meets the substation—sits an Availability Based Tariff meter, or ABT meter, used for billing. Every 15 minutes it logs active and reactive energy, phase voltages, current, power factor, and frequency, spanning October 2023 to January 2026.",
      "style": "",
      "pages": [
       10,
@@ -299,12 +299,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Look at December. Damoh loses 31.1% of its solar hours—almost a third of the month—to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage below 0.8 p.u., on top of feeder outages. |right| Panna's undervoltage also spikes during the monsoon, and here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
+     "text": "Look at December. Damoh loses 31.1% of its solar hours to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage below 0.8 p.u., on top of feeder outages. |right| Panna's undervoltage also spikes during the monsoon, and here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
      "style": "",
      "pages": [
       12,
+      17,
+      19,
       25,
-      26,
       30,
       31,
       32,
