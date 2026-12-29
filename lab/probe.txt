@@ -20,3 +20,7 @@ gemini-4-carbon 1048576 32768 429 ent quota, please check your plan and billing 
 gemini-4-hydrogen 1048576 65536 200  []
 gemini-4-neon 1048576 65536 429 ent quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-li ['GenerateContentInputTokensPerModelPerDay-FreeTier', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
 gemini-helium ReadTimeout
+gemini-4-helium 1048576 65536 200  []
+antigravity-preview-05-2026 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
+antigravity-preview-09-2026 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
+antigravity-preview-latest 1048576 65536 400 ts Interactions API.", "status": "INVALID_ARGUMENT" } }  []
