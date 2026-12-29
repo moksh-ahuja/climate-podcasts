@@ -1,0 +1,58 @@
+name: Podcast
+on:
+  push:                       # a changed setting only republishes the feed
+    branches: [lab]
+    paths: ["config.yaml", "ceewcast/**", ".github/workflows/podcast.yml"]
+  # The daily schedule is added once the first episode is approved.
+  workflow_dispatch:
+    inputs:
+      report:
+        description: Address of one CEEW publication (leave empty for a normal run)
+        required: false
+permissions:
+  contents: write             # save progress, and store the audio as releases
+  pages: write                # publish the feed
+  id-token: write
+concurrency:
+  group: podcast
+jobs:
+  podcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
+      GITHUB_TOKEN: ${{ github.token }}
+      REPORT: ${{ inputs.report }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -q -r requirements.txt
+      - name: Make podcasts
+        if: github.event_name != 'push'
+        run: |
+          if [ -n "$REPORT" ]; then python -m ceewcast make "$REPORT"; else python -m ceewcast run; fi
+      # The steps below also run after a problem, so finished episodes always go out.
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "podcast-bot"
+          git config user.email "podcast-bot@users.noreply.github.com"
+          for f in state.json library; do if [ -e "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || (git commit -qm "Progress $(date -u +%F)" && git pull -q --rebase && git push -q)
+      - name: Build the feed
+        if: always()
+        run: python -m ceewcast site
+      - uses: actions/upload-pages-artifact@v5
+        if: always()
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        id: pages
+        if: always()
