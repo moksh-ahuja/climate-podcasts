@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sys
 import time
 from datetime import date
@@ -123,6 +124,7 @@ def make(key, entry, source, cfg, llm, releases, state):
                         "notes": publish.notes(source.name, entry["report"], script["summary"], chapters, used)}
         save(STATE, state)
         out.unlink()
+        shutil.rmtree(WORK / "parts", ignore_errors=True)
     if releases:
         entry.update(status="published", published=date.today().isoformat())
         entry.pop("error", None)
