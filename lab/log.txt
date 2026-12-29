@@ -19,3 +19,4 @@ Traceback (most recent call last):
   File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 165, in _round
     raise last or QuotaExhausted()
 ceewcast.llm.LLMError: Mistral returned 403: {"object":"error","message":"This model is not available in your subscription tier","type":"tier_not_allowed","param":null,"code":"1910","raw_status_code":403}
+Tue Dec 29 09:52:44 UTC 2026
