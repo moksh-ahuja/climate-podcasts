@@ -2,3 +2,4 @@
   gemini-3.8-flash: 503 after 23 s
   gemini-3.6-flash: 503 after 4 s
   gemini-3.6-flash: 503 after 42 s
+  gemini-3.5-flash: 503 after 44 s
