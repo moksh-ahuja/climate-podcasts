@@ -13,3 +13,32 @@
   gemini-3.5-flash: 503 after 0 s
   gemini-3.5-flash: 429 after 0 s
   all busy (gemini-3.5-flash returned 503), waiting
+  gemini-3.8-flash: 429 after 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/climate-podcasts/climate-podcasts/lab/run.py", line 24, in <module>
+    script = w.episode(plan, 1)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/writer.py", line 114, in episode
+    script = self._write(plan, n)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/writer.py", line 137, in _write
+    script = self._kept(f"episode-{n}.draft.json", lambda: self._ask("writer_models", P.WRITE.format(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/writer.py", line 156, in _kept
+    save(path, make())
+               ^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/writer.py", line 137, in <lambda>
+    script = self._kept(f"episode-{n}.draft.json", lambda: self._ask("writer_models", P.WRITE.format(
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/writer.py", line 86, in _ask
+    return self.llm.ask(self.cfg[models], P.EDITORIAL, prompt, schema, **attached, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 89, in ask
+    return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 95, in send
+    return self._round(models, body, read)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 144, in _round
+    raise QuotaExhausted
+ceewcast.llm.QuotaExhausted
