@@ -1,0 +1,792 @@
+{
+ "summary": "Two solar farms built under identical rules in Madhya Pradesh perform wildly differently over a full year, with Damoh making less than half of Sehore. Tracing real 15-minute substation meter data from a December 2026 CEEW study of 10 PM-KUSUM Component A plants across three utilities breaks the weather alibi, reveals how DC oversizing and a 33 kV connection boost top plants, exposes a half-built farm signed off without performance tests in Damoh, and leaves the wider East discom lag pointing straight out onto the rural wires.",
+ "segments": [
+  {
+   "heading": "Why small rural plants became a multi-lakh-crore bet",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Two solar farms in Madhya Pradesh, one in Damoh and one in Sehore, were built under the exact same rules.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Same state, same rulebook. They should make roughly the same electricity.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Over a full year, Damoh produces less than half of what Sehore manages.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Less than half? Has to be the weather. Cloudier skies, heavier monsoon, hotter afternoons.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's where I went first. Then researchers actually drove out to Damoh.",
+     "style": "dry, amused",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Don't tell me they built the panels in the shade.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Worse. They found the plant was never even finished.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<short pause> They switched on a solar farm that wasn't finished?",
+     "style": "incredulous",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Hooked it to the grid and billed power. This comes from a December 2026 CEEW report looking at distributed solar on Madhya Pradesh's rural grids.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Distributed solar—rooftop panels on city houses. Nice, |right| but hardly big enough to move a state utility's books.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "In cities, sure. Out in rural areas, small solar is a survival bet for utilities. Farms use nearly one-fifth of India's electricity, and it gets sold way below cost.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Which dumps the bill straight onto state budgets.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Just look at FY 2025.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Big enough to leave a real dent, I'm guessing.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Across major agrarian states, farm power subsidies crossed INR 1.3 lakh crore.",
+     "style": "slower, serious",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<sigh> Over a lakh crore. Okay, not a side project.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not remotely. Park small solar right beside a rural substation and it feeds daytime irrigation pumps locally. That skips long transmission lines and costs less than average utility power.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Tidy on paper. I still picture India's solar buildout as giant desert parks, not tiny farms by village substations.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "There's a lot more distributed solar than that picture suggests. Take the national snapshot as of July 2026.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Mostly mega-parks, though.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Total solar capacity reached 164.6 GW, and around 56 GW of that is distributed solar.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait—about a third?",
+     "style": "surprised",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "About a third. And roughly 25.3 GW is specifically agri-solar.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "How much sits under the government's farm solar scheme itself?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "About 15.3 GW under PM-KUSUM. That's why how these small plants behave actually matters to utility finances.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hold on. With small solar, nobody knows what it actually generates. Rooftops barely get metered properly.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Which is why they tracked PM-KUSUM Component A plants instead. Fewer and bigger than rooftops, each one feeds a Class 0.2S Availability Based Tariff—ABT—meter at the substation.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "The billing meter. So nobody gets to massage the numbers.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Real operations, no simulations. They pulled data running from October 2023 to January 2026.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Monthly snapshots?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Much finer. Every 15 minutes the meter logged exports, imports, voltage, and frequency.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Serious data, then. Still, I'd bet they only got access to a small slice of the country.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's 10 plants, all inside Madhya Pradesh, spread across the state's 3 distribution utilities, or discoms. Commissioning dates varied, so the months differ.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So a sharp look at rural grid behaviour, not a national census.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You wouldn't call 10 plants all-India truth. Even so, under one state's rules, the spread is hard to ignore.",
+     "style": "",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "The twofold gap and the monsoon alibi",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Wait—before we blame the plants, are Damoh and Sehore from the same time of year? Maybe Damoh got stuck with a rainy month.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No, it's a full year. They measure it using Capacity Utilisation Factor, or CUF—the share of maximum round-the-clock output a plant actually puts onto the grid.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Round-the-clock, so night pulls that percentage down from the start.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It does. At Damoh, the annual average CUF is 9.7%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Under a tenth. And Sehore?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "23.7% across the year—more than double.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, not a cherry-picked month. Still, Madhya Pradesh is huge. Could Damoh just sit under heavier clouds all year?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Let's test the sky using a middle performer—the plant in Mandsaur.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Neither the star nor the wreck.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly the reason to check it. Mandsaur averages 16.4% for the year, and it rides a textbook solar calendar.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Monsoon sinks it, winter brings it back?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Thick monsoon clouds drag output down from July through September. In July 2024, Mandsaur falls to 12.0%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Then cooler winter skies should pull it right back up.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Cooler air and clear skies help panels work more efficiently, right up to a March 2025 peak of 22.8%. Then intense summer heat and returning clouds knock it back down by June.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So Mandsaur moves with the seasons. Does Sehore somehow dodge the monsoon?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not at all. Sehore hits 27.2% in February and drops all the way to 10.6% in July.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<short pause> Wait. In July, the best plant drops to nearly what Damoh averages all year?",
+     "style": "surprised",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Every single plant in the study dips in July compared with February. Clouds hit everyone.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Then why is Damoh stuck under a tenth? Does it never recover after monsoon?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Worse. Damoh has extreme crashes in November and December—clear, sunny winter months that have nothing to do with monsoon weather.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Sunny winter crashes aren't clouds. What happens when you line all 10 plants up by utility instead?",
+     "style": "",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "Stacking the utilities breaks the weather excuse",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Stack them by discom—East, Central, and West—and the weather excuse falls off a cliff.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Why? Winners and losers should be scattered randomly across all three.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You'd expect a mix. Instead, Central and West utilities outperform East in every single season. Sunny winter, peak spring, cloudy monsoon—it doesn't matter.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Every season? Maybe Damoh is just dragging down a tiny East group.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "6 of the 10 plants are in East.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Most of the sample. And the other five are decent?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Nope. All but one sit below 15% annual CUF.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Five out of six? That's not one lemon.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Hardly. Tikamgarh averages 11.4% a year, and Panna is right beside it at 11.2%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Barely over a tenth, while Central and West are almost double?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Close. Harda in Central sits at 18.9% annual CUF, and Barwani in West is at 19.2%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even monthly peaks must look completely lopsided.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They do. Central hits up to 31.4% in a good month, and West reaches 25.1%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And East?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Even leaving Damoh's crashes aside, East ranges from 5.1% to 24.6% across months.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And with Damoh?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Damoh sank to 3.4% in November and 2.1% in December.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<laugh> 2.1% in sunny December? At that point it's practically asleep.",
+     "style": "amused, incredulous",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Pretty much. And because this split follows utility boundaries inside one state, it can't be the sky. It's either how the plants were engineered, built, and maintained—or the rural wires they plug into.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Inside the fence versus outside the fence. Can't the substation meters tell us which one?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "<sigh> No. That's the catch with ABT meters. They only record electricity crossing the gate into the substation—they can't tell if the trouble sits inside the solar plant or out on the rural lines.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So we have to look past the meter. Start inside the fences of the winners.",
+     "style": "",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "Packing extra panels behind the inverter",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Inside the fences of the top three—Harda, Sehore, and Barwani—researchers saw all three had made the same hardware move.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, your contract caps exports to the substation. So you match your panels to that cap—extra panels just waste power you can't sell.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That sounds sensible, and that's what the weaker plants did. Say your contract caps exports at 2.0 MW of alternating current, or AC.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "You buy matching panels and stop there.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not those three. Harda, Sehore, and Barwani packed in 20% extra panel capacity on the direct current, or DC, side. They call it DC oversizing.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Twenty percent extra panels behind the same export gate? Why pay for electricity that gets thrown away?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because mostly it doesn't get thrown away. Think about how long the sun is directly overhead.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "A couple of hours around noon.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Early morning, late afternoon, hazy winter hours—the sun isn't strong enough for matching panels to fill that inverter.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So the inverter sits half-empty most of the day.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes. Put 2.4 MW of DC panels behind that 2.0 MW AC limit, |mm-hm| and you boost output across all those shoulder hours in every season.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even if the midday peak gets sliced flat?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Midday gets clipped at 2.0 MW, and overall CUF still climbs.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Is that even allowed? Sounds a bit like gaming the cap.",
+     "style": "suspicious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Current rules don't explicitly cap DC oversizing. Though if you push past your contracted AC capacity in a way that disturbs the grid, you can still face penalties.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, so what about the East plants?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Every single East plant—and Mandsaur in West—had 0% DC oversizing, or even less.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hang on. Harda, Barwani, and Sehore all oversized equally—so why is Sehore still at 23.7% while those two sit around 19%?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Good catch, Kabir—Sehore leads them by roughly 4.5 to 4.8 percentage points.",
+     "style": "pleased",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So oversizing isn't the whole trick.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No. Sehore also uses robotic cleaning on its panels, and—this matters a lot—it connects to a higher-capacity 33 kV line instead of an 11 kV rural feeder.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Bigger line to move power out. So Damoh skipped oversizing and got stuck on a weak feeder?",
+     "style": "",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "The half-built plant in Damoh",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Not quite. When researchers visited Damoh in March 2026, they found the opposite of oversizing.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "The unfinished farm from the start. Empty racks, bare ground?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Pretty close. Damoh is sanctioned for 2 MW, |mm-hm| but implementation delays meant only close to 1 MW was ever installed.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Well, no wonder its CUF looks terrible—you're dividing by a ceiling twice its size.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Partly, and worse. Even against that 1.0 MW rating, they only put up 0.96 MW of panels.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even the half they built came up short?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "4% DC undersizing.",
+     "style": "flat, deadpan",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "At least that half works properly, though?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not really. On visits to both Damoh and Panna, researchers spotted substandard equipment and insulators.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, Naina. How does an incomplete plant with dodgy insulators connect and start billing?",
+     "style": "incredulous",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because utilities sign a plant off just by verifying capacity. No standardised pre-commissioning performance tests, equipment certification, or protection checks.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Check that something's standing there and wave it through. Doesn't the contract bite afterward?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "In some Power Purchase Agreements—PPAs—there isn't even a minimum CUF threshold to hold the plant accountable afterward.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Slow down, though. Did they walk into all six East plants and find half-built farms everywhere?",
+     "style": "slower, serious",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No, and that's a real limit. They physically visited 4 of the 10 plants, so incomplete construction is observed at Damoh, |right| not proven across all six.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Good, we shouldn't tar every contractor. Still, fixing that sounds like writing tougher contracts.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report backs stricter EPC—engineering, procurement, and construction—contracts, with performance bonds and milestone payments.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Pay them when it works. Though developers will push back if land or utility delays aren't their fault.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They flag that too—contractors need a fair grievance channel for genuine land or payment delays, not just a heavier stick.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Let's check if I have the opening puzzle straight. Sehore stacks extra panels, robotic cleaning, and a 33 kV line.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "To hit 23.7%. While Damoh got signed off half-built and undersized, sinking to 9.7%.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That settles Damoh versus Sehore. Except five of six East plants sit below 15%, and Damoh is the only one we know was half-built.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Build quality inside the gate explains Damoh, and helps explain Panna's faulty gear. It doesn't explain why the whole East discom lags every single season.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Which leaves whatever's happening outside the gate, out on those rural lines. That has to be huge.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It is. On sunny winter afternoons, rural grid voltage crashes—and somehow bad voltage cuts solar output in one region while rising right alongside it in another.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Rising right alongside output? Okay, now you're teasing me.",
+     "style": "amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's what we're chasing next.",
+     "style": "",
+     "pages": []
+    }
+   ]
+  }
+ ]
+}
