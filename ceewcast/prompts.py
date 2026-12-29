@@ -76,6 +76,7 @@ At most three figures in a long turn, and never two in a short one unless they a
 - After the exact figure you may add a plain comparison that follows directly from it, such as "about a quarter" or \
 "more than double". Do no other arithmetic.
 - Kabir's guesses are in words like "half?" or "most of it?", not figures.
+- Call plants, sites and districts by the name of the place, never by the report's numbering. Name only the ones the story comes back to.
 - Fewer numbers, better used. Choose the ones the story turns on, and leave the rest.
 - Write figures as digits (79 million, 9.7%, INR 57 crore, 2023-24). Software turns them into speech.
 
@@ -288,8 +289,12 @@ And in general:
 - Give Kabir thoughts, not prompts: a consequence she had not mentioned, a fair objection, his own understanding of it, which may be slightly off and gets fixed.
 - Check that each segment builds on the last and ends on something understood, not on a cliffhanger.
 - Wherever it sounds written, or like the report, say it the way a person would. Long turns must still sound like talk: they wander slightly, give an example, come back.
+- Break any fixed rhythm of long turn, medium reply, long turn. Somewhere they should really argue, over several quick turns. A caveat is said once.
+- Kabir never wraps up a section or announces the next one. No line sounds like a policy brief.
 - Cut any repeated reaction and any stock phrase.
-- Keep every fact, figure, unit, term and hedge exactly right. Do not add facts. The finished \
+- The report is attached, for one purpose: when the listener asks why something happens, how it is measured or what a figure is a share of, look it up and \
+let Naina answer from it. If the report does not say, she says so. Never borrow its sentences or its order.
+- Keep every fact, figure, unit, term and hedge exactly right. The finished \
 script has {low} to {high} words. Keep the segments and the page numbers.
 Return the complete script.
 
@@ -344,7 +349,7 @@ BANNED = re.compile(r"""\b(wow|great\ question|absolutely|exactly(?=[.!,])|fasci
     makes\ sense|massive|dramatic\w*|moreover|notably|underscores?|crucial\w*|staggering|at\ the\ end\ of\ the\ day|here's\ the\ thing|
     wait\ until\ you\ see|buckle\ up|imagine|stark|here\ is\ where|nobody\ is\ winning)\b""", re.I | re.X)
 TEASE = re.compile(r"""\b(it\ gets\ (worse|better|stranger|weirder|interesting)|that's\ (when|where)\ it\ gets|here's\ the\ (catch|twist|kicker|strange|weird)|
-    just\ (look|wait)|wait\ (for|till|until)|hold\ that\ thought|you\ won't\ believe|the\ (strange|weird|crazy)\ part|don't\ tell\ me|now\ you're\ teasing|
+    just\ (look|wait)|wait\ (for\ it|(till|until)\ you)|hold\ that\ thought|you\ won't\ believe|the\ (strange|weird|crazy)\ part|don't\ tell\ me|now\ you're\ teasing|
     you'd\ (expect|think)\ so|brace\ yourself|we'll\ (get|come)\ to\ that)\b""", re.I | re.X)
 FEEDER = re.compile(r"^((and|so|okay,?|but) )*((what|which|how|why)\b[^.?!]{0,45}|and [^.?!]{0,25})\?$", re.I)
 

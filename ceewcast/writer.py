@@ -162,7 +162,7 @@ class Writer:
                 notes=notes, script=numbered(script)), P.REVIEW_SCHEMA, report=False))
             brief = "\n".join([f"- turns {x['turns']}: {x['problem']} Instead: {x['instead']}" for x in review["problems"]] + [f"- keep: {k}" for k in review["keep"]])
             polished = self._ask("writer_models", P.POLISH.format(review=brief, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), metrics=metrics, caught=caught(script), low=low, high=high, example=P.EXAMPLE,
-                                 script=numbered(script)), P.SCRIPT_SCHEMA, report=False, temperature=1.0)
+                                 script=numbered(script)), P.SCRIPT_SCHEMA, temperature=1.0)
             script = polished if measure(polished)[0] >= words * 0.7 else script
         for name in ("treatment", "draft", "review"):
             (self.dir / f"episode-{n}.{name}.json").unlink(missing_ok=True)
@@ -202,6 +202,8 @@ class Writer:
                 return
             if attempt == self.cfg["max_repairs"]:
                 break
+            if not attempt:                  # while turns are being rewritten anyway, stock phrases go too
+                problems += [(int(m[1]), f"It {m[2]}. Say it plainly instead, and change no fact.") for m in re.finditer(r"^- \[(\d+)\] ((?:says|teases).*)$", caught(script), re.M)]
             fixed = self._ask("writer_models", P.REPAIR.format(issues="\n".join(f"- turn {i}: {m}" for i, m in problems),
                               script=numbered(script)), P.REPAIR_SCHEMA, temperature=0.3)
             wanted, turns = {i for i, _m in problems}, turns_of(script)

@@ -32,3 +32,4 @@ if VOICE:
     chapters = audio.narrate(script, cfg["voice"], say, wav, llm, closing=CLOSING.format(source="CEEW"))
     print(chapters, audio.mp3(wav, Path("/tmp/e.mp3"), plan["episodes"][0]["title"], "Green Flag"))
     shutil.move("/tmp/e.mp3", out / "episode-1.mp3")      # only once finished, as the log saver commits whatever it sees
+# rewrite with the report at hand
