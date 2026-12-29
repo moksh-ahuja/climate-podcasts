@@ -56,7 +56,9 @@
      "speaker": "NAINA",
      "text": "Hooked it to the grid and billed power. This comes from a December 2026 CEEW report looking at distributed solar on Madhya Pradesh's rural grids.",
      "style": "",
-     "pages": []
+     "pages": [
+      1
+     ]
     },
     {
      "speaker": "KABIR",
@@ -80,7 +82,9 @@
      "speaker": "NAINA",
      "text": "Just look at FY 2025.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "KABIR",
@@ -92,7 +96,9 @@
      "speaker": "NAINA",
      "text": "Across major agrarian states, farm power subsidies crossed INR 1.3 lakh crore.",
      "style": "slower, serious",
-     "pages": []
+     "pages": [
+      30
+     ]
     },
     {
      "speaker": "KABIR",
@@ -116,7 +122,9 @@
      "speaker": "NAINA",
      "text": "There's a lot more distributed solar than that picture suggests. Take the national snapshot as of July 2026.",
      "style": "",
-     "pages": []
+     "pages": [
+      1
+     ]
     },
     {
      "speaker": "KABIR",
@@ -128,7 +136,10 @@
      "speaker": "NAINA",
      "text": "Total solar capacity reached 164.6 GW, and around 56 GW of that is distributed solar.",
      "style": "",
-     "pages": []
+     "pages": [
+      8,
+      15
+     ]
     },
     {
      "speaker": "KABIR",
@@ -140,7 +151,9 @@
      "speaker": "NAINA",
      "text": "About a third. And roughly 25.3 GW is specifically agri-solar.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "KABIR",
@@ -152,7 +165,9 @@
      "speaker": "NAINA",
      "text": "About 15.3 GW under PM-KUSUM. That's why how these small plants behave actually matters to utility finances.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "KABIR",
@@ -164,7 +179,9 @@
      "speaker": "NAINA",
      "text": "Which is why they tracked PM-KUSUM Component A plants instead. Fewer and bigger than rooftops, each one feeds a Class 0.2S Availability Based Tariff—ABT—meter at the substation.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "KABIR",
@@ -176,7 +193,9 @@
      "speaker": "NAINA",
      "text": "Real operations, no simulations. They pulled data running from October 2023 to January 2026.",
      "style": "",
-     "pages": []
+     "pages": [
+      10
+     ]
     },
     {
      "speaker": "KABIR",
@@ -188,7 +207,9 @@
      "speaker": "NAINA",
      "text": "Much finer. Every 15 minutes the meter logged exports, imports, voltage, and frequency.",
      "style": "",
-     "pages": []
+     "pages": [
+      7
+     ]
     },
     {
      "speaker": "KABIR",
@@ -241,7 +262,9 @@
      "speaker": "NAINA",
      "text": "It does. At Damoh, the annual average CUF is 9.7%.",
      "style": "",
-     "pages": []
+     "pages": [
+      12
+     ]
     },
     {
      "speaker": "KABIR",
@@ -253,7 +276,9 @@
      "speaker": "NAINA",
      "text": "23.7% across the year—more than double.",
      "style": "",
-     "pages": []
+     "pages": [
+      12
+     ]
     },
     {
      "speaker": "KABIR",
@@ -277,7 +302,9 @@
      "speaker": "NAINA",
      "text": "Exactly the reason to check it. Mandsaur averages 16.4% for the year, and it rides a textbook solar calendar.",
      "style": "",
-     "pages": []
+     "pages": [
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -289,7 +316,10 @@
      "speaker": "NAINA",
      "text": "Thick monsoon clouds drag output down from July through September. In July 2024, Mandsaur falls to 12.0%.",
      "style": "",
-     "pages": []
+     "pages": [
+      15,
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -301,7 +331,10 @@
      "speaker": "NAINA",
      "text": "Cooler air and clear skies help panels work more efficiently, right up to a March 2025 peak of 22.8%. Then intense summer heat and returning clouds knock it back down by June.",
      "style": "",
-     "pages": []
+     "pages": [
+      8,
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -313,7 +346,9 @@
      "speaker": "NAINA",
      "text": "Not at all. Sehore hits 27.2% in February and drops all the way to 10.6% in July.",
      "style": "",
-     "pages": []
+     "pages": [
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -390,7 +425,9 @@
      "speaker": "NAINA",
      "text": "Nope. All but one sit below 15% annual CUF.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "KABIR",
@@ -402,7 +439,9 @@
      "speaker": "NAINA",
      "text": "Hardly. Tikamgarh averages 11.4% a year, and Panna is right beside it at 11.2%.",
      "style": "",
-     "pages": []
+     "pages": [
+      17
+     ]
     },
     {
      "speaker": "KABIR",
@@ -414,7 +453,9 @@
      "speaker": "NAINA",
      "text": "Close. Harda in Central sits at 18.9% annual CUF, and Barwani in West is at 19.2%.",
      "style": "",
-     "pages": []
+     "pages": [
+      17
+     ]
     },
     {
      "speaker": "KABIR",
@@ -426,7 +467,9 @@
      "speaker": "NAINA",
      "text": "They do. Central hits up to 31.4% in a good month, and West reaches 25.1%.",
      "style": "",
-     "pages": []
+     "pages": [
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -438,7 +481,10 @@
      "speaker": "NAINA",
      "text": "Even leaving Damoh's crashes aside, East ranges from 5.1% to 24.6% across months.",
      "style": "",
-     "pages": []
+     "pages": [
+      7,
+      21
+     ]
     },
     {
      "speaker": "KABIR",
@@ -450,13 +496,17 @@
      "speaker": "NAINA",
      "text": "Damoh sank to 3.4% in November and 2.1% in December.",
      "style": "",
-     "pages": []
+     "pages": [
+      21
+     ]
     },
     {
      "speaker": "KABIR",
      "text": "<laugh> 2.1% in sunny December? At that point it's practically asleep.",
      "style": "amused, incredulous",
-     "pages": []
+     "pages": [
+      21
+     ]
     },
     {
      "speaker": "NAINA",
@@ -472,9 +522,15 @@
     },
     {
      "speaker": "NAINA",
-     "text": "<sigh> No. That's the catch with ABT meters. They only record electricity crossing the gate into the substation—they can't tell if the trouble sits inside the solar plant or out on the rural lines.",
+     "text": "NAINA: They can—those 15-minute logs track energy, voltage, and frequency, which separates plant-side faults from grid-side ones. What meter data alone misses is what was physically built on site.",
      "style": "",
-     "pages": []
+     "pages": [
+      9,
+      12,
+      13,
+      18,
+      19
+     ]
     },
     {
      "speaker": "KABIR",
@@ -503,7 +559,9 @@
      "speaker": "NAINA",
      "text": "That sounds sensible, and that's what the weaker plants did. Say your contract caps exports at 2.0 MW of alternating current, or AC.",
      "style": "",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -515,13 +573,17 @@
      "speaker": "NAINA",
      "text": "Not those three. Harda, Sehore, and Barwani packed in 20% extra panel capacity on the direct current, or DC, side. They call it DC oversizing.",
      "style": "",
-     "pages": []
+     "pages": [
+      12
+     ]
     },
     {
      "speaker": "KABIR",
-     "text": "Twenty percent extra panels behind the same export gate? Why pay for electricity that gets thrown away?",
+     "text": "KABIR: 20% extra panels behind the same export gate? Why pay for electricity that gets thrown away?",
      "style": "",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "NAINA",
@@ -551,7 +613,9 @@
      "speaker": "NAINA",
      "text": "Yes. Put 2.4 MW of DC panels behind that 2.0 MW AC limit, |mm-hm| and you boost output across all those shoulder hours in every season.",
      "style": "",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -563,7 +627,9 @@
      "speaker": "NAINA",
      "text": "Midday gets clipped at 2.0 MW, and overall CUF still climbs.",
      "style": "",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -587,19 +653,26 @@
      "speaker": "NAINA",
      "text": "Every single East plant—and Mandsaur in West—had 0% DC oversizing, or even less.",
      "style": "",
-     "pages": []
+     "pages": [
+      28
+     ]
     },
     {
      "speaker": "KABIR",
      "text": "Hang on. Harda, Barwani, and Sehore all oversized equally—so why is Sehore still at 23.7% while those two sit around 19%?",
      "style": "",
-     "pages": []
+     "pages": [
+      8,
+      12
+     ]
     },
     {
      "speaker": "NAINA",
      "text": "Good catch, Kabir—Sehore leads them by roughly 4.5 to 4.8 percentage points.",
      "style": "pleased",
-     "pages": []
+     "pages": [
+      31
+     ]
     },
     {
      "speaker": "KABIR",
@@ -611,7 +684,9 @@
      "speaker": "NAINA",
      "text": "No. Sehore also uses robotic cleaning on its panels, and—this matters a lot—it connects to a higher-capacity 33 kV line instead of an 11 kV rural feeder.",
      "style": "",
-     "pages": []
+     "pages": [
+      7
+     ]
     },
     {
      "speaker": "KABIR",
@@ -628,7 +703,9 @@
      "speaker": "NAINA",
      "text": "Not quite. When researchers visited Damoh in March 2026, they found the opposite of oversizing.",
      "style": "",
-     "pages": []
+     "pages": [
+      1
+     ]
     },
     {
      "speaker": "KABIR",
@@ -640,7 +717,9 @@
      "speaker": "NAINA",
      "text": "Pretty close. Damoh is sanctioned for 2 MW, |mm-hm| but implementation delays meant only close to 1 MW was ever installed.",
      "style": "",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -650,9 +729,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Partly, and worse. Even against that 1.0 MW rating, they only put up 0.96 MW of panels.",
+     "text": "NAINA: No, CUF is measured against the 1.0 MW rating, not the sanctioned ceiling. And even against that, they only put up 0.96 MW of panels.",
      "style": "",
-     "pages": []
+     "pages": [
+      17,
+      18,
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -664,7 +747,9 @@
      "speaker": "NAINA",
      "text": "4% DC undersizing.",
      "style": "flat, deadpan",
-     "pages": []
+     "pages": [
+      36
+     ]
     },
     {
      "speaker": "KABIR",
@@ -742,19 +827,25 @@
      "speaker": "KABIR",
      "text": "Let's check if I have the opening puzzle straight. Sehore stacks extra panels, robotic cleaning, and a 33 kV line.",
      "style": "",
-     "pages": []
+     "pages": [
+      7
+     ]
     },
     {
      "speaker": "NAINA",
      "text": "To hit 23.7%. While Damoh got signed off half-built and undersized, sinking to 9.7%.",
      "style": "",
-     "pages": []
+     "pages": [
+      12
+     ]
     },
     {
      "speaker": "KABIR",
      "text": "That settles Damoh versus Sehore. Except five of six East plants sit below 15%, and Damoh is the only one we know was half-built.",
      "style": "",
-     "pages": []
+     "pages": [
+      8
+     ]
     },
     {
      "speaker": "NAINA",
