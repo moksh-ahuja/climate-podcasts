@@ -193,7 +193,7 @@ def test_busy_models_get_another_round_later():
             raise a
         return a
     g._round = one_round
-    assert g.send(["m"], {}, None) == "ok" and waits == [900, 900]
+    assert g.send(["m"], {}, None) == "ok" and waits == [300, 900]
 
 
 def test_only_named_older_reports_are_made_when_the_backlog_is_off():
@@ -206,3 +206,8 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
     app.update_queue(state, {"new": "u", "a": "u"})
     assert app.next_up(state, {"backlog": False}) == ["new", "c", "a"]
     assert app.next_up(state, {"backlog": True}) == ["new", "c", "a", "b"]
+
+
+def test_names_in_front_of_a_repaired_line_are_not_read_aloud():
+    from ceewcast.writer import LABEL
+    assert LABEL.sub("", "[12] NAINA: They can.") == "They can." and LABEL.sub("", "Kabir, 20% more: really?") == "Kabir, 20% more: really?"

@@ -90,7 +90,7 @@ class Gemini:
         return self.send(models, body, lambda parts: json.loads("".join(p.get("text", "") for p in parts if not p.get("thought"))))
 
     def send(self, models, body, read):
-        """One round of the models, and more after a quarter of an hour's wait each if they are overloaded."""
+        """One round of the models, and more after a wait if they are overloaded: 5 minutes, then 15 each."""
         for left in reversed(range(self.rounds)):
             try:
                 return self._round(models, body, read)
@@ -98,7 +98,7 @@ class Gemini:
                 if not left:
                     raise
                 print(f"  all busy ({e}), waiting", flush=True)
-                self.sleep(900)
+                self.sleep(300 if left == self.rounds - 1 else 900)
 
     def _round(self, models, body, read):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""

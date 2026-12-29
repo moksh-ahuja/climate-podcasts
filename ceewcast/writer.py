@@ -58,6 +58,9 @@ def tidy(script):
     return script
 
 
+LABEL = re.compile(rf"^\s*(?:\[?\d+\]?\s*)?(?:{'|'.join(P.HOSTS)})\s*:\s*", re.I)      # a name in front of a line would be read aloud
+
+
 def caught(script):
     """Lines that break the show's rules in ways code can see."""
     out = []
@@ -186,7 +189,7 @@ class Writer:
             wanted, turns = {i for i, _m in problems}, turns_of(script)
             for f in fixed["turns"]:
                 if f["turn"] in wanted and 1 <= f["turn"] <= len(turns) and f["text"].strip():
-                    turns[f["turn"] - 1].update(text=f["text"], pages=f["pages"])
+                    turns[f["turn"] - 1].update(text=LABEL.sub("", f["text"]).strip(), pages=f["pages"])
             save(path, script)
         path.unlink()            # the next attempt starts from a fresh script
         raise NeedsReview(f"{path.stem} still has {len(problems)} unsupported claims after {self.cfg['max_repairs']} repairs, such as: {problems[0][1][:200]}")
