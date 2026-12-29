@@ -1,0 +1,100 @@
+{
+ "opening": "Out in the fields of Madhya Pradesh, two small solar farms were built under the exact same national policy to power farm pumps. Both sell electricity at roughly the same three-rupee rate, yet when the year ended, one had lost nearly 20% of its revenue to mysterious shutdowns, while the other lost barely 1%.",
+ "kabir_assumes": "The gap must be about sunshine or bad luck. One farm caught more cloud cover or bought cheap panels, while the other had clearer skies and a better contractor.",
+ "beats": [
+  {
+   "heading": "The sunshine myth",
+   "kabir_thinks": "A plant running at under 10% capacity factor is probably sitting under heavy monsoon clouds or stuck in a valley with poor irradiation.",
+   "reveal": "Weather drops generation for everyone in the rains, but the real divide is territorial: across all seasons, plants in Central and West Madhya Pradesh consistently crush plants in the East.",
+   "why": "Monsoon cuts output across the state without exception—July is the weakest month everywhere. But even in peak winter, when skies are clear, East discom plants bottom out at single digits while West and Central plants sail past 20%. The weather explains the seasons, but the discom boundary explains the chasm.",
+   "figures": [
+    "annual average capacity utilisation factor (CUF) ranged between 9.7% and 23.7% across the 10 plants",
+    "July CUF fell to 9.2% at Plant 3 while February reached 24.6%"
+   ],
+   "doubt": "Could microclimates or local dust storms account for it? The researchers verified irradiance across every site using satellite weather reanalysis data from Earthmetry.",
+   "leads_to": "If the sky was clear, how do we know the plants were actually shutting down rather than just producing less?",
+   "pages": [
+    12,
+    17,
+    21,
+    26
+   ]
+  },
+  {
+   "heading": "The meter that never sleeps",
+   "kabir_thinks": "The study must be using design models or quarterly utility bills that only show total units generated.",
+   "reveal": "They pulled raw 15-minute interval data directly from Class 0.2S billing meters sitting at the rural substations over two years.",
+   "why": "Every 15 minutes, these boundary meters log active power exported, reactive energy, voltage, and grid frequency. When satellite models showed full midday sunshine but the meter registered zero current, the team could tell within a 15-minute window whether the grid had collapsed or the plant had tripped itself.",
+   "figures": [
+    "15-minute interval meter data spanning October 2023 to January 2026 across 10 plants"
+   ],
+   "doubt": "The meters measure at the substation boundary, meaning they record what crosses the gate, not what happens inside individual solar strings.",
+   "leads_to": "So when the plant stopped exporting, how much real money vanished?",
+   "pages": [
+    8,
+    10,
+    18,
+    26
+   ]
+  },
+  {
+   "heading": "The tenfold cash penalty",
+   "kabir_thinks": "Tripping is annoying, but in the scheme of a year, losing an hour here and there cannot make a massive dent in a developer's bank account.",
+   "reveal": "For Plant 2 in Damoh, stopping the tripping would increase its annual income by nearly 20%, whereas for Plant 9 in Mandsaur, fixing all tripping adds barely 1.5%.",
+   "why": "Solar tariffs in these contracts are fixed between INR 3.03 and INR 3.07 per unit. When a plant trips during peak midday sun, it loses its highest-value production hours. Plant 2 missed out on nearly INR 5 lakh per megawatt, while Plant 9 lost less than INR 70,000.",
+   "figures": [
+    "incremental income potential of 19.8% of actual income (INR 4.96 lakh per MW) at Plant 2",
+    "incremental income potential of 1.5% of actual income (INR 0.67 lakh per MW) at Plant 9",
+    "tariff range of INR 3.03 to INR 3.07 per kWh"
+   ],
+   "doubt": "",
+   "leads_to": "Why was Plant 2 shutting down so much more than Plant 9? Was the local utility grid simply blacking out?",
+   "pages": [
+    12,
+    26,
+    33,
+    34
+   ]
+  },
+  {
+   "heading": "The compounding trap in the East",
+   "kabir_thinks": "The rural grid in eastern Madhya Pradesh is notoriously weak, so the distribution line must be failing and dragging the solar farm down with it.",
+   "reveal": "In the West, tripping is almost purely the utility's fault. But in the East, developers are compounding a bad grid with disastrous internal maintenance.",
+   "why": "In Central and West discoms, over 90% of tripping hours trace directly to feeder outages caused by the utility. But at Plant 2 in the East, internal plant breakdowns accounted for 31% of all solar hours in December alone. Eastern developers face bad lines, give up on maintenance, and let their own equipment rot, creating a spiral of shutdowns.",
+   "figures": [
+    "annual tripping averaged 6.7% of solar hours in East discom against 2.6% in West discom",
+    "internal plant-side tripping reached 31.1% of solar hours at Plant 2 in December",
+    "over 90% of tripping at Plant 8 in Central discom was discom-attributed feeder outages"
+   ],
+   "doubt": "The meter alone cannot diagnose why an internal fault occurred; researchers had to physically inspect the substations and solar yards to confirm poor upkeep.",
+   "leads_to": "If equipment was failing internally, what were the successful developers doing differently at the design stage?",
+   "pages": [
+    22,
+    29,
+    30,
+    31,
+    33
+   ]
+  },
+  {
+   "heading": "The capacity cheat",
+   "kabir_thinks": "A one-megawatt plant is built to one megawatt—contracts specify capacity, so developers install what they are paid to build.",
+   "reveal": "Top-performing plants intentionally oversized their DC solar panels by 20%, while the worst plant was physically undersized and left unfinished.",
+   "why": "Solar panels produce direct current, but the inverter limits how much alternating current reaches the grid. By installing 2.4 MW of panels on a 2.0 MW inverter, plants in the West hit full export capacity early in the morning and stay there until late afternoon, even on hazy days. Meanwhile, Plant 2 in Damoh was stalled by contractor disputes, operating at 4% below rated capacity with only 0.96 MW installed.",
+   "figures": [
+    "20% DC oversizing (2.4 MW DC against 2.0 MW AC) sustained at Plants 7, 8, and 10",
+    "4% DC undersizing (0.96 MW against 1.0 MW rating) found at Plant 2"
+   ],
+   "doubt": "",
+   "leads_to": "What happens when an oversized plant pushes power into a rural line where farmers suddenly switch on hundreds of irrigation pumps?",
+   "pages": [
+    12,
+    29,
+    36,
+    41
+   ]
+  }
+ ],
+ "callback": "That plant in Damoh wasn't doomed by the Madhya Pradesh sun. It was starved twice over: shortchanged by four percent on panels at the start, and bled of twenty percent of its cash by an eastern grid and an absent operator.",
+ "left_out": "The mechanics of rabi season pump demand dropping grid voltage below the inverter shutdown limit (Episode 2), the physical evidence of rodent damage and robotic cleaning from site visits (Episode 3), and the legal fight over the 50-hour contractual grid unavailability cap (Episode 4)."
+}
