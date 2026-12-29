@@ -12,14 +12,13 @@ from ceewcast.writer import Writer, measure
 
 VOICE = os.path.exists("lab/voice-it")      # added once the script has been read and approved
 cfg = yaml.safe_load(open("config.yaml"))
-cfg["script"]["writer_models"] = cfg["script"]["checker_models"] = ["mistral-large-4"]      # try Mistral on its own
 src = SOURCES["ceew"]()
 url = "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india"
 key = src.key(url)
 rep = src.resolve(key, url)
 out = Path("lab/out4"); out.mkdir(exist_ok=True)
 pdf = Path("/tmp/r.pdf"); src.download(rep, pdf)
-llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=12, mistral_key=os.environ.get("MISTRAL_API_KEY"))
+llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=12)
 w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
 plan = w.plan()
 script = w.episode(plan, 1)

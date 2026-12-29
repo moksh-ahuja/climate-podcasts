@@ -14,7 +14,6 @@ jobs:
     timeout-minutes: 340
     env:
       GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
-      MISTRAL_API_KEY: ${{ secrets.CLIMATE_PODCASTS_MISTRAL }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
