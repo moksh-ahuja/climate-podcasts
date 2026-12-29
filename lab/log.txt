@@ -5,3 +5,4 @@ PDF downloaded
   gemini-helium: 200 after 111 s
   gemini-4-hydrogen: 503 after 81 s
   gemini-helium: 200 after 187 s
+  gemini-helium: 200 after 139 s
