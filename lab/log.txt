@@ -12,3 +12,4 @@
   gemini-3.5-flash: 503 after 1 s
   gemini-3.5-flash: 503 after 29 s
   gemini-3-flash-preview: 503 after 2 s
+  gemini-3-flash-preview: 503 after 47 s
