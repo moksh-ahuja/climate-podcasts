@@ -165,7 +165,9 @@ def run(cfg, state, source, llm, releases, only=None):
         add_named(state, cfg, source)
         save(STATE, state)
         summary(f"{len(fresh)} new on {source.name}'s site. {len(next_up(state, cfg))} waiting.")
-    for key in only or next_up(state, cfg):
+    if cfg.get("paused") and only is None:
+        summary("The show is paused in `config.yaml`, so nothing was made.")
+    for key in only or ([] if cfg.get("paused") else next_up(state, cfg)):
         if only is None and (made >= cfg["max_reports_per_run"] or time.monotonic() - started > cfg["minutes_per_run"] * 60):
             break
         entry = state["reports"][key]
