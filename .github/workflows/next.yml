@@ -1,0 +1,27 @@
+# The show's own clock. GitHub's schedules can run half a day late, so each run of the show leaves one of these behind.
+# It waits in the `clock` environment, which has a wait timer (Settings > Environments > clock), and then starts the next run.
+# Waiting there uses no machine.
+name: Next run
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: clock
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API: repos/${{ github.repository }}/actions
+    steps:
+      - run: |
+          made=$(gh api "$API/runs/$GITHUB_RUN_ID" -q .created_at)
+          minutes=$(( ($(date +%s) - $(date -d "$made" +%s)) / 60 ))
+          if [ "$minutes" -lt 30 ]; then       # without the timer, the runs would chase each other all day
+            echo "The clock environment has no wait timer, so nothing was started. See the README." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          busy=$(gh api "$API/workflows/podcast.yml/runs?per_page=30" -q '[.workflow_runs[] | select(.status != "completed")] | length')
+          echo "Waited $minutes minutes, $busy runs under way" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$busy" = 0 ]; then gh api -X POST "$API/workflows/podcast.yml/dispatches" -f ref="$GITHUB_REF_NAME"; fi
