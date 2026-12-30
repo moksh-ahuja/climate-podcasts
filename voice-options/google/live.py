@@ -37,7 +37,7 @@ async def speak(ws, text):
         heard += c.get("outputTranscription", {}).get("text", "")
         if c.get("turnComplete"): return pcm, heard
 async def join(model, who):
-    for shape in ("prebuilt", "voice"):
+    for shape in ("voice", "prebuilt"):
         try:
             ws = await websockets.connect(f"wss://{HOST}/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent", additional_headers=HEAD, max_size=None)
             await ws.send(json.dumps(setup(model, who, shape))); r = json.loads(await asyncio.wait_for(ws.recv(), 30))
@@ -47,15 +47,15 @@ async def join(model, who):
 async def record(model):
     ws = {w: await join(model, w) for w in VOICE}
     if None in ws.values(): return
+    name = model + "-b"
     last = "(the episode opens with you)"
     for i, (who, text) in enumerate(TURNS):
         try: pcm, heard = await speak(ws[who], f"The other host just said: {last}\n\nHow you feel: {HOW[i]}.\n\nYour line: {text}")
         except Exception as e: say(model, i, type(e).__name__, e); return
         last = text
-        with wave.open(f"out/{model}-{i}.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+        with wave.open(f"out/{name}-{i}.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
         words = lambda s: re.findall(r"[a-z']+", s.lower())
         say(f"{model} turn {i}: {len(pcm) / 48000:.1f} s, {'same words' if words(heard) == words(text) else 'heard: ' + heard}")
     for w in ws.values(): await w.close()
-wanted = [m for m in live if not re.search("translate|2.5|duplex", m)] or ["gemini-4-live", "gemini-3.8-live", "gemini-live-1"]
-for model in wanted[:6]:
+for model in ("gemini-3.8-live", "gemini-4-live"):
     asyncio.run(record(model)); time.sleep(5)

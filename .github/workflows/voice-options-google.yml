@@ -20,7 +20,7 @@ jobs:
       - run: pip install -q websockets==15.0.1
       - env:
           GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
-        run: mkdir -p out; python -u voice-options/google/live.py 2>&1 | tee out/live.txt
+        run: mkdir -p out; python -u voice-options/google/live.py 2>&1 | tee out/live-b.txt
       - uses: actions/upload-artifact@v5
         if: always()
         with: { name: live, path: out }
