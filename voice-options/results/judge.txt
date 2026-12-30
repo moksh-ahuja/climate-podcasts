@@ -1,0 +1,30 @@
+Model name:                              AMD EPYC 9V74 80-Core Processor
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           9           0           4          14
+Swap:             14           0          14
+/dev/root       145G   50G   95G  35% /
+live 1 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts discussing solar plant performance and weather impacts. SCORE: 10
+live 2 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts discussing solar plant performance and weather impacts. SCORE: 10
+maya2-a 1 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts, with clear, varied speech and no robotic or flat qualities. SCORE: 10
+maya2-a 2 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts, with clear, varied speech and no robotic or flat qualities. SCORE: 10
+parler 1 | The speakers sound like two real people talking, with natural intonation and conversational pacing. The delivery is clear, engaging, and free of robotic or flat qualities. SCORE: 10
+parler 2 | The speakers sound like two real people talking, with natural intonation and conversational pacing. The delivery is clear, engaging, and free of robotic or flat qualities. SCORE: 10
+qwen 1 | The speakers sound like two real people talking, with natural intonation and conversational pacing. They ask questions and react to each other’s points, and the delivery feels spontaneous and engaging. SCORE: 10
+qwen 2 | The speakers sound like two real people talking, with natural intonation and conversational pacing. They ask questions and react to each other’s points, and the delivery feels spontaneous and engaging. SCORE: 10
+vibe15 1 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts, with clear, varied speech and no robotic or flat qualities. SCORE: 10
+vibe15 2 | The speakers sound like two real people talking, with natural intonation and conversational delivery. The audio captures a realistic, engaging exchange between hosts, with clear, varied speech and no robotic or flat qualities. SCORE: 10
+voxcpm2 1 | The speakers have a natural, conversational tone with clear, varied intonation and no robotic or sing-song patterns. The delivery sounds like two real people discussing a technical topic, with natural pauses and emphasis on key points. SCORE: 9
+voxcpm2 2 | The speakers have a natural, conversational tone with clear, varied intonation and no robotic or sing-song patterns. The delivery sounds like two real people discussing a technical topic, with natural pauses and emphasis on key points. SCORE: 9
