@@ -1,0 +1,141 @@
+{
+ "opening": "In Delhi one night last summer, long after the sun went down, the air stayed stuck at 35.2 degrees Celsius—barely cooler than a human body, in a city where people mostly worry about midday heat.",
+ "kabir_assumes": "India's heat danger is an afternoon story in dry desert and central plains states like Rajasthan, where thermometers cross 45 degrees under the sun—and that coastal states or nights are naturally safer.",
+ "answer": "A May 2025 study by the Council on Energy, Environment and Water across 734 Indian districts found that 57 per cent of districts, home to 76 per cent of India's people, sit in high or very high heat risk—with humid coastal states like Kerala and Goa tied at rank one alongside Andhra Pradesh and Maharashtra, ahead of Rajasthan. That happens because extreme heat in India is no longer driven mainly by higher afternoon peaks: over 2012 to 2022, nearly 70 per cent of districts logged at least five extra very warm nights every summer while summer relative humidity rose across half the country, stopping bodies from cooling down.",
+ "argument": [
+  "India's heat monitoring mostly watches for high afternoon temperatures in dry plains, yet a national district ranking places humid coastal states like Kerala and Goa at the very top of heat risk alongside Maharashtra and Andhra Pradesh.",
+  "You only see that hidden ranking when you stop judging heat by fixed thermometer cutoffs and instead combine 40 years of 12-kilometre local weather shifts with who lives in each district and how exposed they are.",
+  "Measured against each district's own past, the biggest jump is after dark: nearly 70 per cent of districts now face five or more extra very warm nights a summer, shrinking the day-night temperature gap in almost 86 per cent of districts so neither bodies nor crops recover.",
+  "At the same time, summer humidity has climbed across half of India's districts—jumping up to 10 per cent over the northern plains—which blocks sweat evaporation and turns moderate daytime temperatures along coasts and farmlands into severe heat stress.",
+  "Because two-thirds of existing heat action plans ignore warm nights and humidity and 95 per cent lack risk mapping, states need to rebuild their plans around nighttime and humidity triggers and formally notify heatwaves to unlock disaster response money."
+ ],
+ "stakes": "More than three-quarters of India's population live in high or very high risk districts, and coastal residents, city dwellers in dense concrete neighbourhoods, outdoor agricultural workers across the Indo-Gangetic Plain, and farmers growing wheat, rice, and maize bear the cost when alerts and disaster funds are aimed only at dry afternoon peaks.",
+ "beats": [
+  {
+   "heading": "Why the coasts beat the desert",
+   "insight": "Heat risk is not a contest of highest afternoon temperatures; humid coastal states top the national chart because hazard, dense populations, and sensitivity interact.",
+   "so_far": "We started with a record warm night in Delhi, so the first thing to check is how the rest of India actually ranks once you look past midday desert highs.",
+   "scene": "Put two summers side by side: Churu in Rajasthan touching 50.5 degrees Celsius in the afternoon sun of 2024, while across the western coast in Goa and Kerala thermometers rarely look like desert news—yet every single district in both coastal states sits in the top heat-risk band.",
+   "why": "People picture heat as a dry afternoon blast, and most Indian heat planning reflects that: an earlier review of 37 heat action plans found 67 per cent define extreme heat solely by daytime ambient peaks. When CEEW scored all 734 districts across three layers—physical heat hazard, how many people and buildings sit in the path, and how vulnerable those residents are—57 per cent of districts landed in high or very high risk. On the state table, Andhra Pradesh, Goa, Kerala, and Maharashtra share overall rank one because 100 per cent of their districts sit in those top two risk tiers, ahead of Gujarat at 97 per cent and Rajasthan at 94 per cent. In Kerala, 93 per cent of districts are in the highest category alone, because warm nights and sticky air meet dense settlement and older or chronically ill populations.",
+   "kabir": "Kabir pushes back that calling Goa or Kerala riskier than Rajasthan sounds backwards when Churu hits 50.5 degrees and coastal towns have sea breezes. Naina explains that a 50-degree dry afternoon is only one type of danger; the index puts Goa and Kerala at rank one because nearly every district there combines worsening warm nights and high humidity with heavy population exposure and health sensitivity, whereas Rajasthan's districts split mostly into high risk rather than very high.",
+   "figures": [
+    "57% of Indian districts (417 of 734), home to 76% of India's total population, at high to very high heat risk (2025 report)",
+    "100% of districts in Goa (100% very high), Kerala (93% very high, 7% high), Maharashtra (78% very high, 22% high), and Andhra Pradesh (38% very high, 62% high) in high or very high risk, versus 94% in Rajasthan",
+    "67% of 37 reviewed Indian heat action plans consider only daytime ambient temperature extremes (Pillai and Dalal 2023)"
+   ],
+   "view": "Naina is struck by how badly the mental map of Indian heat misleads policy: if your official map only lights up when Rajasthan crosses 45 degrees, entire coastal states sit blind to a problem already hitting every district they have.",
+   "doubt": "The state rankings use a simple mean of district scores and group states by the share of districts in high and very high risk, and the authors note that districts marked low or very low are only lower on a comparative national scale, not risk-free.",
+   "so_what": "Treating extreme heat as a desert-and-central-plains problem leaves densely populated coastal and peninsular states underprepared even though every one of their districts is at high or very high risk.",
+   "pages": [
+    11,
+    22,
+    23,
+    52,
+    53
+   ]
+  },
+  {
+   "heading": "Measuring heat against what a place is used to",
+   "insight": "A fixed temperature cutoff misses dangerous local warming, so you have to track how often a district crosses its own historical 95th percentile across a fine 12-kilometre grid.",
+   "so_far": "We know coastal states top the risk table despite lower midday highs, which means we need to see what yardstick CEEW used to compare a coastal district with a desert one.",
+   "scene": "In the India Meteorological Department's standard rulebook, a station has to hit 40 degrees Celsius on the plains, 37 on the coast, or 30 in the hills for two days before a heatwave is called—leaving a humid 36-degree coastal stretch or a warming mountain valley unflagged on paper.",
+   "why": "Fixed temperature thresholds treat all plains or coasts alike and watch only the afternoon maximum. To build a fairer yardstick, CEEW borrowed the IPCC Fifth Assessment framework, where risk comes from multiplying hazard, exposure, and vulnerability across 35 indicators. For the weather hazard piece, instead of relying on sparse weather stations interpolated onto coarse 100-kilometre squares, they took hourly data from 1982 to 2022 out of the Indian Monsoon Data Analysis and Assimilation system, which maps India in 12-kilometre cells. Rather than asking whether a district hit 40 degrees, they calculated each district's own 95th percentile from 1982 to 2011—the temperature line it stayed below 95 per cent of the time in the past—and counted how many summer days and nights crossed that local ceiling in 2012 to 2022, checking 40-year trends with the rank-based Mann-Kendall test.",
+   "kabir": "Kabir asks how anyone trusts model-filled weather grids across 734 districts when rural areas barely have thermometers, and whether changing district borders after 2011 messes up the comparison. Naina explains that the 12-kilometre dataset is a reanalysis—meaning physics models corrected against actual weather stations—and they checked it against the meteorological department's 100-kilometre station grid, mapped everything onto March 2025 Survey of India boundaries, and apportioned Census 2011 numbers where districts split.",
+   "figures": [
+    "35 indicators across 734 Indian districts: 12 for hazard, 3 for exposure (population density 46%, building density 36%, district GDP 18%), 12 for sensitivity, and 8 for adaptive capacity",
+    "12-km spatial resolution hourly climate data from 1982 to 2022 (IMDAA), comparing 2012–2022 summers (March–June) to the 1982–2011 baseline",
+    "95th percentile local threshold per district, with 40-year trends tested at a 95% confidence level (p less than 0.05)"
+   ],
+   "view": "",
+   "doubt": "Because IMDAA is a model-based reanalysis corrected with station data rather than pure thermometer readings, prior validation cited in the report shows it carries a slight warm bias in summer and a slight cool bias in winter compared to IMD station records; also, demographic figures had to be projected forward from the 2011 Census.",
+   "so_what": "Replacing one-size-fits-all national cutoffs with each district's own 95th percentile reveals heat trends in places that never cross 40 degrees—especially at night.",
+   "pages": [
+    10,
+    11,
+    20,
+    32,
+    33,
+    34,
+    35,
+    39,
+    41
+   ]
+  },
+  {
+   "heading": "The night does not cool down",
+   "insight": "Nighttime heat has surged far more widely across India than daytime peaks, narrowing the day-night cooling window in almost 86 per cent of districts.",
+   "so_far": "Using each district's own 1982 to 2011 baseline as the yardstick, we can now see what actually shifted in India's weather over the last decade.",
+   "scene": "Walk down a Mumbai or Bengaluru street at two in the morning in May: the sun is long gone, yet concrete walls, asphalt roads, and packed apartment blocks are still radiating the day's heat back into the air, turning a bedroom without air conditioning into a slow oven.",
+   "why": "Between 2012 and 2022, the sharpest change was not afternoon records but lost nights. Nearly 70 per cent of Indian districts logged at least five extra very warm nights per summer, whereas only about 28 per cent saw five or more extra very hot days. Big cities led that surge because of the urban heat island effect, where dense buildings and concrete soak up solar radiation all day and bleed it out slowly after sunset, leaving urban areas 5 to 10 degrees Celsius warmer than surrounding countryside. Mumbai added 15 very warm nights a summer, Bengaluru 11, Bhopal and Jaipur 7 each, and Delhi 6. Across almost 86 per cent of districts, the diurnal temperature range—the gap between afternoon high and dawn low—shrank, most sharply across Punjab, West Bengal, Uttar Pradesh, Bihar, and Haryana. When that gap narrows, the human heart works all night without recovery, pushing up cardiovascular stress; mosquito breeding cycles shift for dengue and malaria; and crops like wheat, rice, and maize burn more energy through nighttime respiration and finish grain-filling early, cutting yields.",
+   "kabir": "Kabir wonders if hot spells are just getting fiercely hotter at peak noon too, rather than staying warm longer. Naina clarifies that the data actually shows the opposite surprise: hot spells lasting past the 90th percentile grew by more than three days in 38 per cent of districts, yet the 10 hottest days warmed by just 0.4 to 1 degree Celsius—meaning heat is becoming much more persistent and nocturnal rather than wildly spikier at noon.",
+   "figures": [
+    "Nearly 70% of Indian districts experienced 5 or more additional very warm nights per summer (March–June, 2012–2022 vs 1982–2011), compared to about 28% seeing 5 or more additional very hot days",
+    "15 additional very warm nights per summer in Mumbai, 11 in Bengaluru, 7 in Bhopal and Jaipur, 6 in Delhi, and 4 in Chennai (2012–2022)",
+    "Almost 86% of districts saw a decline in diurnal temperature range (only 14% increased), while 38% saw hot spells lengthen by more than 3 days"
+   ],
+   "view": "Kabir keeps coming back to who sleeps through a 15-night surge in Mumbai or Bengaluru without air conditioning—it is the low-income worker who still has to wake up and stand outside at seven the next morning, now starting the day already exhausted.",
+   "doubt": "The link between declining diurnal temperature range, higher cardiovascular mortality, mosquito cycles, and lower grain-filling comes from cited agricultural and health literature rather than new hospital or yield measurements inside this CEEW study.",
+   "so_what": "Because the western coast and Peninsular India top the Heat Hazard Index largely on rising warm nights and shrinking day-night temperature gaps, any warning system that stops watching at sunset misses the main driver of heat strain.",
+   "pages": [
+    12,
+    24,
+    43,
+    44,
+    45,
+    49,
+    51
+   ]
+  },
+  {
+   "heading": "When the air refuses your sweat",
+   "insight": "Rising summer humidity across northern farmlands and humid coasts disables the body's main cooling system—sweat evaporation—making moderate temperatures feel far hotter.",
+   "so_far": "Even after seeing why nights keep cities and coastal districts hot, there is a second weather shift that explains why farmers in the north and coastal residents both struggle.",
+   "scene": "Out in a field in Uttar Pradesh or Haryana during May and June, or along a street in Delhi, the morning air feels noticeably heavier than it did a generation ago—your skin stays slick with sweat, yet you never feel the chill of it drying.",
+   "why": "Once human body temperature climbs past 37 degrees Celsius, sweating is how we dump excess heat—not by making sweat, but by sweat evaporating into the air and carrying heat away. Relative humidity measures how close the air already is to holding all the water vapour it can at that temperature. When relative humidity rises, there is less room in the air for sweat to evaporate, so heat stays trapped inside the body. Over 2012 to 2022, average summer relative humidity rose by more than 4 per cent in half of India's districts. The biggest jump hit North India's agricultural Indo-Gangetic Plain, where relative humidity climbed up to 10 per cent—shifting normal summers from 30 to 40 per cent humidity up to 40 to 50 per cent, with Delhi up nearly 9 per cent and Lucknow, Jaipur, and Chandigarh up 6 to 9 per cent. Combine that added moisture—linked to warming-driven evaporation, irrigation, and urban heat—with coastal zones already sitting at 60 to 70 per cent humidity, and moderate daytime temperatures cross into severe heat stress.",
+   "kabir": "Kabir asks why weather apps do not just slap a standard feels-like Heat Index number onto every town in India and solve this. Naina points out that the standard Steadman heat index used in many global studies loses accuracy in interior Central and Northwest India whenever air temperatures pass 26 degrees while humidity sits below 40 per cent—so tracking relative humidity directly alongside local temperature percentiles gives a truer picture.",
+   "figures": [
+    "More than 4% rise in average summer relative humidity in 50% of Indian districts (2012–2022 vs 1982–2011)",
+    "Up to 10% rise in North India's Indo-Gangetic Plain, shifting normal summer humidity from 30–40% to 40–50% (including nearly 9% in Delhi and 6–9% in Chandigarh, Jaipur, and Lucknow)",
+    "60–70% typical summer relative humidity in coastal areas, compounding warm-night coastal heatwaves"
+   ],
+   "view": "To Kabir, this is the cruel twist for outdoor farm workers across the northern plains: they used to have dry heat where shade and sweat still cooled you down, and now rising humidity is turning their fields sticky right when summer peaks.",
+   "doubt": "Earlier humidity studies struggled because dense weather stations are scarce and global datasets like ERA5 estimate humidity from dew point rather than direct moisture observations; using 12-kilometre IMDAA data improves resolution, though it remains a reanalysis product.",
+   "so_what": "Higher humidity means the same 38-degree afternoon puts far greater strain on kidneys and hearts than it did 20 years ago, putting coastal states and irrigated northern farmlands on the frontline together.",
+   "pages": [
+    14,
+    47,
+    48,
+    49,
+    51
+   ]
+  },
+  {
+   "heading": "Rewriting the alarm bells and the rules",
+   "insight": "Most Indian heat action plans still ignore warm nights, humidity, and vulnerability maps, leaving states unable to target help or unlock full disaster response funds.",
+   "so_far": "We have seen the two hidden shifts in India's heat—nights that stay hot and air that stays humid—so the final question is whether our government heat plans actually look for either of them.",
+   "scene": "Take a state disaster official opening a typical Heat Action Plan before summer: two-thirds of the time it triggers alerts only on daytime heatwave cutoffs, almost never maps which wards or districts hold the most vulnerable people, and cannot point to a dedicated budget line when emergencies hit.",
+   "why": "India has over 100 heat action plans, and they can work: Ahmedabad launched its plan in 2013 and reportedly avoided about 1,000 all-cause deaths a year in 2014 and 2015 compared to 2007 to 2010. Yet when researchers reviewed 37 plans, 95 per cent had no heat risk or vulnerability assessment, and CEEW's own check of 15 public state and union territory plans up to late 2024 found only Bihar and Andhra Pradesh had mapped vulnerability. That blind spot now blocks real money. Heatwaves are not one of the 12 disasters eligible for full funding from India's national and state disaster response funds, which hold 80 per cent of disaster money. A state can tap 10 per cent of its State Disaster Response Fund for ex-gratia payouts, crop and livestock losses, and responder training only if it formally notifies heatwaves as a state-specific disaster—which Maharashtra, Tamil Nadu, Andhra Pradesh, Telangana, and Madhya Pradesh have done, while other high-risk states lag. Combining that 10 per cent with the 20 per cent Mitigation Fund pool unlocked in 2024 still caps heat at 30 per cent of disaster funds, and only if plans use local warm-night, humidity, and risk data.",
+   "kabir": "Kabir asks why states do not simply copy the India Meteorological Department's newer alerts if the weather bureau already issues percentile and hot-humid forecasts. Naina agrees that the meteorological department has started sending percentile day-night and humid-weather warnings to state and district nodal officers, which is why CEEW built free state handbooks—so second-generation plans can finally connect those warnings to local warm-night and vulnerability hotspots.",
+   "figures": [
+    "95% of 37 reviewed Indian heat action plans lack heat risk and vulnerability assessments, and only 30% discuss funding sources (Pillai and Dalal 2023)",
+    "2 out of 15 publicly available state and UT heat action plans (only Bihar and Andhra Pradesh) had mapped heat vulnerability as of November 2024",
+    "1,000 all-cause deaths avoided annually by Ahmedabad's 2013 Heat Action Plan in 2014–2015 vs 2007–2010",
+    "10% of State Disaster Response Fund unlocked by notifying heatwaves as a state-specific disaster, raising the maximum accessible disaster-fund share to 30%"
+   ],
+   "view": "Naina is frustrated by the implementation gap: the weather department is already issuing nighttime and humid-weather percentile warnings, yet most local plans sit stuck on old daytime rules, leaving good forecasts unused after the paperwork is filed.",
+   "doubt": "Because many heat action plans are not published online, CEEW could only inspect 15 publicly available state and UT plans directly, relying on the 2023 Centre for Policy Research review for the 37-plan audit.",
+   "so_what": "Every state where over half the districts face high or very high risk—including Kerala, Goa, Gujarat, Rajasthan, Karnataka, Uttar Pradesh, and Bihar—has an immediate test: rewrite heat plans around warm nights, humidity, and CEEW's district risk handbooks, and formally notify heatwaves to unlock response funds.",
+   "pages": [
+    15,
+    16,
+    22,
+    23,
+    55,
+    56,
+    57
+   ]
+  }
+ ],
+ "callback": "That 35.2-degree Celsius night in Delhi from the start no longer looks like a one-off freak number after a brutal May afternoon. It is what happens when Delhi's summer humidity climbs nearly 9 per cent, concrete cities add half a dozen extra warm nights a summer, and nearly 70 per cent of Indian districts lose the dark hours that used to let people—and crops—cool down, even as two-thirds of heat plans still keep their eyes on the noon thermometer.",
+ "left_out": "Reserved for Episode 2 ('Who pays when the nights do not cool down'): why two districts with identical heat weather end up with totally different human damage—covering the 20 socio-economic sensitivity and adaptive capacity indicators (agricultural workers, anaemia, diabetes, hypertension, temporary housing, marginalised communities, and why Odisha offsets heat with green cover, water bodies, healthcare centres, and household water access)—plus the full financial architecture of the INR 32,031 crore State Disaster Mitigation Fund, Nagaland and Ahmedabad SEWA's 46,000-woman parametric insurance pilots, and the proposed NDMA national repository; also omitted Himalayan Ladakh trends and global macroeconomic numbers to keep this episode focused on how India's physical heat hazard shifted."
+}
