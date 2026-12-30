@@ -15,11 +15,11 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 
 ## What a run does
 
-1. Reads CEEW's sitemap and publications page. Anything unseen goes to the front of the queue. On the first run, everything already published becomes the backlog, which is off unless `backlog: true` is set in `config.yaml`. Older reports listed there under `wanted` are made after any new ones.
+1. Reads CEEW's sitemap and publications page. Anything unseen goes to the front of the queue. On the first run, everything already published becomes the backlog, which is off unless `backlog: true` is set in `config.yaml`. Older reports listed there under `first` are made before anything else, in that order, and those under `wanted` after any new ones.
 2. Downloads the PDF and checks its licence. The writing model reads it whole and lists the evidence before any script is written.
 3. Writes each episode from that list as a conversation between Naina, who has read the report, and Kabir, who has not. A second model then reviews it as a demanding listener, and it is rewritten to answer that review. Then it checks it twice: code looks up every figure in the PDF's text, and a second model call compares each claim with the report. Mistakes are rewritten and checked again.
 4. Once every episode of the report has passed, voices them with Google's Indian English voices, both hosts in one conversation, listens back to catch skipped lines, and stores the audio in a GitHub release.
-5. Saves progress to `state.json` and `library/`, and publishes the feed. If a free allowance runs out, the next run carries on from there, without duplicates.
+5. Saves progress to `state.json` and `library/`, and publishes the feed. A report's episodes all appear in the feed together, once the last one is ready. If a free allowance runs out, the next run carries on from there, without duplicates.
 
 A script that still has a false or unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. GitHub emails you only when a run achieves nothing because something is broken, such as a refused key.
 

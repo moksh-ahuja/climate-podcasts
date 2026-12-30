@@ -318,15 +318,22 @@ Compare every turn of the script with the PDF, charts and tables included. Repor
 - presents a host's own opinion as the report's, or has a host claim to have visited, seen or lived something
 - does arithmetic that is wrong, or gives a comparison in words ("about a quarter", "more than double") that its figures do not support
 - states a specific fact, date, event or figure that is not in the report
+- says how someone behaves, or what can or cannot happen, as a fact about this study when the report does not say it, such as that nobody can alter a meter's log
+- compares places, groups or years, or explains a gap between them, and leaves out a cause that the report itself gives for that gap, so that the comparison looks cleaner than it is. \
+The list of findings below is there for this: look for causes that the script never mentions. Report it once, at the turn that explains the gap, and say what is missing
+- makes a figure do more than it can: a limit "crossed repeatedly" when it was crossed once in total, a yearly limit held against one month, a single month told as the usual state, "always" or "every" where the report has exceptions
 - replaces the report's technical term with a vague one
 KABIR has not read the report. Do not report his questions, guesses or doubts, as long as NAINA puts a wrong one right. \
 Do not report opinions the hosts give as their own, jokes, everyday comparisons, or general explanations of how equipment and institutions work, unless they are wrong. \
 Do not report style. severity is "serious" if a listener would come away believing something false that matters, or if a real party is treated unfairly: \
-any wrong figure, unit, place, cause or finding is serious. It is "minor" if the point is true in substance and only loosely put, such as which part of the study a correct figure came from. For each, give the turn number, what is wrong, what the report says, and the PDF page.
+any wrong figure, unit, place, cause or finding is serious, and so is a missing cause that would change how the listener reads a comparison. It is "minor" if the point is true in substance and only loosely put, such as which part of the study a correct figure came from. For each, give the turn number, what is wrong, what the report says, and the PDF page.
 If the script is sound, return an empty list.
 An automatic check could not find these in the PDF's text. They may be read from a chart, or be errors. Settle each one: \
 if the report supports it, list it in confirmed with the page, otherwise report it as an issue:
 {flags}
+
+WHAT THE REPORT FOUND, as noted when the series was planned. Other episodes cover some of it, so a finding that is missing is only a problem as described above:
+{findings}
 
 SCRIPT
 {script}
@@ -336,6 +343,7 @@ REPAIR = """\
 The fact-checker found problems in this script. Rewrite only the turns listed, so that each is accurate and still \
 flows from the turn before it to the turn after it. Correct by making it simpler, not by adding: drop or loosen the part that is wrong, and choose words that are plainly true, \
 such as "most plants" or "nearly every plant". Never pile on exceptions, thresholds, dataset names or extra figures to cover every case. The turn must not get longer, and must sound as spoken as before. \
+The one exception is a problem that says a cause is missing: add that cause in one to three plain sentences, with what it means for the comparison. \
 Return the words only, without the speaker's name. If a claim has no support in the report, replace it with one \
 that has. Return each rewritten turn with its number.
 

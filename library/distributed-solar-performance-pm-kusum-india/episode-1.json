@@ -1,0 +1,600 @@
+{
+ "summary": "A December 2026 CEEW study examines 15-minute billing meter data and field visits across 10 rural PM-KUSUM solar plants in Madhya Pradesh, showing how grid outages, winter undervoltage, internal plant faults, and incomplete builds create a more than tenfold gap in recoverable income across utilities.",
+ "segments": [
+  {
+   "heading": "Why counting megawatts stopped being enough",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Two small solar plants sit in the same state, built under the same government farm-solar scheme. One in Damoh runs at less than half the pace of one in Sehore, and by the researchers' estimate it misses out on extra earnings worth nearly a fifth of its income, just by cutting out during the day.",
+     "style": "",
+     "pages": [
+      12,
+      17,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Same state, same rulebook? My first guess would be sunshine or season, or one careless developer cutting corners on panels. Those small plants plug straight into local rural substations rather than crossing the country on big transmission lines, so the grid shouldn't be causing a gap that wide.",
+     "style": "",
+     "pages": [
+      8,
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's a fair guess, and weather isn't the main story. This is a December 2026 study by the Council on Energy, Environment and Water, done with Madhya Pradesh's renewable energy agency and power management company. They pulled billing-meter readings from 10 rural solar plants across all three state distribution companies. Their indicative estimate suggests daytime interruptions cost plant owners up to 19.8% of their actual income.",
+     "style": "",
+     "pages": [
+      9,
+      12,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Still, these rural plants are tiny next to desert solar parks, and you put them up fast without land fights or tall transmission towers. Even if a few underperform, surely the country still comes out ahead on cost.",
+     "style": "",
+     "pages": [
+      8
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Individually they are small, yes, and skipping long transmission lines is the whole pitch. Add them together, though, and distributed solar—generation built close to where power is used—already accounts for roughly a third of India's solar fleet, about 56 GW out of 164.6 GW, with another 60 GW of farm solar expected ahead. |right| The physical catch is that rural wires were built to push power one way, from the substation out to homes and pumps. Plug solar in and power flows both ways, rising and falling with the sun. And I think this is where policy gets lazy: governments celebrate ribbon-cuttings, and nobody checks two years later whether the plant runs smoothly on a Tuesday afternoon.",
+     "style": "",
+     "pages": [
+      8,
+      15,
+      16
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Does this study look at household rooftops as well, or just these rural farm units?",
+     "style": "",
+     "pages": [
+      8,
+      15,
+      16
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Just ground-mounted plants under Component A of PM-KUSUM, India's agricultural solar scheme, not household rooftops. The ten in this study are 1 or 2 MW each, and directly metered at rural substations, unlike millions of dispersed rooftops, which makes them a practical stress test for that next wave of solar.",
+     "style": "",
+     "pages": [
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Same scheme, different utility, twofold gap",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Still, Damoh and Sehore are just two plants. Before blaming local grids across the state, couldn't they just be an unlucky pair?",
+     "style": "",
+     "pages": [
+      12,
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant connects to an 11 kV village line; only Sehore connects at 33 kV.",
+     "style": "",
+     "pages": [
+      9,
+      17
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Madhya Pradesh is huge, though. East sits a long way from West. Could East simply be dealing with cloudier skies or harsher summer heat?",
+     "style": "",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Weather shows up right away, just not as the thing pulling them apart. Month by month, output dips in the monsoon from cloud cover, climbs through cool winter days, and for most plants peaks in March or April. Engineers track that using capacity utilisation factor, or CUF—the electricity actually produced divided by what the plant would make running flat-out all hours. |mm-hm| Wherever we have both months, July is weaker than February. If sky ran the story, plants under the same central scheme would move together in one tight band.",
+     "style": "",
+     "pages": [
+      21,
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And they don't even stay close in clear winter weather?",
+     "style": "",
+     "pages": [
+      21,
+      22
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No—the broader gap holds across seasons. Taken together, the Central and West plants beat the East plants in every season, though a good East plant can still beat a weaker one from the West. Over the year, Damoh in East averages just 9.7% CUF, while Sehore in Central hits 23.7%—more than double, and climbing as high as 31.4% in one month. One caveat before we lean on rankings: these sites are a diagnostic sample, not a census, and Sagar only had data from February to May.",
+     "style": "",
+     "pages": [
+      12,
+      17,
+      21,
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That feels pretty rough if you're a small developer or farmer signing up under one national scheme, and your district utility effectively decides whether your plant performs like a winner or a dud.",
+     "style": "",
+     "pages": [
+      17,
+      21
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Partly. All of these 1 or 2 MW units follow the same scheme rules, so the report traces the gap to local grids and how plants are run. But I set you up with an unfair pair there. Sehore has 2.4 MW of panels behind a 2 MW connection. That's 20% extra, and it's called DC oversizing: more panels than the rated output, so the plant fills its connection for more of the day. Harda and Barwani do the same, and those three have the highest CUFs in the study. Damoh has slightly fewer panels than its rating. So part of that gap was there before any feeder failed.",
+     "style": "",
+     "pages": [
+      12,
+      17,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Reading the billing meter like a black box",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "So some of it is just how many panels you bought. Fine, but that still leaves local grids and the way each site is run. How do you tell whether the utility broke or the plant did, without taking anyone's word for it?",
+     "style": "",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "You read a box already bolted to the substation wall. At the point of interconnection—the POI, where the solar plant meets the substation—sits an Availability Based Tariff meter, or ABT meter, used for billing. Every 15 minutes it logs active and reactive energy, phase voltages, current, power factor, and frequency, spanning October 2023 to January 2026.",
+     "style": "",
+     "pages": [
+      10,
+      18
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Using the billing meter saves buying new sensors, sure. Still, couldn't developers game the log somehow—and don't 15-minute slots smooth right over brief voltage flickers and miss short outages?",
+     "style": "skeptical, probing",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Brief flickers inside a 15-minute slot are indeed a blind spot. But for sustained daylight shutdowns—what engineers call tripping—this is the same meter the plant's payments are based on, and the utility collects the readings, not the plant owner. The diagnostic tool sorts each dead slot into three buckets. First, if voltage at the substation drops to zero, the line itself is dead: that is feeder tripping, belonging to the discom. Second, if the grid is live yet voltage sags below 0.8 per unit—0.8 p.u., a fraction of normal line voltage—the inverter shuts itself off to protect equipment. That is undervoltage tripping, also on the discom.",
+     "style": "",
+     "pages": [
+      18,
+      19,
+      39
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hang on—is that 0.8 per unit cut-off the same across every inverter? If one brand rides lower than another, comparing plants across discoms wouldn't hold up.",
+     "style": "",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report notes that 0.8 p.u. cut-off is consistent across the inverter makers in the study.",
+     "style": "",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait a second. Why would voltage sag below 0.8 in broad daylight while a solar plant is actively pushing power into the wire? Shouldn't solar push voltage up?",
+     "style": "puzzled",
+     "pages": [
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Solar likely offsets some of the drop, actually. But on rural feeders during winter irrigation, farmers run heavy water pumps in daytime shifts. When a substation sits way out at the tail end of a long feeder—some up to 100 km from the source substation—that pumping load drags voltage down faster than a small solar plant can prop it up.",
+     "style": "",
+     "pages": [
+      23,
+      40,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Got it. And if the line is live and voltage is fine, yet output is still zero?",
+     "style": "",
+     "pages": [
+      19
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That goes into the third bucket: internal plant tripping—an inverter fault, a failed part, or maintenance—attributed to the plant owner. Now, a boundary meter only captures electrical symptoms, not physical causes. It can't tell whether a feeder tripped because a tree fell on an 11 kV wire or an upstream line failed, and it won't spot a chewed cable inside the fence. Even so, this is the part I like best. <short pause> Nobody had to wait for a smart-grid rollout. The billing data was already sitting in discom computers, just not routinely checked for performance.",
+     "style": "warm, appreciative",
+     "pages": [
+      6,
+      13,
+      19,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Two seasons of trouble, and one very different discom",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "So once you sort the billing files into those three buckets, how much sunshine is actually getting thrown away?",
+     "style": "",
+     "pages": [
+      12,
+      29
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Across the year, tripping cuts off between 2.2% and 11.3% of solar hours across the plants. Split by discom, East averages 6.7% annual tripping—almost double Central and roughly two-and-a-half times West.",
+     "style": "",
+     "pages": [
+      12,
+      29
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "If East loses more than double West, I'd picture old rural wires snapping constantly in East while Central and West keep theirs maintained. Is it mostly feeder cuts?",
+     "style": "",
+     "pages": [
+      29,
+      30
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No, the mix of causes is the real separation. At Sehore in Central, over 90% of outages in most months sit on the utility's feeder, whereas Mandsaur in West mostly sees internal plant faults—just far less tripping overall. In the monsoon, storms pull everyone closer together on feeder cuts: Barwani in West climbs to 6.3% of solar hours in June, while Rewa in East hits 15.0%. |mm-hm| What pulls East brutally away is winter, when it stacks feeder cuts, internal faults, and undervoltage all at once.",
+     "style": "",
+     "pages": [
+      29,
+      30,
+      31,
+      32,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So a big pre-monsoon line-clearing push helps everyone in June and July, yet leaves East's winter pile-up untouched. What is actually knocking East plants offline in winter?",
+     "style": "",
+     "pages": [
+      13,
+      30
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Look at December. Damoh loses 31.1% of its solar hours to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage tripping, on top of feeder outages. |right| Panna also sees heavy voltage dips during the monsoon without always tripping, and here the meter hits a limit: it can't tell us how much of that year-round sag comes from feeder distance versus substation gear without checking the site.",
+     "style": "",
+     "pages": [
+      26,
+      30,
+      31,
+      32
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That rules out any single blanket fix. Blaming developers wouldn't cure Panna's weak voltage, and rebuilding feeders wouldn't stop Damoh's own December shutdowns.",
+     "style": "",
+     "pages": [
+      13,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A tenfold income gap and a broken 50-hour promise",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Right—different owners and different seasons. And to see how much those lost hours actually cost, you can't just read the meter once a plant cuts out, because it stops measuring what the sun would have made. So the researchers trained a regression model on each plant's clean, non-tripping intervals, linking 15-minute output to local solar irradiance data from Earthmetry and Copernicus. Running that over tripped hours rebuilds a no-tripping profile, priced at tariffs of INR 3.03 to INR 3.07 per kWh. The report doesn't list model error margins, and treats these rupee figures strictly as indicative estimates, not audited cash ledgers.",
+     "style": "",
+     "pages": [
+      33,
+      46
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Keeping them firmly as estimates then, how wide does the income gap end up between a steady plant and Damoh?",
+     "style": "",
+     "pages": [
+      33,
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays fairly reliable, and it loses few hours to its own faults too. Running the model there shows that eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a CUF lift of only 0.25 percentage points. That plant is leaving almost nothing on the table.",
+     "style": "",
+     "pages": [
+      31,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Barely a dent. And Damoh?",
+     "style": "",
+     "pages": [
+      33,
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Damoh sits at the opposite extreme, because it combines utility outages with that huge December collapse inside its own fence. Running the same model there shows that eliminating tripping recovers 19.8% of actual income—INR 4.96 lakh per megawatt, which would lift its CUF by 1.87 percentage points. That is more than a tenfold jump in income share over Mandsaur.",
+     "style": "",
+     "pages": [
+      33,
+      34
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hold on—let's check that comparison. Damoh's share of actual income is over 13 times Mandsaur's, yet in rupees per megawatt it is only about 7 times worse. And even with that CUF gain added back, Damoh still sits nowhere near Sehore.",
+     "style": "skeptical, doing math",
+     "pages": [
+      17,
+      33,
+      34,
+      36
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Good catch, Kabir, because this is where the meter runs out of answers and field visits step in. First, the two ratios diverge because Damoh's baseline output is already so shrunken—9.7% CUF against Mandsaur's 16.4%—so dividing recoverable rupees by a much smaller income base inflates the percentage share compared with rupees per megawatt. <short pause> Second, fixing tripping doesn't give Damoh the extra panels Sehore has. And when the team walked the site, they found Damoh had been left incomplete: only about 1 MW installed.",
+     "style": "",
+     "pages": [
+      17,
+      33,
+      34,
+      36,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Left incomplete? Wait—how big was Damoh supposed to be, and which capacity number is the report using in its CUF and rupee-per-megawatt math?",
+     "style": "incredulous",
+     "pages": [
+      17,
+      36
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Let's keep the capacities straight. Field visits found 0.96 MW of direct-current panels installed against a 1.0 MW alternating-current plant rating, when 2 MW was originally sanctioned. The main plant table lists Damoh at that smaller rating and uses rated capacity in the CUF formula, though the report doesn't explicitly state whether the per-megawatt rupee figure uses the installed rating or the sanctioned capacity. Either way, Damoh is a compound failure: an incomplete build and heavy December internal shutdowns dragged it down alongside the grid issues.",
+     "style": "",
+     "pages": [
+      17,
+      18,
+      34,
+      36
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, that explains Damoh. What about the grid side elsewhere—under these power purchase agreements, isn't there a hard limit on how long a utility can leave a plant offline?",
+     "style": "",
+     "pages": [
+      12,
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes. Madhya Pradesh's Component A contracts allow the discom 50 hours of grid unavailability across a full contract year—about 4.2 hours a month—before the utility owes compensation. And the report notes that severe undervoltage below 0.8 p.u. makes even technically available grid hours unusable for generation.",
+     "style": "",
+     "pages": [
+      34
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Does the contract itself actually count low voltage against those 50 hours, or only when the feeder goes completely dead?",
+     "style": "",
+     "pages": [
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report doesn't quote the exact contract wording on undervoltage versus dead lines, which is why it urges cause-by-cause tracking. Still, look at the meter hours: Panna logs 37.5 unavailable hours in December from feeder outages alone—before even counting its undervoltage trips—and Rewa logs 45.0 hours in June, nearly a whole year's allowance in one month.",
+     "style": "",
+     "pages": [
+      31,
+      32,
+      34,
+      35
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<breath> Naina, 45 hours in June alone? And Rewa still has the rest of the monsoon ahead of it. Why aren't utilities paying hefty compensation bills, or are small developers quietly absorbing it?",
+     "style": "concerned, hurried",
+     "pages": [
+      34,
+      35
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with another 43.2 unavailable hours in July. Put those two months together and you're at about 88 hours, against 50 allowed for a whole contract year. The contract remedy already exists. The report wants it tracked, and applied consistently.",
+     "style": "cautious, factual",
+     "pages": [
+      34,
+      35
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And if nobody enforces that clock, a small developer who signed up trusting a 50-hour ceiling ends up subsidising a weak rural feeder out of their own margin.",
+     "style": "",
+     "pages": [
+      34,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Fix the scorecards before pouring more concrete",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Notice how concentrated the losses are before anyone proposes tearing up rural lines everywhere. Outside Damoh, Rewa at 11.5% of actual income, and Panna at 10.7%, every other plant in the study sits under 4%. You target the worst pockets rather than spending uniformly across every substation.",
+     "style": "",
+     "pages": [
+      33,
+      34,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Target the worst substations, sure. Still, three different groups touch these plants—the utility, the owner, and the state agency. What does a discom actually change on Monday morning?",
+     "style": "",
+     "pages": [
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Start with what is already bolted to the wall. Discoms should collect those billing-meter files every month, run an annual diagnostic check across every plant, and pair that with periodic on-site visits to catch problems before they compound. Alongside that, enforce the contract equally on both sides: track grid availability honestly against the 50-hour cap—roughly 98.5% to 98.7% availability during solar hours—and pay compensation when the utility misses it.",
+     "style": "",
+     "pages": [
+      12,
+      13,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait—not every state even has a minimum CUF penalty for plant owners, and the report wants to add one. Isn't that unfair to small rural developers when a feeder can drop out for 40 hours in a month?",
+     "style": "pushing back",
+     "pages": [
+      13,
+      26,
+      42,
+      44
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not if you split the meter first.",
+     "style": "",
+     "pages": [
+      13,
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So you strip out dead-grid hours before judging the plant's output?",
+     "style": "",
+     "pages": [
+      13,
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It doesn't prescribe that specific formula—it calls for attributing each outage cleanly, pitching the minimum floor to local sunlight, and enforcing it alongside the discom's 50-hour cap.",
+     "style": "",
+     "pages": [
+      13,
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Still, think about who ends up paying if discoms actually honour compensation claims and upgrade tail-end lines. State utilities are already squeezed—won't those costs just pass back to rural ratepayers or taxpayers?",
+     "style": "",
+     "pages": [
+      6,
+      8,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report flags that same worry: if network-upgrade costs keep falling on discoms alone, the bill only grows as solar scales up. That is why it asks policymakers to explore paying for grid upgrades through the central schemes, or through low-interest finance, instead of leaving it all to local utilities. Honestly, fixing the scorecard before pouring concrete—and planning who pays for wires up front—is why I trust this report more than most.",
+     "style": "",
+     "pages": [
+      6,
+      8,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "It really comes back to Damoh. The 15-minute meter catches the dead grid, and walking through the gate catches the half-built plant. Neither one is enough on its own.",
+     "style": "",
+     "pages": [
+      13,
+      36,
+      41,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the lesson in miniature: turn existing billing meters into routine monthly oversight, enforce contracts both ways, and check the hardware before commissioning. Next time, we look at the physics on those rural wires—why winter pumping drags voltage down while one substation actually runs too high—and what the field visits found behind the plant fences.",
+     "style": "",
+     "pages": [
+      13,
+      25,
+      39,
+      40,
+      41
+     ]
+    }
+   ]
+  }
+ ],
+ "checked": true
+}

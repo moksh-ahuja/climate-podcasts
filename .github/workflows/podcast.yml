@@ -3,7 +3,9 @@ on:
   push:                       # a changed setting only republishes the feed
     branches: [lab]
     paths: ["config.yaml", "ceewcast/**", ".github/workflows/podcast.yml"]
-  # The daily schedule is added once the first episode is approved.
+  schedule:
+    # Google's free models are often overloaded, so there are six chances a day. Each run carries on where the last one stopped.
+    - cron: "23 1,5,9,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       report:
@@ -43,7 +45,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           if [ -n "$REPORT" ]; then python -m ceewcast make "$REPORT"; else python -m ceewcast run; fi
-      # The steps below also run after a problem, so finished episodes always go out.
+      # The steps below also run after a problem, so finished reports always go out.
       - name: Save progress
         if: always()
         run: |

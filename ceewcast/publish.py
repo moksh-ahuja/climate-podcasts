@@ -12,7 +12,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 import requests
 
-NOTICE = "Independent, AI-generated adaptation. Not made, reviewed or endorsed by {source}. Any errors are ours, not theirs."
+NOTICE = "Independent, AI-generated adaptation. The figures and findings are the report's; the opinions and comparisons are the show's own. Not made, reviewed or endorsed by {source}. Any errors are ours, not theirs."
 LICENCE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 
 
