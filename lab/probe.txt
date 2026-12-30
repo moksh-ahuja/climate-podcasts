@@ -6,3 +6,9 @@ gemini-3.6-flash first new1 3.5 second live1 8.5 BETTER live1 | The first record
 gemini-3.6-flash live2 lite2 gemini-3.6-flash returned 503
   gemini-3.6-flash: 503 after 1 s
 gemini-3.6-flash lite2 live2 gemini-3.6-flash returned 503
+  gemini-3.6-flash: 200 after 15 s
+gemini-3.6-flash first main2 8.5 second lite2 3.0 BETTER main2 | The first recording features a natural, conversational back-and-forth with realistic phrasing, appropriate emphasis, and fluid pacing. The second recording sounds highly robotic and stilted, with awkward pauses, unnatural sentence stress (such as emphasizing words like 'SAG' or 'BACKWARDS' awkwardly), and a rigid synthetic cadence throughout.
+  gemini-3.6-flash: 429 after 0 s
+gemini-3.6-flash quota
+  gemini-3.5-flash: 429 after 0 s
+gemini-3.5-flash quota
