@@ -1,0 +1,21 @@
+# The open models that listeners rank highest. Runs only on the voice-options branch and uses no secrets.
+name: Expressive voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/expressive/**", ".github/workflows/voice-options-expressive.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [breeze, s2pro, drama3small, drama3]
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: |
+        pip install -q numpy soundfile huggingface_hub
+        bash voice-options/expressive/setup.sh breeze_tts,fish_audio,fish_drama3 || exit 1
+      run: python -u voice-options/expressive/speak.py ${{ matrix.name }}
