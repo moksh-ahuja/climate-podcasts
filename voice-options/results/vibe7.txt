@@ -1,0 +1,10 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+built in 298 s
+cmu_us_ksp_arctic
+cmu_us_slp_arctic
+samuel.wav
+cat: cmu_us_slp_arctic/COPYING: No such file or directory
+cat: cmu_us_ksp_arctic/COPYING: No such file or directory
+head: cannot open 'cmu_us_slp_arctic/README' for reading: No such file or directory
+head: cannot open 'cmu_us_ksp_arctic/README' for reading: No such file or directory
+vibe7: 84.3 s of speech in 1094 s, 13.0 s per second
