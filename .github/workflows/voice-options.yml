@@ -1,0 +1,79 @@
+# Compares open voice models on a free runner. Runs only on the voice-options branch and uses no secrets.
+name: Voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/*.py", ".github/workflows/voice-options.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: voice-options
+  cancel-in-progress: true
+env:
+  AUDIOCPP: ac5143b2c7a21e72885d7d9bd13ce05fd314e3fd
+jobs:
+  svara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - run: |
+          mkdir -p out; lscpu | grep 'Model name'
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers snac numpy accelerate
+          python -u voice-options/svara.py 2>&1 | tee out/svara.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: out-svara, path: out }
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps: &steps
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        if: github.job != 'qwen'
+        with: { name: refs, path: refs }
+      - name: Build audio.cpp
+        run: |
+          git init -q /tmp/a && cd /tmp/a && git fetch -q --depth 1 https://github.com/0xShug0/audio.cpp "$AUDIOCPP" && git checkout -q FETCH_HEAD
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release > /tmp/cmake.txt 2>&1 || { tail -40 /tmp/cmake.txt; exit 1; }
+          cmake --build build -j4 --target audiocpp_cli > /tmp/build.txt 2>&1 || { tail -60 /tmp/build.txt; exit 1; }
+      - env:
+          MODEL: ${{ matrix.model || 'qwen' }}
+        run: |
+          mkdir -p out; pip install -q huggingface_hub
+          { lscpu | grep 'Model name'; python -u voice-options/open_models.py "$MODEL" "$(find /tmp/a/build -name audiocpp_cli -type f | head -1)"; } 2>&1 | tee "out/$MODEL.txt"
+      - uses: actions/upload-artifact@v5
+        if: github.job == 'qwen'
+        with: { name: refs, path: refs }
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: "out-${{ matrix.model || 'qwen' }}", path: out }
+  dialogue:
+    needs: qwen
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [vibe15, vibe7, moss]
+    steps: *steps
+  save:
+    needs: [svara, qwen, dialogue]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with: { path: got }
+      - run: |
+          mkdir -p voice-options/results
+          find got -type f \( -name '*.wav' -o -name '*.txt' \) -exec cp {} voice-options/results/ \;
+          sudo apt-get install -qy ffmpeg > /dev/null
+          for f in voice-options/results/*.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 160k "${f%.wav}.mp3" && rm "$f"; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-options/results; git commit -qm "Voice samples"; git push -q origin HEAD:voice-options
