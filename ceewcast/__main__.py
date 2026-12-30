@@ -108,7 +108,7 @@ def make(key, entry, source, cfg, llm, releases, state):
     if not publish.licence_allows_adaptation(pages):
         entry.update(status="skipped", reason="no licence for adaptations found in the PDF")
         return False
-    writer = Writer(llm, cfg["script"], source.name, report, pdf, pages, folder)
+    writer = Writer(llm, {**cfg["script"], "show": cfg["show"]["title"].split(":")[0]}, source.name, report, pdf, pages, folder)
     plan = writer.plan()
     total = len(plan["episodes"])
     say_as = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}

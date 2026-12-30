@@ -242,6 +242,10 @@ Requirements
 explanations by Naina of 60 to 150 words each. Use all of the why. The opening and the answer belong to the first segment.
 - After the opening, nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
 - Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
+- Every episode has a short introduction. Once the opening has landed, in one of Naina's first turns after it, she names the show and says in one or two sentences what this episode is about, \
+growing out of what was just said. For example: "And that's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
+It is a signpost, not another hook: it says plainly what the listener will understand by the end. Find your own words each time, never those of the previous episode. \
+Say the show's name there, spelled {show}, and nowhere else.
 - For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
 - summary: 2 or 3 sentences for the episode notes that make someone want to listen. Plain and specific.
@@ -262,6 +266,7 @@ Judge it on these, and be specific about where it fails:
 - pace: where does it drag, repeat or recap?
 - care: do these two care about the subject, for reasons you can feel in what they pursue? Or is it neutral, or excited for no reason?
 - talk: where does it sound written, scripted or like a report?
+One line early on names the show, {show}, and says what the episode is about. Every episode has it, so object only if it is missing, long, or sounds like an advertisement.
 
 SCRIPT
 {script}
@@ -290,6 +295,7 @@ And in general:
 - Check that each segment builds on the last and ends on something understood, not on a cliffhanger.
 - Wherever it sounds written, or like the report, say it the way a person would. Long turns must still sound like talk: they wander slightly, give an example, come back.
 - Break any fixed rhythm of long turn, medium reply, long turn. Somewhere they should really argue, over several quick turns. A caveat is said once.
+- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain. It is the one announcement in the script.
 - Kabir never wraps up a section or announces the next one. No line sounds like a policy brief.
 - Cut any repeated reaction and any stock phrase.
 - The report is attached, for one purpose: when the listener asks why something happens, how it is measured or what a figure is a share of, look it up and \
@@ -324,7 +330,7 @@ The list of findings below is there for this: look for causes that the script ne
 - makes a figure do more than it can: a limit "crossed repeatedly" when it was crossed once in total, a yearly limit held against one month, a single month told as the usual state, "always" or "every" where the report has exceptions
 - replaces the report's technical term with a vague one
 KABIR has not read the report. Do not report his questions, guesses or doubts, as long as NAINA puts a wrong one right. \
-Do not report opinions the hosts give as their own, jokes, everyday comparisons, or general explanations of how equipment and institutions work, unless they are wrong. \
+Do not report opinions the hosts give as their own, jokes, everyday comparisons, the line that names the show ({show}) and says what the episode is about, or general explanations of how equipment and institutions work, unless they are wrong. \
 Do not report style. severity is "serious" if a listener would come away believing something false that matters, or if a real party is treated unfairly: \
 any wrong figure, unit, place, cause or finding is serious, and so is a missing cause that would change how the listener reads a comparison. It is "minor" if the point is true in substance and only loosely put, such as which part of the study a correct figure came from. For each, give the turn number, what is wrong, what the report says, and the PDF page.
 If the script is sound, return an empty list.

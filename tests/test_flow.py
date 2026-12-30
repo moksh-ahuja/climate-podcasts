@@ -10,7 +10,7 @@ from ceewcast.llm import Gemini, QuotaExhausted
 from ceewcast.writer import NeedsReview, Writer, caught, tidy
 
 PAGES = ["Meters installed: 79 million. " * 20, "Efficiency rose 11 percentage points. " * 20]
-CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1}
+CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1, "show": "The Show"}
 
 
 class Report:
@@ -261,3 +261,14 @@ def test_only_a_few_turns_may_open_with_wait():
     s = {"segments": [{"turns": [{"text": x} for x in texts]}]}
     calm(s)
     assert [t["text"] for t in s["segments"][0]["turns"]] == ["Wait\u2014how steady is it?", "Waiting is dear.", "Why?", "<sigh> A link?", "No."]
+
+
+def test_every_episode_says_early_what_it_is_about():
+    from ceewcast.writer import introduce, introduced
+    turns = [{"speaker": s, "text": t} for s, t in (("NAINA", "It was above normal in May."), ("KABIR", "How hot?"), ("NAINA", "Very hot."), ("KABIR", "I see."))]
+    s = {"segments": [{"turns": turns}]}
+    assert not introduced(s, "Above Normal")            # the weather is not the show
+    introduce(s, "Above Normal", "Why do hot nights matter?")
+    introduce(s, "Above Normal", "Why do hot nights matter?")
+    assert turns[2]["text"] == "Very hot. And that's what we'll talk about in this episode of Above Normal. Why do hot nights matter?"
+    assert [t["text"].count("Above Normal") for t in turns] == [0, 0, 1, 0]
