@@ -381,6 +381,7 @@
      "text": "That is the fix I find most practical, because it uses software on inverters already installed—at the four visited plants, string inverters of 250 to 350 kVA. You can update them for voltage ride-through, so they ride past brief dips instead of tripping at 0.8, and reactive power support, to push voltage back up. Madhya Pradesh is already taking initial steps on reactive power.",
      "style": "",
      "pages": [
+      19,
       39,
       42
      ]
@@ -424,5 +425,6 @@
     }
    ]
   }
- ]
+ ],
+ "checked": true
 }
