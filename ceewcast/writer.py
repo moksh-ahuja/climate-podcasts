@@ -92,6 +92,20 @@ def caught(script):
     return "\n".join(out) or "(none)"
 
 
+def introduced(script, show):
+    """Does one of the first turns name the show? Capitals count, as heat reports also say "above normal"."""
+    return any(show in t["text"] for t in turns_of(script)[:8])
+
+
+def introduce(script, show, question):
+    """Every episode says early on what it is about. The writers are asked to, and this makes sure."""
+    if introduced(script, show):
+        return
+    turns = turns_of(script)
+    turn = next((t for t in turns[1:8] if t["speaker"] == P.HOSTS[0]), turns[0])
+    turn["text"] = f"{turn['text'].rstrip()} And that's what we'll talk about in this episode of {show}. {question.strip()}"
+
+
 WAIT = re.compile(r"^((?:<[^>]*>\s*|\{[^}]*\}\s*)*)(?:wait|hold on|hang on)(?:,? (?:wait|stop|hold on|hang on|a (?:minute|second|sec)))?\s*[,.\u2014\u2013-]+\s*", re.I)
 
 
@@ -112,6 +126,7 @@ class Writer:
         self.llm, self.cfg, self.source_name, self.report = llm, cfg, source_name, report
         self.pdf, self.pages, self.dir = pdf, pages, folder
         self.source = Source(pages)
+        self.show = cfg["show"]
 
     def _ask(self, models, prompt, schema, report=True, **kw):
         attached = {"pdf": self.pdf, "pages": self.pages} if report else {}
@@ -159,7 +174,7 @@ class Writer:
             previous = ("The previous episode, for continuity. Kabir remembers it. Do not explain its terms again or recap it, and do not reuse its jokes:\n" + numbered(before))
         ending = P.ENDING_LAST if n == len(eps) else P.ENDING_MID.format(next=eps[n]["question"])
         story = {"n": n, "total": len(eps), "title": self.report.title, "source": self.source_name, "date": self.report.date,
-                 "ep_title": ep["title"], "previous": previous}
+                 "ep_title": ep["title"], "previous": previous, "show": self.show}
         treatment = self._kept(f"episode-{n}.treatment.json", lambda: self._ask("writer_models", P.TREATMENT.format(
             **story, argument="\n".join(f"{i}. {a}" for i, a in enumerate(plan.get("argument", []), 1)), question=ep["question"], hook=ep["hook"], turn=ep.get("turn") or "(find one)",
             outline="\n".join(f"{i}. {e['title']}: {e['question']}" for i, e in enumerate(eps, 1)),
@@ -174,9 +189,10 @@ class Writer:
             # Someone who did not write it reads it as a listener would, and the rewrite answers them.
             notes = NOTES.read_text(encoding="utf-8") if NOTES.exists() else "(nothing yet)"
             review = self._kept(f"episode-{n}.review.json", lambda: self._ask("checker_models", P.REVIEW.format(
-                notes=notes, script=numbered(script)), P.REVIEW_SCHEMA, report=False))
+                show=self.show, notes=notes, script=numbered(script)), P.REVIEW_SCHEMA, report=False))
             brief = "\n".join([f"- turns {x['turns']}: {x['problem']} Instead: {x['instead']}" for x in review["problems"]] + [f"- keep: {k}" for k in review["keep"]])
-            polished = self._ask("writer_models", P.POLISH.format(review=brief, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), metrics=metrics, caught=caught(script), low=low, high=high, example=P.EXAMPLE,
+            rules = caught(script) + ("" if introduced(script, self.show) else f"\n- Naina never says early on what this episode of {self.show} is about. Add it after the opening")
+            polished = self._ask("writer_models", P.POLISH.format(show=self.show, review=brief, treatment=json.dumps(treatment, indent=1, ensure_ascii=False), metrics=metrics, caught=rules, low=low, high=high, example=P.EXAMPLE,
                                  script=numbered(script)), P.SCRIPT_SCHEMA, temperature=1.0)
             script = polished if measure(polished)[0] >= words * 0.7 else script
         for name in ("treatment", "draft", "review"):
@@ -206,9 +222,10 @@ class Writer:
         findings = "\n".join(f"- {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in plan["evidence"] if e["kind"] == "finding")
         for attempt in range(self.cfg["max_repairs"] + 1):
             calm(script)
+            introduce(script, self.show, plan["episodes"][int(path.stem.split("-")[1]) - 1]["question"])
             hard, soft = self._figures(script)
             flags = "\n".join(f"- turn {i}: {m}" for i, m in hard + soft) or "(none)"
-            verdict = self._ask("checker_models", P.CHECK.format(flags=flags, findings=findings, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)
+            verdict = self._ask("checker_models", P.CHECK.format(show=self.show, flags=flags, findings=findings, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)
             valid = [c for c in verdict["confirmed"] if c["figure"].strip(" %") and 1 <= c["page"] <= len(self.pages)]
             hard, _ = self._figures(script, valid)
             problems = [(x["turn"], f"{x['problem']} The report says: {x['report_says']} (PDF page {x['page']})") for x in verdict["issues"]]
