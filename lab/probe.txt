@@ -2,3 +2,14 @@
 67 passed in 0.47s
 
 --- 1. refused key, whole program
+exit 1 0 new on CEEW's site. 5 waiting.
+Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({
+  "error": {
+    "code": 400,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/googl)
+ 
+problems {"key": {"since": "2026-12-30", "title": "The Gemini key is refused", "body": "Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/googl)\n\nNothing can be made until it is replaced:\n\n1. Create a key at https://aistudio.google.com/apikey, in a project with billing off.\n2. Save it here under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.", "days": 0, "seen": "2026-12-30", "issue": 1}}
