@@ -1,0 +1,8 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+refs/NAINA.wav: 11.3 s of speech in 34 s, 3.0 s per second
+refs/KABIR.wav: 11.1 s of speech in 28 s, 2.5 s per second
+out/qwen-0.wav: 16.5 s of speech in 57 s, 3.5 s per second
+out/qwen-1.wav: 17.2 s of speech in 58 s, 3.4 s per second
+out/qwen-2.wav: 25.4 s of speech in 78 s, 3.1 s per second
+out/qwen-3.wav: 12.1 s of speech in 46 s, 3.8 s per second
