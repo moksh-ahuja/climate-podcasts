@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - uses: actions/cache@v5        # parts voiced before a daily allowance ran out, for the next run
+      - uses: actions/cache/restore@v5        # parts voiced before a daily allowance ran out
         if: github.event_name != 'push'
         with:
           path: work
@@ -49,6 +49,11 @@ jobs:
         run: |
           if [ -n "$REPORT" ]; then python -m ceewcast make "$REPORT"; else python -m ceewcast run; fi
       # The steps below also run after a problem, so finished reports always go out.
+      - uses: actions/cache/save@v5           # for the next run, also when this one failed
+        if: always() && github.event_name != 'push' && hashFiles('work/**') != ''
+        with:
+          path: work
+          key: voiced-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save progress
         if: always()
         run: |

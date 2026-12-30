@@ -7,10 +7,10 @@ import pytest
 from ceewcast import __main__ as app
 from ceewcast import publish
 from ceewcast.llm import Gemini, QuotaExhausted
-from ceewcast.writer import NeedsReview, Writer, caught, tidy
+from ceewcast.writer import NeedsReview, turns_of, Writer, caught, tidy
 
 PAGES = ["Meters installed: 79 million. " * 20, "Efficiency rose 11 percentage points. " * 20]
-CFG = {"words_per_episode": [20, 40], "max_episodes": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1, "show": "The Show"}
+CFG = {"words_per_part": [20, 40], "max_parts": 3, "writer_models": ["a"], "checker_models": ["b"], "max_repairs": 1, "show": "The Show"}
 
 
 class Report:
@@ -19,26 +19,30 @@ class Report:
 
 def plan(n=2):
     return {"thesis": "t", "short_title": "Meters", "terms": [], "evidence": [{"id": "e1", "kind": "finding", "statement": "79 million", "pages": [1], "core": True},
+                                                      {"id": "e2", "kind": "finding", "statement": "79 million", "pages": [1], "core": True},
                                                       {"id": "lost", "kind": "finding", "statement": "11", "pages": [2], "core": True}],
-            "episodes": [{"title": f"T{i}", "question": "Q", "hook": "H", "evidence_ids": ["e1"]} for i in range(n)]}
+            "title": "T", "hook": "H", "parts": [{"question": f"Q{i}", "evidence_ids": [f"e{i + 1}"]} for i in range(n)]}
 
 
 def script(text):
-    return {"summary": "s", "segments": [{"heading": "h", "turns": [{"speaker": "NAINA", "style": "", "text": text + " word" * 30, "pages": [1]}]}]}
+    return {"segments": [{"heading": "h", "turns": [{"speaker": "NAINA", "style": "", "text": text + " word" * 30, "pages": [1]}]}]}
 
 
 class FakeLLM:
     def __init__(self, *answers):
-        self.answers, self.prompts = list(answers), []
+        self.answers, self.prompts, self.repeats = list(answers), [], []
 
     def ask(self, models, system, prompt, schema, **kw):
-        if prompt.lstrip().startswith("Design episode"):
+        if prompt.lstrip().startswith("Design part"):
             return {"opening": "o"}
         if prompt.startswith("You are the show's most demanding listener"):
             return {"problems": [{"turns": "1", "problem": "It drags.", "instead": "Cut it."}], "keep": ["the opening"]}
         if prompt.startswith("You are the producer"):
             self.producer = prompt
             return {"segments": []}         # too short, so the draft is kept
+        if prompt.startswith("This is the complete script"):
+            self.whole = getattr(self, "whole", None) or prompt
+            return {"repeats": self.repeats.pop(0) if self.repeats else [], "summary": "In short."}
         self.prompts.append(prompt)
         a = self.answers.pop(0)
         if isinstance(a, Exception):
@@ -57,25 +61,25 @@ def test_wrong_figure_is_repaired_and_resume_costs_nothing(tmp_path):
     llm = FakeLLM(plan(1), script("There are 97 million meters."), OK, {"turns": [{"turn": 1, "text": "There are 79 million meters.", "pages": [1]}]}, OK)
     w = writer(llm, tmp_path)
     p = w.plan()
-    assert "lost" in p["episodes"][-1]["evidence_ids"]
-    s = w.episode(p, 1)
+    assert "lost" in p["parts"][-1]["evidence_ids"]
+    s = w.part(p, 1)
     assert s["checked"] and "79 million" in s["segments"][0]["turns"][0]["text"]
     assert "97 does not appear" in llm.prompts[2]
     again = writer(FakeLLM(), tmp_path)
-    assert again.episode(again.plan(), 1)["checked"]
+    assert again.part(again.plan(), 1)["checked"]
 
 
 def test_unsupported_figure_is_never_passed(tmp_path):
     bad = {"turns": [{"turn": 1, "text": "There are 98 million meters.", "pages": [1]}]}
     w = writer(FakeLLM(plan(1), script("There are 97 million meters."), OK, bad, OK), tmp_path)
     with pytest.raises(NeedsReview):
-        w.episode(w.plan(), 1)
+        w.part(w.plan(), 1)
 
 
 def test_figure_read_from_a_chart_needs_the_checker(tmp_path):
     ok = {"issues": [], "confirmed": [{"turn": 1, "figure": "97", "page": 2}]}
     w = writer(FakeLLM(plan(1), script("There are 97 million meters."), ok), tmp_path)
-    assert w.episode(w.plan(), 1)["checked"]
+    assert w.part(w.plan(), 1)["checked"]
 
 
 class Reply:
@@ -142,10 +146,10 @@ def test_interrupted_report_publishes_nothing_then_resumes(tmp_path, monkeypatch
     assert app.run(cfg, state, FakeSource(), FakeLLM(plan(2), good, OK, QuotaExhausted()), rel, ["k"]) == 0
     assert state["reports"]["k"]["status"] == "queued" and rel.up == []
     app.run(cfg, state, FakeSource(), FakeLLM(good, OK), rel, ["k"])
-    assert state["reports"]["k"]["status"] == "published" and rel.up == ["k-1.mp3", "k-2.mp3"]
+    assert state["reports"]["k"]["status"] == "published" and rel.up == ["k.mp3"]
     xml = publish.feed(cfg["show"], "https://o.github.io/r", app.published(state))
     items = ET.fromstring(xml).findall("channel/item")
-    assert items[-1].findtext("title").startswith("Meters 1/2: ") and items[0].find("enclosure").get("length") == "3"
+    assert items[-1].findtext("title") == "Meters: T" and items[0].find("enclosure").get("length") == "3"
     assert "AI-generated" in items[0].findtext("description")
 
 
@@ -225,7 +229,7 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
     assert app.next_up(state, {"backlog": False}) == ["new", "a", "c"]
 
 
-def test_a_report_stays_out_of_the_feed_until_every_episode_is_ready():
+def test_a_report_stays_out_of_the_feed_until_it_is_published():
     state = {"reports": {"k": {"status": "queued", "episodes": {"1": {"title": "T"}}}}}
     assert app.published(state) == []
     state["reports"]["k"].update(status="published", published="2026-12-30")
@@ -240,7 +244,7 @@ def test_names_in_front_of_a_repaired_line_are_not_read_aloud():
 def test_the_rewrite_answers_the_listeners_review(tmp_path):
     llm = FakeLLM(plan(1), script("There are 79 million meters."), OK)
     w = writer(llm, tmp_path)
-    w.episode(w.plan(), 1)
+    w.part(w.plan(), 1)
     assert "It drags. Instead: Cut it." in llm.producer and "keep: the opening" in llm.producer
 
 
@@ -249,10 +253,10 @@ def test_a_loosely_put_point_does_not_sink_an_episode_but_a_false_one_does(tmp_p
         return {"issues": [{"turn": 1, "problem": "p", "report_says": "r", "page": 1, "severity": severity}], "confirmed": []}
     fix = {"turns": [{"turn": 1, "text": "There are 79 million meters.", "pages": [1]}]}
     w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("serious"), fix, issue("minor")), tmp_path / "a")
-    assert w.episode(w.plan(), 1)["checked"]
+    assert w.part(w.plan(), 1)["checked"]
     w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("minor"), fix, issue("serious")), tmp_path / "b")
     with pytest.raises(NeedsReview):
-        w.episode(w.plan(), 1)
+        w.part(w.plan(), 1)
 
 
 def test_only_a_few_turns_may_open_with_wait():
@@ -272,3 +276,45 @@ def test_every_episode_says_early_what_it_is_about():
     introduce(s, "Above Normal", "Why do hot nights matter?")
     assert turns[2]["text"] == "Very hot. And that's what we'll talk about in this episode of Above Normal. Why do hot nights matter?"
     assert [t["text"].count("Above Normal") for t in turns] == [0, 0, 1, 0]
+
+
+def two_parts(tmp_path, repeats, *more):
+    good = script("There are 79 million meters.")
+    llm = FakeLLM(plan(2), good, OK, script("Again, 79 million meters."), OK, *more)
+    llm.repeats = repeats
+    return llm, writer(llm, tmp_path)
+
+
+def test_nothing_is_said_twice_in_an_episode(tmp_path):
+    twice = [{"turn": 2, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
+    cut = {"turns": [{"turn": 2, "text": "NAINA: And they work.", "pages": []}, {"turn": 9, "text": "Stray.", "pages": []}]}
+    llm, w = two_parts(tmp_path, [twice], cut, OK)
+    s = w.episode(w.plan())
+    assert [t["text"] for t in turns_of(s)][1] == "And they work." and s["summary"] == "In short."
+    assert "- 79 million: turns 1, 2" in llm.whole
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["plan.json", "script.json"]
+    assert w.episode(w.plan()) == s and not llm.answers          # finished, so asking again costs nothing
+
+
+def test_an_episode_that_keeps_repeating_itself_is_not_published(tmp_path):
+    twice = [{"turn": 2, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
+    llm, w = two_parts(tmp_path, [twice, twice], {"turns": []})
+    with pytest.raises(NeedsReview, match="repeats"):
+        w.episode(w.plan())
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["part-1.json", "plan.json"]       # only the repeating part is written again
+
+
+def test_later_parts_carry_on_instead_of_starting_again(tmp_path):
+    llm, w = two_parts(tmp_path, [])
+    w.episode(w.plan())
+    first, second = [p for p in llm.prompts if p.startswith("Write part")]
+    assert "names the show" in first and "names the show" not in second
+    assert "[1] NAINA: There are 79 million meters." in second and "The first line follows directly" in second
+
+
+def test_each_finding_belongs_to_one_part(tmp_path):
+    p = plan(2)
+    p["parts"][1]["evidence_ids"] = ["e1", "e2", "e2"]
+    p["parts"].append({"question": "Q", "evidence_ids": ["e1"]})
+    out = writer(FakeLLM(p), tmp_path).plan()
+    assert [x["evidence_ids"] for x in out["parts"]] == [["e1"], ["e2"], ["lost"]]

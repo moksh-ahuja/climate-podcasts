@@ -22,21 +22,49 @@ PACE = (1.3, 4.5)              # words a second; outside this, something was ski
 MIN_MATCH = 0.8                # share of the script's words that have to be heard, in order
 
 
-def parts_of(segment):
-    """A segment's turns, cut into requests of a sensible length."""
-    out, words = [[]], 0
-    for t in segment["turns"]:
-        n = len(t["text"].split())
-        if out[-1] and words + n > WORDS_PER_REQUEST:
-            out.append([])
-            words = 0
-        out[-1].append(t)
-        words += n
-    # A stub of one or two lines sounds abrupt, so it joins the part before it.
-    if len(out) > 1 and len(out[-1]) < 3:
-        stub = out.pop()
-        out[-1] += stub
+def parts_of(segments):
+    """The script's turns in as few requests as possible, all about the same length. Returns [[(chapter or None, turn), ...], ...].
+    A request may run across a chapter, as every one counts against the daily allowance."""
+    turns = [(seg["heading"] if i == 0 else None, t) for seg in segments for i, t in enumerate(seg["turns"])]
+    words = [len(t["text"].split()) for _, t in turns]
+    best = [(0, 0.0, 0)] + [None] * len(turns)          # (requests, unevenness, where the last one starts) up to each turn
+    for end in range(1, len(turns) + 1):
+        n, options = 0, []
+        for start in range(end - 1, -1, -1):
+            n += words[start]
+            if n > WORDS_PER_REQUEST and start < end - 1:
+                break
+            # A break between chapters is the least noticeable one.
+            options.append((best[start][0] + 1, best[start][1] + n * n - (20000 if turns[start][0] else 0), start))
+        best[end] = min(options)
+    out, end = [], len(turns)
+    while end:
+        out.insert(0, turns[best[end][2]:end])
+        end = best[end][2]
     return out
+
+
+def chapter_starts(part, sound):
+    """(heading, seconds) for the chapters that begin in this recording. Inside it, the place is judged by the words and then moved to the nearest long pause."""
+    words = [len(t["text"].split()) for _, t in part]
+    found = []
+    for i, (heading, _) in enumerate(part):
+        if heading and i == 0:
+            found.append((heading, 0.0))
+        elif heading:
+            guess = len(sound) / RATE * sum(words[:i]) / sum(words)
+            step = RATE // 50
+            loud = np.abs(sound[:len(sound) // step * step]).reshape(-1, step).max(1) > 0.02
+            pauses, begin = [], None
+            for k, noisy in enumerate(loud):
+                if not noisy and begin is None:
+                    begin = k
+                elif noisy and begin is not None:
+                    pauses.append((k / 50, (k - begin) / 50))         # where the voice comes back, and how long it was away
+                    begin = None
+            near = [(away - abs(at - guess) / 20, at) for at, away in pauses if away > 0.15 and abs(at - guess) < 8]
+            found.append((heading, max(near)[1] - 0.1 if near else guess))
+    return found
 
 
 def speech_request(turns, voice, say_as):
@@ -84,10 +112,14 @@ def _level(sound):
     return sound * min(0.08 / (np.sqrt(np.mean(loud ** 2)) if len(loud) else 1), 8)
 
 
+def _saved(model, request, keep):
+    return keep / (hashlib.sha256(json.dumps([model, request], sort_keys=True).encode()).hexdigest()[:20] + ".flac")
+
+
 def _part(llm, model, listener, turns, voice, say_as, keep):
     """Voices one part, or takes it from an earlier run that was cut short by the daily allowance."""
     request = speech_request(turns, voice, say_as)
-    saved = keep / (hashlib.sha256(json.dumps([model, request], sort_keys=True).encode()).hexdigest()[:20] + ".flac")
+    saved = _saved(model, request, keep)
     if saved.exists():
         print("  part already voiced", flush=True)
         return sf.read(saved, dtype="float32")[0]
@@ -115,12 +147,19 @@ def _part(llm, model, listener, turns, voice, say_as, keep):
 
 
 def narrate(script, voice, say_as, wav, llm, closing=""):
-    """Writes the WAV and returns chapters as [(seconds, heading)]. One model voices the whole episode."""
+    """Writes the WAV and returns chapters as [(seconds, heading)]. One model voices the whole episode, however many days it takes."""
     segments = script["segments"]
     if closing:
         last = {"speaker": HOSTS[0], "text": closing, "style": "relaxed, signing off"}
         segments = segments[:-1] + [{**segments[-1], "turns": segments[-1]["turns"] + [last]}]
-    for model in voice["models"] + ["stand-in"]:
+    parts, keep = parts_of(segments), wav.parent / "parts"
+
+    def begun(model):
+        return sum(_saved(model, speech_request([t for _, t in part], voice, say_as), keep).exists() for part in parts)
+    models = voice["models"]
+    if mine := [m for m in models if m not in llm.gone and begun(m)]:
+        models = [max(mine, key=begun)]          # an episode that was begun in one voice waits for that voice
+    for model in models + ["stand-in"]:
         if model == "stand-in":            # only if every voice model named in config.yaml has gone
             if not all(m in llm.gone for m in voice["models"]) or not (others := llm.alternatives(voices=True)):
                 break
@@ -130,14 +169,18 @@ def narrate(script, voice, say_as, wav, llm, closing=""):
             continue
         chunks, chapters, length = [np.zeros(int(RATE * 0.3), dtype=np.float32)], [], 0.3
         try:
-            for seg in segments:
-                chapters.append((length, seg["heading"]))
-                for turns in parts_of(seg):
-                    sound = _part(llm, model, voice["listener"], turns, voice, say_as, wav.parent / "parts")
-                    chunks += [sound, np.zeros(int(RATE * 0.35), dtype=np.float32)]
-                    length += len(sound) / RATE + 0.35
-        except (QuotaExhausted, ModelsGone):
-            continue                   # start again with the next model, so the voices do not change halfway
+            for i, part in enumerate(parts, 1):
+                print(f"  part {i} of {len(parts)}, {model}", flush=True)
+                sound = _part(llm, model, voice["listener"], [t for _, t in part], voice, say_as, keep)
+                chapters += [(length + at, heading) for heading, at in chapter_starts(part, sound)]
+                chunks += [sound, np.zeros(int(RATE * 0.35), dtype=np.float32)]
+                length += len(sound) / RATE + 0.35
+        except QuotaExhausted:
+            if begun(model):
+                raise                      # carry on tomorrow, so that the voices do not change halfway
+            continue
+        except ModelsGone:
+            continue                       # withdrawn halfway, so all of it is recorded again by the next one
         sf.write(wav, np.concatenate(chunks), RATE)
         return chapters
     if all(m in llm.gone for m in voice["models"]):

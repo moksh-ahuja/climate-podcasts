@@ -21,10 +21,12 @@ Dry sense of humour. She has opinions about what is well done and what is thin.
 what she said, and comes back with something that takes it further: a consequence, an objection, a comparison with how he thought it worked, a \
 question he really wants answered. He is sometimes wrong.
 - Both of them care about this, for reasons that stay the same in every episode. NAINA cares whether things work after the ribbon has been cut: it bothers her when something good is built and then left to fail for want of something small, and she lights up when someone did it properly. KABIR cares who ends up paying, and whether the farmer, the household or the worker the policy was written for is better off. That is where the feeling comes from. It shows in what they stay with, what they refuse to let go and how they argue, never in excited words. They may have opinions, but they say them as their own ("I think", "to me"), so that nobody takes them for the report's. They are AI hosts: they never claim a visit, a memory, a family or a job they did not have.
-- They are colleagues who like each other. They use each other's names once or twice an episode, no more.
+- They are colleagues who like each other. They use each other's names rarely, a few times in the whole episode.
 - Never have one tell the other something they both plainly know.
 
 SHAPE
+- One report is one episode, however long it takes. It is a single conversation from the first line to the last. The report is introduced once, and each term, place, method, figure and explanation is \
+given once. When something comes back, it is because the talk now does something new with it, and a few words are enough to recall it.
 - One hook, then substance. The opening is a place, a plant, a household, something that looks wrong. It takes under a minute. \
 The first two lines have no acronym, no technical term and no plant number, and could be said to a friend at dinner. No welcome, no "today we're talking about".
 - Then the answer, early. Inside the first two minutes Naina says in plain words what the report is, who did it, and the main thing it found. \
@@ -45,7 +47,7 @@ HOW THEY TALK
 other's thoughts, change direction, and correct themselves on wording, never on facts.
 - Let them talk. This is a long conversation between two people who have time, not a quiz. When Naina explains, she gets 60 to 150 words to do it properly, \
 start to finish: she sets the scene, walks through what happens, gives the number where it belongs in the explanation, and says what it means. \
-An episode has 9 to 14 of these, and they carry it. They sound spoken: she thinks aloud, gives an example, comes back to the point.
+These carry the episode. They sound spoken: she thinks aloud, gives an example, comes back to the point.
 - Between them Kabir answers with a real thought, often 20 to 60 words, not a prompt. Then there are short exchanges, where they are natural. \
 Never more than four short turns in a row.
 - Reactions are about the substance: "Hang on, that's the good plant?" beats "Wow". Humour comes from the material. \
@@ -93,9 +95,9 @@ found, and if they wonder why, say it is a guess.
 DELIVERY
 - style: how the line sounds, in two to four words, such as "amused, a bit incredulous" or "slower, serious". Only for the few turns \
 that would be read wrongly without it, at most one in five. Never a gesture or a stage direction.
-- You may put <laugh>, <sigh>, <breath> or <short pause> inside a line where a person really would, at most eight in an episode.
-- A listening sound from the other host can go inside a longer turn between pipes, such as |mm-hm| or |right|, at most eight in \
-an episode.
+- You may put <laugh>, <sigh>, <breath> or <short pause> inside a line where a person really would, at most four in a part.
+- A listening sound from the other host can go inside a longer turn between pipes, such as |mm-hm| or |right|, at most five in \
+a part.
 """
 
 # Shows the voice of the show. The study in it is invented, so nothing in it may be used as a fact.
@@ -128,7 +130,7 @@ subsidy is written as a list of equipment, and a roof isn't equipment.
 """
 
 PLAN = """\
-Read the whole report, including every chart, table, box and annexure. Plan the series.
+Read the whole report, including every chart, table, box and annexure. Plan one episode that covers it.
 
 1. evidence: the ledger the scripts will be written from. List every finding, method detail, caveat and \
 recommendation that a specialist would be annoyed to see left out. Usually 25 to 70 entries. In each, copy the \
@@ -139,35 +141,33 @@ how to pronounce it aloud: letters separated by spaces if it is spelled out ("R 
 is said as a word. Leave say_as empty for ordinary words.
 3. argument: the report's case as a chain of 5 to 9 plain sentences, each of which stands on the ones before: what one would expect, what is actually seen, what \
 explains it, what complicates that explanation, what follows, what should be done. If the report is a list of findings, find the line of reasoning that holds them together, without adding claims.
-4. episodes: let the argument decide how many there are and how long. Cut it only where one complete line of thought ends and another begins. One episode is right for many \
-reports, 2 or 3 for a rich one, at most {most}. Each runs {low} to {high} words, wherever its argument is finished. An episode is built on 8 to 14 \
-entries that explain each other. Every core entry belongs to at least one episode. Someone who hears only the first episode must come away with the report's central argument: \
-what it found, why it happens and what it wants done. The later ones each take one part of that much deeper, and make sense alone. \
-Methods go where they matter to a finding, not in an episode of their own. question is something a \
-curious person would want understood, not a topic. hook is the most intriguing concrete thing in the evidence to open on. turn is \
-the insight that changes how one sees the subject. A title is specific and under 70 characters, \
-makes someone want to press play, and has no episode number, no "episode" and not the short_title.
-
-5. short_title: the subject of the report in at most 28 characters, to start every episode title, such as "PM-KUSUM solar".
+4. title and hook: the whole report becomes one episode, a single long conversation. title is specific, under 70 characters, makes someone want to press play, and does not \
+contain the word "episode" or the short_title. hook is the most intriguing concrete thing in the evidence. The episode opens on it, and it has no other hook.
+5. parts: the episode is written in parts, one after the other, as acts of that one conversation. Let the argument decide how many, usually 2 to 5 and at most {most}. Each takes \
+the listener one complete step further and runs {low} to {high} words, as long as its material needs and no longer. Together they cover the report, and they never overlap: \
+every evidence entry belongs to exactly one part, the one where it does the most work, and every core entry has a part. The same goes for places, terms and explanations. If two parts would both \
+need the same plant, mechanism or recommendation in full, the cut is in the wrong place. Put what is needed to understand something before it. Methods go where they matter to a finding. Recommendations \
+that answer one problem go with that problem, or all of them go in the last part, not both. question is what the listener understands after this part that they did not before. turn is the insight that changes how \
+they see it. only_here lists in one line the subjects that this part owns and the others leave alone.
+6. short_title: the subject of the report in at most 28 characters, to start the episode's title, such as "PM-KUSUM solar".
 
 Report: {title}
 Type: {kind}. Published: {date}. The PDF has {pages} pages.
 """
 
 TREATMENT = """\
-Design episode {n} of {total} before anyone writes a line of it. Think like the producer of a documentary series, not like an analyst.
+Design part {n} of {total} of one long episode before anyone writes a line of it. Think like the producer of a documentary, not like an analyst.
 
 Report: {title} ({source}, {date})
 The report's argument:
 {argument}
 
-Whole series:
+The whole episode, "{ep_title}", part by part. What belongs to another part is left to that part:
 {outline}
 
-This episode
-Title: {ep_title}
+This part
 Question it answers: {question}
-Opening: {hook}
+How it starts: {start}
 The central insight: {turn}
 
 Evidence set aside for it. Check what you use against the PDF:
@@ -176,10 +176,10 @@ Evidence set aside for it. Check what you use against the PDF:
 {previous}
 
 Return:
-- opening: the first 30 seconds. One place or person or plant, and one thing about it that does not add up, in plain words, with at most one figure.
-- kabir_assumes: the sensible belief that Kabir, and most listeners, would start with, and that this episode will break or complicate.
-- answer: what the report found, in three or four plain sentences, as Naina will say it within the first two minutes. Hold nothing back.
-- argument: this episode's case, 4 to 6 sentences, each standing on the one before. Read together they should convince. The beats follow it one for one.
+- opening: {opening}
+- kabir_assumes: the sensible belief that Kabir, and most listeners, would start with, and that this part will break or complicate.
+- answer: {answer}
+- argument: this part's case, 3 to 6 sentences, each standing on the one before. Read together they should convince. The beats follow it one for one.
 - stakes: who is better or worse off depending on the answer, and how, as far as the report shows it. This is what the hosts care about.
 - beats: one for each step of the argument. Each adds a layer to the same story, using what the one before established. For each:
   - heading: a short chapter title that makes sense in a list
@@ -193,7 +193,7 @@ Return:
   - doubt: how they know it, or what it does not prove, if it matters here. Otherwise empty.
   - so_what: what it means beyond this case, for the people, the money or the policy, as the report sees it
   - pages: PDF pages
-- callback: how the opening returns at the end and means something different
+- callback: {callback}
 - left_out: what you decided not to cover, so that the rest has room
 
 The two commonest failures are findings in a row with no story, and a string of teasers with no substance. Test each beat: is there \
@@ -220,7 +220,7 @@ compressor pumps the same heat out a bit more cheaply. It does nothing about the
 """
 
 WRITE = """\
-Write episode {n} of {total}, in full, from this treatment. You do not have the report. Everything factual comes from the treatment, and \
+Write part {n} of {total} of one long episode, in full, from this treatment. You do not have the report. Everything factual comes from the treatment, and \
 nothing else: no other figures, names or findings.
 
 Report: {title}, published by {source}, {date}
@@ -239,16 +239,10 @@ Terms, for when they come up:
 Requirements
 - {low} to {high} words of speech in total. Reach it by explaining properly and by following a thought through, never with padding or repetition.
 - One segment for each beat, with its heading. Each segment is a real stretch of conversation, {seg} words or so in 7 to 13 turns, built around two or three full \
-explanations by Naina of 60 to 150 words each. Use all of the why. The opening and the answer belong to the first segment.
-- After the opening, nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
-- Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
-- Every episode has a short introduction. Once the opening has landed, in one of Naina's first turns after it, she names the show and says in one or two sentences what this episode is about, \
-growing out of what was just said. For example: "And that's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
-Someone hearing it should not notice a formula, and the reply must follow from it. It is a signpost, not another hook: it says plainly what the listener will understand by the end. Find your own words each time, never those of the previous episode. \
-Say the show's name there, spelled {show}, and nowhere else.
+explanations by Naina of 60 to 150 words each. Use all of the why.
+{start}
 - For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
-- summary: 2 or 3 sentences for the episode notes that make someone want to listen. Plain and specific.
 """
 
 REVIEW = """\
@@ -266,7 +260,10 @@ Judge it on these, and be specific about where it fails:
 - pace: where does it drag, repeat or recap?
 - care: do these two care about the subject, for reasons you can feel in what they pursue? Or is it neutral, or excited for no reason?
 - talk: where does it sound written, scripted or like a report?
-One line early on names the show, {show}, and says what the episode is about. Every episode has it, and it has to grow out of what they are saying. Object if it is missing, long, sounds inserted or like an advertisement, or if the next line does not follow from it.
+{naming}
+
+WHAT THE LISTENER HAS ALREADY HEARD in this episode, before this part. Anything the script explains, introduces or tells again is a problem, and so is an opening that starts afresh:
+{previous}
 
 SCRIPT
 {script}
@@ -282,6 +279,9 @@ draft: {metrics}
 These lines were caught breaking the show's rules, so rewrite them and whatever around them needs to change:
 {caught}
 
+This is part {n} of {total} of one long episode. What the listener has heard before it, so that nothing is introduced, explained or told twice:
+{previous}
+
 A demanding listener has heard the draft. Fix what they found, at the root, even if it means rewriting a whole segment. Keep what they liked:
 {review}
 
@@ -295,7 +295,7 @@ And in general:
 - Check that each segment builds on the last and ends on something understood, not on a cliffhanger.
 - Wherever it sounds written, or like the report, say it the way a person would. Long turns must still sound like talk: they wander slightly, give an example, come back.
 - Break any fixed rhythm of long turn, medium reply, long turn. Somewhere they should really argue, over several quick turns. A caveat is said once.
-- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain, and make it follow from the line before and lead into the one after. It is the one announcement in the script.
+{keep}
 - Kabir never wraps up a section or announces the next one. No line sounds like a policy brief.
 - Cut any repeated reaction and any stock phrase.
 - The report is attached, for one purpose: when the listener asks why something happens, how it is measured or what a figure is a share of, look it up and \
@@ -310,9 +310,66 @@ DRAFT
 {script}
 """
 
-ENDING_MID = "End by pulling together what they now understand, with its limits and what the report wants done about it. Then one light line that the next episode takes up this question: {next}"
+# What differs between the part that opens the episode and the ones that carry it on.
+FIRST = {
+    "opening": "the first 30 seconds of the episode. One place or person or plant, and one thing about it that does not add up, in plain words, with at most one figure.",
+    "answer": "what the report found, in three or four plain sentences, as Naina will say it within the first two minutes. Hold nothing back.",
+    "write": """\
+- The opening and the answer belong to the first segment. After the opening, nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
+- Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
+- The episode has a short introduction. Once the opening has landed, in one of Naina's first turns after it, she names the show and says in one or two sentences what this episode is about, \
+growing out of what was just said. For example: "And that's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
+Someone hearing it should not notice a formula, and the reply must follow from it. It is a signpost, not another hook: it says plainly what the listener will understand by the end. \
+Say the show's name there, spelled {show}, and nowhere else.""",
+    "review": "One line early on names the show, {show}, and says what the episode is about. Every episode has it, and it has to grow out of what they are saying. Object if it is missing, long, sounds inserted or like an advertisement, or if the next line does not follow from it.",
+    "polish": "- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain, and make it follow from the line before and lead into the one after. It is the one announcement in the script."}
+LATER = {
+    "opening": "how the conversation gets here from the last thing said in the part before. No new hook, no scene that starts from nothing: one of them picks up what was just understood and it leads to this part's question.",
+    "answer": "what this part establishes, in one or two plain sentences, said as soon as the question is on the table.",
+    "write": """\
+- This is the middle of a conversation. The first line follows directly from the last line of the part before, as if there were no break. No welcome, no recap, no hook, and neither the show, the report, its authors, its sample nor its method \
+is introduced again. They were. A term, place or figure that has come up is used, not explained: a few words recall it.
+- Nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
+- Do not reuse a pattern from an earlier part, such as Kabir's wrong first guess followed by "a fair guess", or the same kind of example. If a figure or finding was given before, leave it out unless this part does something new with it.""",
+    "review": "The show and the report were introduced at the start of the episode. Object if either is introduced again.",
+    "polish": "- The first line follows directly from the last line of the part before. Nothing is introduced a second time."}
+ENDING_MID = ("End on what has now been understood, so that this can follow in the very next line: {next} Do not announce it. This is not the end of the episode: no summary, no goodbye and no \"next time\".")
 ENDING_LAST = ("End on what should change, who would have to do it, and what still nobody knows. Close by returning to the place or number "
-               "from the opening, which now means something different. No summary.")
+               "from the opening of the episode ({hook}), which now means something different. No summary.")
+
+REPEATS = """\
+This is the complete script of one long podcast episode about a report. It was written in parts. You are the last person to hear it before it is recorded, and you listen for one thing: is anything there twice?
+
+Report a turn if it:
+- explains, defines or introduces something that an earlier turn already did: the report, its authors, its sample, a method, a term, a mechanism, a place
+- tells a finding, figure, example or recommendation again without doing anything new with it. A callback in a few words is fine, and so is a figure that is now compared, explained or argued with
+- starts over: a new hook, a welcome, a recap, or a scene that opens the way an earlier one did
+- repeats a conversational pattern that the listener will notice, such as the same kind of wrong guess and correction, the same joke or the same turn of phrase
+- does not follow from the turn before it, at the joins between parts above all
+
+For each, give the number of the LATER turn, the number of the turn it repeats (or the one before it, if it does not follow), what is repeated, and what to do: cut the turn, cut a sentence, or reduce it to a few words of callback. \
+severity is "serious" if a listener would think "you told me that already", and "minor" otherwise. If there is nothing, return an empty list. Do not report facts, style or length.
+
+These figures come up in more than one part. Some of that is deliberate:
+{shared}
+
+Also write summary: 2 or 3 sentences for the episode notes that make someone want to listen. Plain and specific, and only with facts and figures from the script.
+
+SCRIPT
+{script}
+"""
+
+CUT = """\
+This is one long podcast episode, and some of it is said twice. Change only the turns listed, so that everything is said once. Cut what repeats, and keep whatever is new in the turn. Add no fact and no figure. \
+Return an empty text for a turn that should go altogether, but then make sure that the turns around it still answer each other: you may also return the turn right before or after it, reworded to close the gap. \
+Each turn stays with its speaker and must sound as spoken as before. Return the words only, without the speaker's name, each with its number.
+
+WHAT IS REPEATED
+{issues}
+
+SCRIPT
+{script}
+"""
 
 CHECK = """\
 You are the fact-checker for a podcast based on the attached report. Your job is to find errors before the listener hears them.
@@ -338,7 +395,7 @@ An automatic check could not find these in the PDF's text. They may be read from
 if the report supports it, list it in confirmed with the page, otherwise report it as an issue:
 {flags}
 
-WHAT THE REPORT FOUND, as noted when the series was planned. Other episodes cover some of it, so a finding that is missing is only a problem as described above:
+WHAT THE REPORT FOUND, as noted when the episode was planned. This is part {n} of {total}, and the other parts cover some of it, so a finding that is missing is only a problem as described above:
 {findings}
 
 SCRIPT
@@ -393,12 +450,15 @@ PLAN_SCHEMA = _obj(
     evidence=_arr(_obj(id=S, kind={"type": "string", "enum": ["finding", "method", "caveat", "recommendation", "context"]},
                        statement=S, pages=_arr(I), core=B)),
     terms=_arr(_obj(term=S, gloss=S, say_as=S)),
-    episodes=_arr(_obj(title=S, question=S, hook=S, turn=S, evidence_ids=_arr(S))))
+    title=S,
+    hook=S,
+    parts=_arr(_obj(question=S, turn=S, only_here=S, evidence_ids=_arr(S))))
 TURN = _obj(speaker={"type": "string", "enum": list(HOSTS)}, text=S, style=S, pages=_arr(I))
 TREATMENT_SCHEMA = _obj(opening=S, kabir_assumes=S, answer=S, argument=_arr(S), stakes=S, beats=_arr(_obj(heading=S, insight=S, so_far=S, scene=S, why=S, kabir=S, figures=_arr(S),
                                                                             view=S, doubt=S, so_what=S, pages=_arr(I))), callback=S, left_out=S)
-SCRIPT_SCHEMA = _obj(summary=S, segments=_arr(_obj(heading=S, turns=_arr(TURN))))
+SCRIPT_SCHEMA = _obj(segments=_arr(_obj(heading=S, turns=_arr(TURN))))
 REVIEW_SCHEMA = _obj(problems=_arr(_obj(turns=S, problem=S, instead=S)), keep=_arr(S))
 CHECK_SCHEMA = _obj(issues=_arr(_obj(turn=I, problem=S, report_says=S, page=I, severity={"type": "string", "enum": ["serious", "minor"]})),
                     confirmed=_arr(_obj(turn=I, figure=S, page=I)))
+REPEATS_SCHEMA = _obj(repeats=_arr(_obj(turn=I, repeats_turn=I, what=S, do=S, severity={"type": "string", "enum": ["serious", "minor"]})), summary=S)
 REPAIR_SCHEMA = _obj(turns=_arr(_obj(turn=I, text=S, pages=_arr(I))))

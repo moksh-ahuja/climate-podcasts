@@ -82,6 +82,7 @@ def feed(show, site, episodes):
     items = []
     for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True):
         chapters = "".join(f"<psc:chapter start={q(chapter_time(0 if i == 0 else s))} title={q(h)}/>" for i, (s, h) in enumerate(e["chapters"]))
+        season = f"<itunes:season>{e['season']}</itunes:season>\n" if e.get("season") else ""
         items.append(f"""<item>
 <title>{t(e['title'])}</title>
 <guid isPermaLink="false">{t(e['guid'])}</guid>
@@ -90,8 +91,7 @@ def feed(show, site, episodes):
 <description>{t(e['notes'])}</description>
 <enclosure url={q(e['audio'])} length="{e['bytes']}" type="audio/mpeg"/>
 <itunes:duration>{int(e['seconds'])}</itunes:duration>
-<itunes:season>{e['season']}</itunes:season>
-<itunes:episode>{e['number']}</itunes:episode>
+{season}<itunes:episode>{e['number']}</itunes:episode>
 <itunes:episodeType>full</itunes:episodeType>
 <itunes:explicit>false</itunes:explicit>
 <psc:chapters version="1.1">{chapters}</psc:chapters>
