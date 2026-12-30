@@ -40,7 +40,7 @@ voice:
   listener: [gemini-transcribe-1, gemini-3.5-transcribe]     # hears each part back, to catch skipped or garbled lines
 
 show:
-  title: Green Flag
+  title: "Above Normal: India's climate research, in depth"
   author: Independent, AI-generated
   # Public in the feed. Spotify sends its one-time verification code here.
   email: mokshahuja00@gmail.com
