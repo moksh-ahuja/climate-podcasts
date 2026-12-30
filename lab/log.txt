@@ -11,3 +11,4 @@ episode 1 gemini-3.8-flash-tts
   part already voiced
   gemini-3.8-flash-tts: 429 after 0 s
  stopped: QuotaExhausted  3 parts kept
+Wed Dec 30 16:59:58 UTC 2026
