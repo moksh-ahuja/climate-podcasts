@@ -1,0 +1,10 @@
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           4          14
+Swap:             14           0          14
+/dev/root       145G   50G   95G  35% /
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+out/drama3-ref-NAINA.wav: 10.7 s of speech in 81 s, 7.6 s per second
+out/drama3-ref-KABIR.wav: 8.2 s of speech in 64 s, 7.8 s per second
+model 15.9 GiB
+out/drama3-0.wav: 83.2 s of speech in 1286 s, 15.5 s per second
