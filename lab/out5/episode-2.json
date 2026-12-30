@@ -62,10 +62,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Frequency holds tightly between 49.7 and 50.3 Hz every month, so the national grid is doing its job. The trouble is local voltage—the electrical pressure on rural wires—when winter arrives. During the rabi winter crop, farmers run heavy irrigation pumps in daytime shifts, lining up peak sunshine straight with peak pumping.",
+     "text": "Frequency stays roughly between 49.7 and 50.3 Hz, with only brief minor blips, so the wider grid is holding steady. The trouble is local voltage—the electrical pressure on rural wires—in winter. During the rabi crop, farmers run heavy pumps in daytime shifts, lining up peak sunshine straight with peak pumping.",
      "style": "",
      "pages": [
-      22,
       33,
       40
      ]
@@ -101,12 +100,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They used 15-minute data from the substation's Availability Based Tariff meters—ABT meters, installed for energy billing—and defined solar hours monthly from the earliest to latest generation interval. Those meters average all three phases into one voltage reading per slot, smoothing over brief single-phase imbalances, yet hourly plots still track daytime pump load cleanly.",
+     "text": "They pulled 15-minute data from the substation's Availability Based Tariff meters—ABT meters, installed for billing—and defined solar hours monthly from earliest to latest generation. Those meters log all three phases separately; the authors averaged them in analysis, and hourly plots still track daytime pump load cleanly.",
      "style": "",
      "pages": [
       18,
-      19,
-      24
+      19
      ]
     }
    ]
@@ -145,10 +143,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "At Sehore, in Central discom, undervoltage basically disappears—peaking at 0.1% of solar hours in December. Now flip to Barwani in West discom, which hits the opposite wall. Barwani sits on a regular village-level line right beside a big high-voltage source substation where voltage already runs high. In the monsoon, fields are soaked, farmers turn pumps off, and local demand dries up. When Barwani pushes power onto an empty line next to a big hub, pressure backs up and breaks the 1.06 ceiling for 49.9% of August solar hours.",
+     "text": "At Sehore, in Central discom, undervoltage basically disappears—peaking at 0.1% of solar hours in December. Now flip to Barwani in West discom, which hits the opposite wall. Barwani connects at 11 kV right beside a big high-voltage source substation where voltage already runs high. In the monsoon, feeder load drops sharply, so continued solar export pushes pressure up and breaks the 1.06 ceiling for 49.9% of August solar hours.",
      "style": "",
      "pages": [
-      12,
       17,
       25,
       26
@@ -166,10 +163,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Both rule breaches worsen specifically when plants are exporting, so solar export itself clashes with local grid conditions. Overvoltage is rare overall—concentrated heavily at Barwani—and the study's meter breakdown doesn't record widespread overvoltage shutdowns; Barwani's total tripping in August is only 1.6%. Still, uniform scheme rules ignore that geography, holding a 33 kV plant at Sehore, a hub neighbour like Barwani, and a tail-end site like Panna to identical expectations.",
+     "text": "Both breaches worsen when plants export, so export itself clashes with local grid conditions. Overvoltage stays rare overall, mostly at Barwani. The tool doesn't isolate overvoltage trips, yet Barwani's total tripping in August is just 1.6%—so widespread shutdowns didn't hit it that month. Still, uniform scheme rules ignore that geography, holding a 33 kV plant at Sehore, a hub neighbour like Barwani, and a tail-end site like Panna to identical expectations.",
      "style": "",
      "pages": [
-      17,
+      12,
       19,
       25,
       30
@@ -192,11 +189,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Because there is a crucial gap between breaking the legal grid rule and triggering an inverter shutdown. Regulators draw the undervoltage line at 0.91. But the string inverters inside these solar plants—which turn panel power into grid electricity—only trip offline to protect themselves when voltage plunges below 0.8. Across Central and West discoms, winter pumping drags voltage below the legal floor constantly, so meters log plenty of breaches. |right| Yet as long as line pressure stays above that shutoff point, the inverters ride through it and keep exporting into cool, clear winter sunshine.",
+     "text": "Because there is a big gap between breaking the legal grid rule and triggering an inverter shutdown. Regulators draw the undervoltage line at 0.91. But the inverters only trip offline to protect themselves when voltage plunges below 0.8. At some plants in Central and West discoms—including Mandsaur—winter pumping pushes voltage below that legal floor often. |right| Yet as long as line pressure stays above the shutoff point, the inverters ride through it and keep exporting into cool, clear winter sunshine.",
      "style": "",
      "pages": [
       19,
-      22
+      22,
+      26
      ]
     },
     {
@@ -210,10 +208,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "It produces a bizarre statistical flip. In Central discom, the rank correlation between monthly undervoltage and solar output is positive at plus 0.57, and in West discom it is plus 0.28.",
+     "text": "It's a strange flip: undervoltage's rank correlation with CUF—capacity utilisation factor—is positive at plus 0.57 in Central discom, and plus 0.28 in West.",
      "style": "",
      "pages": [
-      37,
       38
      ]
     },
@@ -248,12 +245,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Winter is far worse. In December, undervoltage trips wipe out 13.1% of Panna's solar hours, compared with 2.5% back in September—so most of September's sag stayed shy of the shutoff cliff, whereas winter pumping pushes it right over. On revenue, the study models eliminating all tripping at Panna—feeder outages, internal faults, and undervoltage combined—putting lost income at 10.7% of actual earnings. It doesn't isolate undervoltage rupees alone or track farm pump burnouts directly, though substation logs show daytime irrigation taking the strain.",
+     "text": "Winter is far worse. In December, undervoltage trips wipe out 13.1% of Panna's solar hours, compared with 2.5% in September—so most of September's sag stayed shy of the shutoff cliff, whereas winter pumping pushes it over. On revenue, modelling all tripping away—feeder outages, internal faults, and undervoltage combined—puts Panna's lost income at 10.7% of actual earnings. The study doesn't isolate undervoltage losses alone or track damage to farmers' pumps—it only measures what happens to solar plants.",
      "style": "",
      "pages": [
       32,
-      34,
-      40
+      33,
+      34
      ]
     }
    ]
@@ -272,7 +269,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Contract rules force them to stay passive. Holding voltage steady on a wire takes two things: active power, which does real work in a farm pump, and reactive power, which acts like pressure keeping the voltage wave stable. Modern inverters can supply reactive power to prop up dips. But power purchase agreements lock these plants into unity power factor mode—meaning 1.0, active power only. Across every plant studied, monthly power factor stayed between 0.96 and 0.99, leaving virtually no room for voltage support.",
+     "text": "Contract rules typically keep them passive. Holding voltage steady takes two things: active power, which does real work in a farm pump, and reactive power, which acts like pressure steadying the voltage wave. Modern inverters can supply reactive power to prop up dips. But current power purchase agreements typically call for unity power factor mode—1.0, active power only. Across the plants, monthly solar-hour averages stayed roughly between 0.96 and 0.99, leaving virtually no room for voltage support.",
      "style": "",
      "pages": [
       19,
@@ -307,10 +304,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "At the substations they visited, operators said feeder protection switches on outgoing village lines were often not working. So when monsoon wind drops a tree branch onto one village feeder, that line doesn't trip off alone. The fault climbs back to the shared 11 kV bus, trips the whole bar, and knocks a healthy solar plant straight to zero.",
+     "text": "At the substations they visited, operators said protection switches on downstream feeders—village or farm lines—were often not working. So when monsoon wind drops a tree branch onto one feeder, that line doesn't trip off alone. The fault climbs back to the shared 11 kV mains, trips the whole bar, and knocks a healthy solar plant straight to zero.",
      "style": "",
      "pages": [
-      40,
       42
      ]
     },
@@ -382,10 +378,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That is the fix I find most practical, because it uses software on the 250 to 350 kVA string inverters already installed. You can update them for two things: voltage ride-through, so they ride past brief dips instead of shutting off at 0.8, and dynamic reactive power support, so they actively push voltage back up when pumps drag it down. Madhya Pradesh is already taking initial steps to draw reactive power from plant inverters.",
+     "text": "That is the fix I find most practical, because it uses software on inverters already installed—at the four visited plants, string inverters of 250 to 350 kVA. You can update them for voltage ride-through, so they ride past brief dips instead of tripping at 0.8, and reactive power support, to push voltage back up. Madhya Pradesh is already taking initial steps on reactive power.",
      "style": "",
      "pages": [
-      38,
+      39,
       42
      ]
     },
@@ -416,15 +412,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Right—and those logbooks and contract terms remain unfinished business. Even so, once you put the grid picture together, Panna and Barwani stop looking like a contradiction. Panna sits at the sagging tail end where winter pumps and seasonal-only capacitor banks push voltage past the 0.8 cliff, while Barwani sits beside a high-voltage hub pushing power into empty monsoon lines. Managing the last 20 km of rural wire one substation at a time—not writing one rule for the whole state—is what keeps both the solar plants and the farm feeders working.",
+     "text": "Right—those logbooks and contracts remain unfinished business. Even so, once you put the picture together, Panna and Barwani stop looking contradictory. Panna sits at the sagging tail end, where winter pumps push voltage past 0.8 and seasonal capacitors leave other months exposed. Barwani sits beside a high-voltage hub, exporting onto lightly loaded monsoon lines. Managing that last 20 km of rural wire one substation at a time—not writing one statewide rule—is what keeps both solar plants and farm feeders working.",
      "style": "",
      "pages": [
-      12,
       25,
       26,
+      32,
       40,
-      42,
-      43
+      42
      ]
     }
    ]
