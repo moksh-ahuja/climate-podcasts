@@ -16,7 +16,7 @@ Green Flag watches for new reports from the [Council on Energy, Environment and 
 
 ```mermaid
 flowchart TD
-    A[Look for reports six times a day] --> B{Licence allows adaptation?}
+    A[Look for reports every four hours] --> B{Licence allows adaptation?}
     B -- no --> X[Skip it, and say why]
     B -- yes --> C[Read the whole PDF, charts included.<br/>List the evidence with page numbers]
     C --> D[Plan the series and each episode's argument]
@@ -67,9 +67,10 @@ Independent, AI-generated and non-commercial. CEEW has not made, reviewed or end
 1. Keep this repository **public**. Free GitHub Pages needs that, and Spotify has to be able to download the audio.
 2. Create a Gemini key at https://aistudio.google.com/apikey, in a project with billing off, so it cannot charge you. Save it under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.
 3. Under Settings > Pages, set Source to **GitHub Actions**.
-4. Put a contact address in `config.yaml` under `show: email`. It is public. Spotify sends its verification code there.
-5. Run it once: Actions > Podcast > Run workflow.
-6. When the first episode is out, go to https://creators.spotify.com, choose Add a new show > Find an existing show, and paste `https://OWNER.github.io/REPOSITORY/feed.xml`. Spotify checks the feed by itself from then on.
+4. Under Settings > Environments, open `clock` (or create it), tick **Wait timer**, enter 240 and save. This is what starts the next run on time.
+5. Put a contact address in `config.yaml` under `show: email`. It is public. Spotify sends its verification code there.
+6. Run it once: Actions > Podcast > Run workflow.
+7. When the first episode is out, go to https://creators.spotify.com, choose Add a new show > Find an existing show, and paste `https://OWNER.github.io/REPOSITORY/feed.xml`. Spotify checks the feed by itself from then on.
 
 ## What a run does
 
@@ -95,7 +96,7 @@ The schedule is the `schedule:` block in `.github/workflows/podcast.yml`. If it 
     - cron: "23 1,5,9,13,17,21 * * *"     # UTC. Six chances a day, as free models are often overloaded
 ```
 
-GitHub sometimes starts a scheduled run late or drops it. `.github/workflows/watch.yml` looks every hour and starts the show if it has missed a turn. To stop everything, disable both workflows in the Actions tab.
+GitHub's schedules are not dependable: runs can start half a day late, or never. So the show also keeps its own clock. Each run leaves a `Next run` behind, which waits four hours in the `clock` environment and then starts the show again. `watch.yml` is a third chance: it looks every hour whether a turn was missed. To stop everything, disable all three workflows in the Actions tab.
 
 ## Reading a run yourself
 

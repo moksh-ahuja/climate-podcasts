@@ -78,6 +78,13 @@ jobs:
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/podcast.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Set the clock for the next run
+        if: always()
+        run: |
+          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/next.yml/runs?per_page=20" -q '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$waiting" = 0 ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/next.yml/dispatches" -f ref="$GITHUB_REF_NAME"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Tell the owner if a step failed
         if: always()
         env:
