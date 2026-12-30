@@ -1,0 +1,23 @@
+# Two more open voices, each saved as soon as it is ready. Runs only on the voice-options branch and uses no secrets.
+name: Extra voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/extra/**", ".github/workflows/voice-options-extra.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: voxcpm2
+            setup: pip install -q voxcpm soundfile
+          - name: maya1
+            setup: pip install -q transformers snac numpy accelerate
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: ${{ matrix.setup }}
+      run: python -u voice-options/extra/${{ matrix.name }}.py
