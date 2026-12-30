@@ -1,39 +1,8 @@
-...................................................................      [100%]
-67 passed in 0.47s
-
---- 1. refused key, whole program
-exit 1 0 new on CEEW's site. 5 waiting.
-Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({
-  "error": {
-    "code": 400,
-    "message": "API key not valid. Please pass a valid API key.",
-    "status": "INVALID_ARGUMENT",
-    "details": [
-      {
-        "@type": "type.googleapis.com/googl)
- 
-problems {"key": {"since": "2026-12-30", "title": "The Gemini key is refused", "body": "Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/googl)\n\nNothing can be made until it is replaced:\n\n1. Create a key at https://aistudio.google.com/apikey, in a project with billing off.\n2. Save it here under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.", "days": 0, "seen": "2026-12-30", "issue": 1}}
-exit 1 0 new on CEEW's site. 5 waiting.
-Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({
-  "error": {
-    "code": 400,
-    "message": "API key not valid. Please pass a valid API key.",
-    "status": "INVALID_ARGUMENT",
-    "details": [
-      {
-        "@type": "type.googleapis.com/googl)
- 
-problems {"key": {"since": "2026-12-30", "title": "The Gemini key is refused", "body": "Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/googl)\n\nNothing can be made until it is replaced:\n\n1. Create a key at https://aistudio.google.com/apikey, in a project with billing off.\n2. Save it here under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.", "days": 0, "seen": "2026-12-30", "issue": 1}}
---- 2. key back: the issue closes
-problems {}
---- 3. every named model has gone
-['gemini-4-argon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'] ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts']
-  gemini-1.0-gone: 404 after 0 s
-  gemini-2.5-flash: 404 after 0 s
-  no model in the list works any more, trying gemini-4-argon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-4-helium, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash
-  gemini-4-argon: 404 after 0 s
-  gemini-4-carbon: 429 after 0 s
-  gemini-4-hydrogen: 200 after 230 s
-{'word': 'hello'}
-gone {'gemini-1.0-gone': 'retired or renamed', 'gemini-2.5-flash': 'retired or renamed', 'gemini-4-argon': 'retired or renamed', 'gemini-4-carbon': 'no longer free'} stand-ins {'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-4-carbon', 'gemini-4-argon', 'gemini-4-helium', 'gemini-4-neon'}
-Wed Dec 30 12:31:03 UTC 2026
+  gemini-3.6-flash: 503 after 2 s
+gemini-3.6-flash live1 new1 gemini-3.6-flash returned 503
+  gemini-3.6-flash: 200 after 8 s
+gemini-3.6-flash first new1 3.5 second live1 8.5 BETTER live1 | The first recording features synthetic, flat, and robotic delivery with awkward phrasing and unnatural pauses throughout, particularly noticeable in the female speaker's monologue. The second recording is significantly more natural and engaging, with fluid prosody, appropriate word emphasis, and a lively, conversational cadence between both speakers.
+  gemini-3.6-flash: 503 after 2 s
+gemini-3.6-flash live2 lite2 gemini-3.6-flash returned 503
+  gemini-3.6-flash: 503 after 1 s
+gemini-3.6-flash lite2 live2 gemini-3.6-flash returned 503
