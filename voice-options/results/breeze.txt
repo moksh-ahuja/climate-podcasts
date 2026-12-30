@@ -1,0 +1,12 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           4          14
+Swap:             14           0          14
+/dev/root       145G   50G   95G  35% /
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+out/breeze-ref-NAINA.wav: 12.2 s of speech in 82 s, 6.7 s per second
+out/breeze-ref-KABIR.wav: 9.9 s of speech in 69 s, 7.0 s per second
+out/breeze-0.wav: 18.5 s of speech in 137 s, 7.4 s per second
+out/breeze-1.wav: 18.2 s of speech in 133 s, 7.3 s per second
+out/breeze-2.wav: 28.3 s of speech in 203 s, 7.2 s per second
+out/breeze-3.wav: 12.5 s of speech in 95 s, 7.6 s per second
