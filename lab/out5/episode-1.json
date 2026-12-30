@@ -6,7 +6,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Two small solar plants sit in the same state, built under the same government farm-solar scheme. One in Damoh runs at less than half the pace of one in Sehore, and could lose nearly a fifth of its income cutting out during the day.",
+     "text": "Two small solar plants sit in the same state, built under the same government farm-solar scheme. One in Damoh runs at less than half the pace of one in Sehore, and by the researchers' estimate it misses out on extra earnings worth nearly a fifth of its income, just by cutting out during the day.",
      "style": "",
      "pages": [
       12,
@@ -345,7 +345,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays reliable, and its own faults stay low in the meter data—so both sides hold up well compared with Damoh. Running the model there shows eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a 0.25 percentage point CUF lift. It's leaving almost nothing on the table.",
+     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays fairly reliable, and it loses few hours to its own faults too. Running the model there shows that eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a CUF lift of only 0.25 percentage points. That plant is leaving almost nothing on the table.",
      "style": "",
      "pages": [
       31,
@@ -462,7 +462,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. Across Rewa's nine months of data, the meter shows 43.2 unavailable hours in July too—so single months alone are nearly hitting a 50-hour annual cap. The contract remedy already exists. The report wants it tracked, and applied consistently.",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with another 43.2 unavailable hours in July. Put those two months together and you're at about 88 hours, against 50 allowed for a whole contract year. The contract remedy already exists. The report wants it tracked, and applied consistently.",
      "style": "cautious, factual",
      "pages": [
       34,
