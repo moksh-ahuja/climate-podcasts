@@ -1,0 +1,19 @@
+{
+ "issues": [
+  {
+   "turn": 13,
+   "problem": "When explaining why Central and West discom plants consistently outperform East discom plants in CUF, Naina attributes the difference only to local grids and site operations, omitting DC oversizing as a primary cause.",
+   "report_says": "The Central and West discom plants outperformed the East discom plants in every season, and direct current (DC) oversizing (20% at Plants 7, 8, and 10) was one of the key factors for higher CUF in plants located in these discoms.",
+   "page": 12,
+   "severity": "serious"
+  },
+  {
+   "turn": 19,
+   "problem": "States as a fact that nobody can quietly edit their own ABT meter log, which is an assertion about security/behavior not mentioned in the report.",
+   "report_says": "The report notes that ABT meter data is recorded at 15-minute intervals by the discom AMR cell for billing and grid interaction analysis, but does not make claims about whether logs can be edited or altered.",
+   "page": 18,
+   "severity": "serious"
+  }
+ ],
+ "confirmed": []
+}
