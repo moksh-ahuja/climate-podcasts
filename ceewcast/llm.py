@@ -112,9 +112,7 @@ class Gemini:
                 if not others:
                     raise
                 print(f"  no model in the list works any more, trying {', '.join(others)}", flush=True)
-                self.stand_ins.update(others)
-                models = others
-                return self._round(models, body, read)
+                return self._round(others, body, read, stand_in=True)
             except Busy as e:
                 if not left:
                     raise
@@ -132,7 +130,7 @@ class Gemini:
             names = [n for n in names if n.startswith("gemini-") and not re.search("tts|image|audio|live|embed|robot|computer|transcribe|customtools|omni|latest", n)]
         return [n for n in sorted(names, key=newest_first) if n not in self.gone][:8]
 
-    def _round(self, models, body, read):
+    def _round(self, models, body, read, stand_in=False):
         """Tries each model in order, waiting out short limits. read turns the answer's parts into a result."""
         last = None
         for model in models:
@@ -174,7 +172,10 @@ class Gemini:
                 self._ok(r)
                 try:
                     cand = r.json()["candidates"][0]
-                    return read(cand["content"]["parts"])
+                    result = read(cand["content"]["parts"])
+                    if stand_in:
+                        self.stand_ins.add(model)
+                    return result
                 except (KeyError, IndexError, ValueError) as e:
                     last = LLMError(f"{model} sent an unusable answer ({type(e).__name__})")
         if all(m in self.gone for m in models):
