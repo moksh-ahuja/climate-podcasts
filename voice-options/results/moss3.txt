@@ -1,0 +1,35 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           4          14
+Swap:             14           0          14
+/dev/root       145G   50G   95G  35% /
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/tmp/NAINA-1.wav: 9.5 s of speech in 70 s
+NAINA 1 pace 5.57 pitch moves 4.24 at 208 Hz, miss 1.17
+/tmp/NAINA-2.wav: 10.8 s of speech in 78 s
+NAINA 2 pace 4.91 pitch moves 4.10 at 213 Hz, miss 0.43
+/tmp/NAINA-3.wav: 10.4 s of speech in 76 s
+NAINA 3 pace 5.10 pitch moves 3.56 at 207 Hz, miss 0.29
+/tmp/NAINA-4.wav: 11.0 s of speech in 80 s
+NAINA 4 pace 4.80 pitch moves 3.53 at 204 Hz, miss 0.18
+/tmp/NAINA-5.wav: 10.4 s of speech in 76 s
+NAINA 5 pace 5.10 pitch moves 4.03 at 224 Hz, miss 0.57
+/tmp/NAINA-6.wav: 10.0 s of speech in 72 s
+NAINA 6 pace 5.30 pitch moves 3.79 at 227 Hz, miss 0.64
+kept NAINA NAINA-4.wav
+/tmp/KABIR-1.wav: 8.9 s of speech in 64 s
+KABIR 1 pace 5.74 pitch moves 2.07 at 89 Hz, miss 1.64
+/tmp/KABIR-2.wav: 10.2 s of speech in 70 s
+KABIR 2 pace 5.02 pitch moves 3.23 at 93 Hz, miss 0.22
+/tmp/KABIR-3.wav: 11.3 s of speech in 75 s
+KABIR 3 pace 4.52 pitch moves 3.08 at 87 Hz, miss 0.57
+/tmp/KABIR-4.wav: 10.8 s of speech in 73 s
+KABIR 4 pace 4.72 pitch moves 3.41 at 88 Hz, miss 0.19
+/tmp/KABIR-5.wav: 10.6 s of speech in 73 s
+KABIR 5 pace 4.79 pitch moves 2.68 at 87 Hz, miss 0.54
+/tmp/KABIR-6.wav: 9.8 s of speech in 68 s
+KABIR 6 pace 5.18 pitch moves 2.93 at 89 Hz, miss 0.57
+kept KABIR KABIR-4.wav
+out/moss3-take1.wav: 66.6 s of speech in 521 s
+out/moss3-take2.wav: 69.8 s of speech in 541 s
+out/moss3-take3.wav: 64.9 s of speech in 514 s
