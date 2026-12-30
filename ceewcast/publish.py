@@ -17,6 +17,9 @@ import requests
 NOTICE = "Independent, AI-generated adaptation. The figures and findings are the report's; the opinions and comparisons are the show's own. Not made, reviewed or endorsed by {source}. Any errors are ours, not theirs."
 LICENCE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 
+# Podcast apps keep the old picture if its address stays the same: when cover.jpg changes, change this name too.
+COVER = "cover-2.jpg"
+
 
 def licence_allows_adaptation(pages):
     """True only if the report itself carries a Creative Commons licence that permits adaptations."""
@@ -74,7 +77,7 @@ def notes(source, report, summary, chapters, pages):
 def feed(show, site, episodes):
     """RSS for every published episode. episodes: dicts saved by the pipeline."""
     q, t = quoteattr, escape
-    image = f"{site}/cover.jpg"
+    image = f"{site}/{COVER}"
     owner = f"<itunes:owner><itunes:name>{t(show['author'])}</itunes:name><itunes:email>{t(show['email'])}</itunes:email></itunes:owner>" if show.get("email") else ""
     items = []
     for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True):
@@ -121,7 +124,8 @@ def write_site(folder: Path, show, site, episodes):
     """Everything GitHub Pages serves."""
     folder.mkdir(exist_ok=True)
     (folder / "feed.xml").write_text(feed(show, site, episodes), encoding="utf-8")
-    shutil.copy("cover.jpg", folder / "cover.jpg")
+    for name in ("cover.jpg", COVER):
+        shutil.copy("cover.jpg", folder / name)
     rows = "".join(f"<li><a href={quoteattr(e['audio'])}>{escape(e['title'])}</a></li>" for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True))
     (folder / "index.html").write_text(f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>{escape(show['title'])}</title>"
         f"<body style='font:18px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem'><h1>{escape(show['title'])}</h1><p>{escape(show['description'])}</p>"
