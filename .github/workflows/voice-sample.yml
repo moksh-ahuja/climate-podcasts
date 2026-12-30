@@ -6,6 +6,8 @@ on:
       name: { type: string, required: true }
       setup: { type: string, required: true }
       run: { type: string, required: true }
+    secrets:
+      token: { required: false }
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -20,11 +22,14 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: Make the sample
+        env:
+          HF_TOKEN: ${{ secrets.token }}      # only to download; unset before the model runs
         run: |
           mkdir -p out
           { lscpu | grep 'Model name'
             pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
             ${{ inputs.setup }}
+            unset HF_TOKEN
             ${{ inputs.run }}
           } 2>&1 | tee "out/${{ inputs.name }}.txt"
       - uses: actions/upload-artifact@v5

@@ -1,0 +1,47 @@
+# Two open voices whose makers ask for a sign-up. The token only downloads them. Runs only on the voice-options branch.
+name: Sign-up voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/gated/**", ".github/workflows/voice-options-gated.yml"]
+permissions:
+  contents: write
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    steps:
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_PODCAST_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "secret: missing"; exit 1; fi
+          echo "secret: found"
+          bad=0
+          for r in bodhan-ai/indic-speak/resolve/main/inference.py ai4bharat/indic-parler-tts/resolve/main/config.json; do
+            c=$(curl -sL -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $HF_TOKEN" "https://huggingface.co/$r")
+            echo "$r: $c"; [ "$c" = 200 ] || bad=1
+          done
+          exit $bad
+  sample:
+    needs: access
+    if: always() && needs.access.result != 'cancelled'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: parler
+            setup: |
+              pip install -q git+https://github.com/huggingface/parler-tts.git numpy huggingface_hub
+              python -c "from huggingface_hub import snapshot_download as d; d('ai4bharat/indic-parler-tts', ignore_patterns=['*.bin'])" || exit 1
+          - name: indicspeak
+            setup: |
+              pip install -q "transformers>=5" snac soundfile numpy accelerate huggingface_hub
+              python -c "from huggingface_hub import snapshot_download as d; d('bodhan-ai/indic-speak', local_dir='/tmp/is')" || exit 1
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: ${{ matrix.setup }}
+      run: python -u voice-options/gated/${{ matrix.name }}.py
+    secrets:
+      token: ${{ secrets.HF_TOKEN || secrets.HF_PODCAST_TOKEN }}
