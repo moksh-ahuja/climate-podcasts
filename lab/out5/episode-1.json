@@ -63,7 +63,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Just ground-mounted plants under Component A of PM-KUSUM, India's agricultural solar scheme, not household rooftops. They're larger—typically 0.5 to 5 MW—and directly metered at rural substations, unlike millions of dispersed rooftops, which makes them a practical stress test for that next wave of solar.",
+     "text": "Just ground-mounted plants under Component A of PM-KUSUM, India's agricultural solar scheme, not household rooftops. The ten in this study are 1 or 2 MW each, and directly metered at rural substations, unlike millions of dispersed rooftops, which makes them a practical stress test for that next wave of solar.",
      "style": "",
      "pages": [
       15,
@@ -122,9 +122,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "No—the broader gap holds across seasons. Overall, Central and West discoms sit above East's range, though individual East plants beat a couple of Central or West sites in a few months. Over the year, Damoh in East averages just 9.7% CUF, while Sehore in Central hits 23.7%—more than double, and climbing as high as 31.4% in one month. One caveat before we lean on rankings: these sites are a diagnostic sample, not a census, and Sagar only had data from February to May.",
+     "text": "No—the broader gap holds across seasons. Taken together, the Central and West plants beat the East plants in every season, though a good East plant can still beat a weaker one from the West. Over the year, Damoh in East averages just 9.7% CUF, while Sehore in Central hits 23.7%—more than double, and climbing as high as 31.4% in one month. One caveat before we lean on rankings: these sites are a diagnostic sample, not a census, and Sagar only had data from February to May.",
      "style": "",
      "pages": [
+      12,
       17,
       21,
       22
@@ -141,10 +142,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "And it tells you rewriting the central scheme alone won't close the gap. All of these 1 or 2 MW units are built under the same rules, so the difference sits in local grids and how the sites are run.",
+     "text": "Partly. All of these 1 or 2 MW units follow the same scheme rules, so the report traces the gap to local grids and how plants are run. But I set you up with an unfair pair there. Sehore has 2.4 MW of panels behind a 2 MW connection. That's 20% extra, and it's called DC oversizing: more panels than the rated output, so the plant fills its connection for more of the day. Harda and Barwani do the same, and those three have the highest CUFs in the study. Damoh has slightly fewer panels than its rating. So part of that gap was there before any feeder failed.",
      "style": "",
      "pages": [
-      17
+      12,
+      17,
+      36
      ]
     }
    ]
@@ -154,7 +157,7 @@
    "turns": [
     {
      "speaker": "KABIR",
-     "text": "If local grids and site operations are both in play, how do you tell whether the utility broke or the plant did, without taking anyone's word for it?",
+     "text": "So some of it is just how many panels you bought. Fine, but that still leaves local grids and the way each site is run. How do you tell whether the utility broke or the plant did, without taking anyone's word for it?",
      "style": "",
      "pages": [
       18,
@@ -181,11 +184,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Brief flickers inside a 15-minute slot are indeed a blind spot. But for sustained daylight shutdowns—what engineers call tripping—this is the billing-grade meter both sides already trust for payments, so nobody gets to quietly edit their own log. The diagnostic tool sorts each dead slot into three buckets. First, if voltage at the substation drops to zero, the line itself is dead: that is feeder tripping, belonging to the discom. Second, if the grid is live yet voltage sags below 0.8 per unit—0.8 p.u., a fraction of normal line voltage—the inverter shuts itself off to protect equipment. That is undervoltage tripping, also on the discom.",
+     "text": "Brief flickers inside a 15-minute slot are indeed a blind spot. But for sustained daylight shutdowns—what engineers call tripping—this is the same meter the plant's payments are based on, and the utility collects the readings, not the plant owner. The diagnostic tool sorts each dead slot into three buckets. First, if voltage at the substation drops to zero, the line itself is dead: that is feeder tripping, belonging to the discom. Second, if the grid is live yet voltage sags below 0.8 per unit—0.8 p.u., a fraction of normal line voltage—the inverter shuts itself off to protect equipment. That is undervoltage tripping, also on the discom.",
      "style": "",
      "pages": [
       18,
-      19
+      19,
+      39
      ]
     },
     {
@@ -384,13 +388,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Good catch, Kabir, because this is where the meter runs out of answers and field visits step in. First, the two ratios diverge because Damoh's baseline output is already so shrunken—9.7% CUF against Mandsaur's 16.4%—so dividing recoverable rupees by a much smaller income base inflates the percentage share compared with rupees per megawatt. <short pause> Second, fixing tripping still leaves Damoh far behind Sehore because when the team walked the site, they found Damoh was left incomplete: only about 1 MW installed.",
+     "text": "Good catch, Kabir, because this is where the meter runs out of answers and field visits step in. First, the two ratios diverge because Damoh's baseline output is already so shrunken—9.7% CUF against Mandsaur's 16.4%—so dividing recoverable rupees by a much smaller income base inflates the percentage share compared with rupees per megawatt. <short pause> Second, fixing tripping doesn't give Damoh the extra panels Sehore has. And when the team walked the site, they found Damoh had been left incomplete: only about 1 MW installed.",
      "style": "",
      "pages": [
       17,
       33,
       34,
-      36
+      36,
+      41
      ]
     },
     {
@@ -462,9 +467,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with 43.2 unavailable hours in July and 40.5 in September—crossing that annual cap repeatedly, even noting uneven data months. The contract remedy already exists; it just isn't tracked routinely.",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with another 43.2 unavailable hours in July. Put those two months together and you're at about 88 hours, against 50 allowed for a whole contract year. The contract remedy already exists. The report wants it tracked, and applied consistently.",
      "style": "cautious, factual",
      "pages": [
+      13,
       34,
       35
      ]
@@ -562,7 +568,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The report flags that same worry: if network-upgrade costs keep falling on discoms alone, the bill only grows as solar scales up. That is why it tells policymakers to build grid-upgrade funding straight into central schemes or use low-interest financing, instead of dumping it on local utilities after commissioning. Honestly, fixing the scorecard before pouring concrete—and planning who pays for wires up front—is why I trust this report more than most.",
+     "text": "The report flags that same worry: if network-upgrade costs keep falling on discoms alone, the bill only grows as solar scales up. That is why it asks policymakers to explore paying for grid upgrades through the central schemes, or through low-interest finance, instead of leaving it all to local utilities. Honestly, fixing the scorecard before pouring concrete—and planning who pays for wires up front—is why I trust this report more than most.",
      "style": "",
      "pages": [
       6,
@@ -596,5 +602,5 @@
    ]
   }
  ],
- "checked": true
+ "checked": false
 }

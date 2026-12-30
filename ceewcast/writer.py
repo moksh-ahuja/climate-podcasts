@@ -130,7 +130,7 @@ class Writer:
         if script is None:
             script = self._write(plan, n)
             save(path, script)
-        self._check(script, path)
+        self._check(script, path, plan)
         return script
 
     def _write(self, plan, n):
@@ -186,12 +186,13 @@ class Writer:
             soft += [(i, m) for m in unit]
         return hard, soft
 
-    def _check(self, script, path):
+    def _check(self, script, path, plan):
         problems = []
+        findings = "\n".join(f"- {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in plan["evidence"] if e["kind"] == "finding")
         for attempt in range(self.cfg["max_repairs"] + 1):
             hard, soft = self._figures(script)
             flags = "\n".join(f"- turn {i}: {m}" for i, m in hard + soft) or "(none)"
-            verdict = self._ask("checker_models", P.CHECK.format(flags=flags, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)
+            verdict = self._ask("checker_models", P.CHECK.format(flags=flags, findings=findings, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)
             valid = [c for c in verdict["confirmed"] if c["figure"].strip(" %") and 1 <= c["page"] <= len(self.pages)]
             hard, _ = self._figures(script, valid)
             problems = [(x["turn"], f"{x['problem']} The report says: {x['report_says']} (PDF page {x['page']})") for x in verdict["issues"]]

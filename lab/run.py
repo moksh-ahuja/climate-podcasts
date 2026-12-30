@@ -24,6 +24,15 @@ print("PDF downloaded", flush=True)
 llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=12)
 w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
 plan = w.plan()
+# does the stricter check catch the faults a listener's question exposed in the earlier version?
+import json
+from ceewcast import prompts as P
+from ceewcast.writer import numbered
+found = "\n".join(f"- {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in plan["evidence"] if e["kind"] == "finding")
+old = json.load(open(out / "episode-1-v2.json"))
+seen = w._ask("checker_models", P.CHECK.format(flags="(none)", findings=found, script=numbered(old)), P.CHECK_SCHEMA, temperature=0)
+json.dump(seen, open(out / "check-of-v2.json", "w"), ensure_ascii=False, indent=1)
+print("old version:", len(seen["issues"]), "issues", flush=True)
 script = w.episode(plan, 1)
 print(plan["argument"], measure(script)[1], "spent", llm.spent, flush=True)
 if VOICE:
