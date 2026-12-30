@@ -122,6 +122,7 @@ def test_one_model_refusing_a_request_is_not_a_bad_key():
 
 def test_voices_that_have_gone_are_replaced_for_the_whole_episode(tmp_path, monkeypatch):
     monkeypatch.setattr(audio, "PACE", (0, 99))
+    monkeypatch.setattr(audio, "WORDS_PER_REQUEST", 15)
     v = FakeVoices()
     send = v.send
 
@@ -144,25 +145,23 @@ def test_a_recording_of_an_impossible_length_is_rejected_without_a_listener(tmp_
         audio.narrate(SCRIPT, VOICE, {}, tmp_path / "a.wav", v)
 
 
-def test_a_run_cut_short_between_episodes_leaves_the_feed_alone_and_repeats_nothing(tmp_path, monkeypatch):
+def test_a_run_cut_short_while_recording_leaves_the_feed_alone_and_writes_nothing_again(tmp_path, monkeypatch):
     cfg, state = setup(tmp_path, monkeypatch)
     good, rel, done = script("There are 79 million meters."), FakeReleases(), []
 
     def narrate(s, v, a, wav, llm, closing):
+        done.append(1)
         if len(done) == 1:
-            done.append("cut")
             raise KeyboardInterrupt           # what a cancelled job looks like
-        done.append("ok")
         wav.write_bytes(b"")
         return [(0, "h")]
     monkeypatch.setattr(app.audio, "narrate", narrate)
     with pytest.raises(KeyboardInterrupt):
         app.run(cfg, state, FakeSource(), FakeLLM(plan(2), good, OK, good, OK), rel, ["k"])
     state = app.load_state()                  # only what reached the disk
-    assert list(state["reports"]["k"]["episodes"]) == ["1"] and app.published(state) == []
+    assert app.published(state) == [] and rel.up == []
     app.run(cfg, state, FakeSource(), FakeLLM(), rel, ["k"])
-    out = app.published(state)
-    assert rel.up == ["k-1.mp3", "k-2.mp3"] and [e["number"] for e in out] == [1, 2] and out[0]["published"] < out[1]["published"]
+    assert rel.up == ["k.mp3"] and [(e["number"], e["guid"]) for e in app.published(state)] == [(1, "k")]
 
 
 def test_a_damaged_pdf_is_fetched_again(tmp_path, monkeypatch):
@@ -237,8 +236,8 @@ def test_a_script_that_nearly_passed_is_carried_on_once_and_then_written_afresh(
     bad = script("There are 97 million meters.")
     for left in (True, False):
         with pytest.raises(NeedsReview):
-            writer(FakeLLM(*([bad] if left else []), OK, {"turns": []}, OK), tmp_path).episode(plan(1), 1)
-        assert (tmp_path / "episode-1.json").exists() == left
+            writer(FakeLLM(*([bad] if left else []), OK, {"turns": []}, OK), tmp_path).part(plan(1), 1)
+        assert (tmp_path / "part-1.json").exists() == left
 
 
 def test_a_show_that_fails_every_day_still_counts_as_stuck():

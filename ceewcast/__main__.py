@@ -7,7 +7,7 @@ import os
 import shutil
 import sys
 import time
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -78,7 +78,7 @@ def next_up(state, cfg):
 
 
 def published(state):
-    """The episodes in the feed. A report's episodes all come out together, once the last one is ready."""
+    """The episodes in the feed."""
     return [e for r in state["reports"].values() if r.get("published") for e in r.get("episodes", {}).values()]
 
 
@@ -110,40 +110,29 @@ def make(key, entry, source, cfg, llm, releases, state):
         return False
     writer = Writer(llm, {**cfg["script"], "show": cfg["show"]["title"].split(":")[0]}, source.name, report, pdf, pages, folder)
     plan = writer.plan()
-    total = len(plan["episodes"])
     say_as = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
-    done = entry.setdefault("episodes", {})
-    # Every report is a season, numbered in the order the seasons begin.
-    entry.setdefault("season", 1 + max((r.get("season", 0) for r in state["reports"].values()), default=0))
-    # Every script has to pass its checks before any episode goes out, so a series is never left half published.
-    scripts = [writer.episode(plan, n) for n in range(1, total + 1)]
-    for n, (ep, script) in enumerate(zip(plan["episodes"], scripts), 1):
-        if str(n) in done:
-            continue
-        name = f"{plan['short_title']} {n}/{total}: {ep['title']}"
-        wav, out = WORK / f"{key}-{n}.wav", WORK / f"{key}-{n}.mp3"
-        chapters = audio.narrate(script, cfg["voice"], say_as, wav, llm, closing=CLOSING.format(source=source.name))
-        seconds = audio.mp3(wav, out, name, cfg["show"]["title"])
-        wav.unlink()
-        if releases is None:
-            continue
-        used = sorted({p for t in turns_of(script) for p in t["pages"]})
-        address = releases.upload(key, report.title, f"Adapted from {report.url}\n\n{publish.NOTICE.format(source=source.name)}", out)
-        done[str(n)] = {"title": name, "guid": f"{key}/{n}", "published": publish.now().isoformat(), "link": report.url, "audio": address,
-                        "bytes": out.stat().st_size, "seconds": seconds, "season": entry["season"], "number": n, "chapters": chapters,
-                        "notes": publish.notes(source.name, entry["report"], script["summary"], chapters, used)}
-        save(STATE, state)
-        out.unlink()
-        shutil.rmtree(WORK / "parts", ignore_errors=True)
-    if releases:
-        out_at = publish.now()
-        for n, e in done.items():          # a minute apart, so that apps keep them in order
-            e["published"] = (out_at - timedelta(minutes=total - int(n))).isoformat()
-        entry.update(status="published", published=date.today().isoformat())
-        entry.pop("error", None)
-        entry.pop("waiting", None)
-        pdf.unlink(missing_ok=True)
-        summary(f"Published **{report.title}** in {total} episodes.")
+    script = writer.episode(plan)          # nothing is recorded before the whole script has passed its checks
+    name = f"{plan['short_title']}: {plan['title']}"
+    wav, out = WORK / f"{key}.wav", WORK / f"{key}.mp3"
+    chapters = audio.narrate(script, cfg["voice"], say_as, wav, llm, closing=CLOSING.format(source=source.name))
+    seconds = audio.mp3(wav, out, name, cfg["show"]["title"])
+    wav.unlink()
+    if releases is None:
+        return True
+    used = sorted({p for t in turns_of(script) for p in t["pages"]})
+    address = releases.upload(key, report.title, f"Adapted from {report.url}\n\n{publish.NOTICE.format(source=source.name)}", out)
+    number = 1 + sum(1 for r in state["reports"].values() if r.get("published") and r is not entry)
+    entry["episodes"] = {"1": {"title": name, "guid": key, "published": publish.now().isoformat(), "link": report.url, "audio": address,
+                               "bytes": out.stat().st_size, "seconds": seconds, "number": number, "chapters": chapters,
+                               "notes": publish.notes(source.name, entry["report"], script["summary"], chapters, used)}}
+    entry.update(status="published", published=date.today().isoformat())
+    entry.pop("error", None)
+    entry.pop("waiting", None)
+    save(STATE, state)
+    out.unlink()
+    shutil.rmtree(WORK / "parts", ignore_errors=True)
+    pdf.unlink(missing_ok=True)
+    summary(f"Published **{report.title}**, {round(seconds / 60)} minutes.")
     return True
 
 
@@ -229,10 +218,13 @@ def look_after(state, cfg, llm, blocked):
     slow = next(((k, r) for k, r in state["reports"].items() if r["status"] == "queued" and r.get("waiting") and "report" in r), None)
     if slow:
         key, r = slow
-        scripts = sum('"checked": true' in p.read_text(encoding="utf-8") for p in (LIBRARY / key).glob("episode-?.json"))
+        folder = LIBRARY / key
+        done = "The script is finished, and %d recordings of about three minutes each are made" % len(list((WORK / "parts").glob("*.flac"))) \
+            if (folder / "script.json").exists() else "%d parts of the script have passed their checks" % sum(
+                '"checked": true' in p.read_text(encoding="utf-8") for p in folder.glob("part-?.json"))
         alerts.raised(state, "slow", f"Still being made: {r['report']['title']}", "This is a wait, not a breakdown, and there is nothing to do. The show uses only the best free models, and they allow a few "
-                      f"requests a day.\n\nSo far {scripts} scripts have passed their checks and {len(r.get('episodes', {}))} episodes are recorded. The last run stopped because {r['waiting']}. "
-                      "All episodes come out together when the last one is ready. If something is really stuck, a second issue says so after ten days without an episode.", days=4)
+                      f"requests a day.\n\n{done}. The last run stopped because {r['waiting']}. "
+                      "If something is really stuck, a second issue says so after ten days without an episode.", days=4)
     else:
         alerts.solved(state, "slow")
     if llm.stand_ins:

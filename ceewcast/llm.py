@@ -153,6 +153,7 @@ class Gemini:
                     self.gone[model] = "no longer free"
                     break
                 if r.status_code == 429:
+                    print("   ", "; ".join(sorted(set(re.findall(r'"quota(?:Id|Value)":\s*"([^"]*)', r.text)))) or r.text[:200].replace("\n", " "), flush=True)
                     m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
                     if re.search("PerDay|per day", r.text) or (m and int(m.group(1)) > 600):
                         self.spent.add(model)
