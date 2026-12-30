@@ -1,0 +1,40 @@
+# The passage by Google's Live models, which have their own free limit. Never calls the show's two voice models. Runs only on the voice-options branch.
+name: Google Live voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/google/**", ".github/workflows/voice-options-google.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: voice-options-google
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install -q websockets==15.0.1
+      - env:
+          GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
+        run: mkdir -p out; python -u voice-options/google/live.py 2>&1 | tee out/live.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: live, path: out }
+  save:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with: { name: live, path: got }
+      - run: |
+          mkdir -p voice-options/results; cp got/* voice-options/results/; rm -r got
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-options/results; git commit -qm "Sample: Google Live"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 5)); done; exit 1
