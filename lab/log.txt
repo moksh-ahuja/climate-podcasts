@@ -11,3 +11,4 @@ old version: 2 issues
   gemini-helium: 200 after 118 s
   gemini-4-hydrogen: 200 after 190 s
   gemini-helium: 200 after 85 s
+  gemini-4-hydrogen: 200 after 97 s

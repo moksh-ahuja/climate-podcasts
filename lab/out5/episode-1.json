@@ -6,7 +6,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Two small solar plants sit in the same state, built under the exact same government farm-solar scheme. One in Damoh runs at less than half the pace of one in Sehore, and loses nearly a fifth of its actual income just cutting out during the day.",
+     "text": "Two small solar plants sit in the same state, built under the same government farm-solar scheme. One in Damoh runs at less than half the pace of one in Sehore, and could lose nearly a fifth of its income cutting out during the day.",
      "style": "",
      "pages": [
       12,
@@ -202,7 +202,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "By the manufacturer specs, the brands used there—Havells, Polycab, and Sungrow—all trip at 0.8 p.u.",
+     "text": "The report notes that 0.8 p.u. cut-off is consistent across the inverter makers in the study.",
      "style": "",
      "pages": [
       19
@@ -220,11 +220,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Solar does offset some of the drop, actually. But on rural feeders during winter irrigation, farmers run heavy water pumps in daytime shifts. When a substation sits way out at the tail end of a long radial line—some up to 100 km from the source substation—that pumping load drags voltage down faster than a small solar plant can prop it up.",
+     "text": "Solar likely offsets some of the drop, actually. But on rural feeders during winter irrigation, farmers run heavy water pumps in daytime shifts. When a substation sits way out at the tail end of a long feeder—some up to 100 km from the source substation—that pumping load drags voltage down faster than a small solar plant can prop it up.",
      "style": "",
      "pages": [
-      14,
-      22,
       23,
       40,
       43
@@ -240,12 +238,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That goes into the third bucket: internal plant tripping—an inverter fault, a failed part, or maintenance—attributed to the plant owner. Now, a boundary meter only captures electrical symptoms, not physical causes. It can't tell whether a feeder tripped because a tree fell on an 11 kV wire or an upstream line failed, and it won't spot a chewed cable inside the fence. Even so, this is the part I like best. <short pause> Nobody had to wait for a huge smart-grid rollout. The billing data was already sitting in discom computers, just never read for performance.",
+     "text": "That goes into the third bucket: internal plant tripping—an inverter fault, a failed part, or maintenance—attributed to the plant owner. Now, a boundary meter only captures electrical symptoms, not physical causes. It can't tell whether a feeder tripped because a tree fell on an 11 kV wire or an upstream line failed, and it won't spot a chewed cable inside the fence. Even so, this is the part I like best. <short pause> Nobody had to wait for a smart-grid rollout. The billing data was already sitting in discom computers, just not routinely checked for performance.",
      "style": "warm, appreciative",
      "pages": [
-      10,
-      18,
-      19
+      6,
+      13,
+      19,
+      40
      ]
     }
    ]
@@ -346,14 +345,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays reliable, and regular preventive maintenance, rodent protection, and close coordination with discom staff keep its own faults low—so both sides hold up well compared with Damoh. Running the model there shows eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a 0.25 percentage point CUF lift. It's leaving almost nothing on the table.",
+     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays reliable, and its own faults stay low in the meter data—so both sides hold up well compared with Damoh. Running the model there shows eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a 0.25 percentage point CUF lift. It's leaving almost nothing on the table.",
      "style": "",
      "pages": [
+      31,
       33,
       34,
-      35,
-      39,
-      41
+      35
      ]
     },
     {
@@ -428,11 +426,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Yes. Madhya Pradesh's Component A contracts allow the discom 50 hours of grid unavailability across a full contract year—about 4.2 hours a month—before the utility owes compensation. In the diagnostic tool, grid availability counts solar hours inside inverter trip limits, meaning both dead-line feeder cuts and undervoltage below 0.8 p.u. register as unusable grid hours.",
+     "text": "Yes. Madhya Pradesh's Component A contracts allow the discom 50 hours of grid unavailability across a full contract year—about 4.2 hours a month—before the utility owes compensation. And the report notes that severe undervoltage below 0.8 p.u. makes even technically available grid hours unusable for generation.",
      "style": "",
      "pages": [
-      12,
-      19,
       34
      ]
     },
@@ -466,7 +462,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows across Rewa's 12-month record is 43.2 unavailable hours in July as well—meaning single months on their own are nearly hitting a 50-hour annual cap. The contract remedy already exists. The report wants it tracked, and applied consistently.",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. Across Rewa's nine months of data, the meter shows 43.2 unavailable hours in July too—so single months alone are nearly hitting a 50-hour annual cap. The contract remedy already exists. The report wants it tracked, and applied consistently.",
      "style": "cautious, factual",
      "pages": [
       34,
