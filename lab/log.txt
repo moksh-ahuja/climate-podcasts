@@ -8,3 +8,4 @@ PDF downloaded
   gemini-3.8-flash: 503 after 4 s
   gemini-3.5-flash: 200 after 149 s
 old version: 2 issues
+  gemini-helium: 200 after 118 s
