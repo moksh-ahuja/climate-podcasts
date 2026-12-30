@@ -1,0 +1,21 @@
+# Third tries, tuned towards the live episode's delivery. Runs only on the voice-options branch and uses no secrets.
+name: Third tries
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/third/**", ".github/workflows/voice-options-third.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [moss3, drama3b]
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: |
+        pip install -q numpy soundfile huggingface_hub praat-parselmouth
+        bash voice-options/expressive/setup.sh breeze_tts,fish_drama3,moss_ttsd || exit 1
+      run: python -u voice-options/third/tune.py ${{ matrix.name }}
