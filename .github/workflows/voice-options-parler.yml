@@ -1,0 +1,20 @@
+# Indic Parler-TTS on its own. The token only downloads it. Runs only on the voice-options branch.
+name: Indic Parler-TTS sample
+on:
+  push:
+    branches: [voice-options]
+    paths: [".github/workflows/voice-options-parler.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: parler
+      setup: |
+        pip install -q git+https://github.com/huggingface/parler-tts.git numpy huggingface_hub
+        pip install -q -U "protobuf>=5.29.3"
+        python -c "from huggingface_hub import snapshot_download as d; d('ai4bharat/indic-parler-tts', ignore_patterns=['*.bin'])" || exit 1
+      run: python -u voice-options/gated/parler.py
+    secrets:
+      token: ${{ secrets.HF_PODCAST_TOKEN }}
