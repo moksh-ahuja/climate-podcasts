@@ -3,3 +3,21 @@ episode 1 gemini-3.8-flash-tts
   gemini-transcribe-1: 200 after 3 s
   157 s voiced, 98% heard as written
 episode 2 gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 200 after 35 s
+  gemini-transcribe-1: 200 after 2 s
+  202 s voiced, 97% heard as written
+episode 3 gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 429 after 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/climate-podcasts/climate-podcasts/lab/run.py", line 26, in <module>
+    sound = audio._part(llm, model, voice["listener"], parts[0], voice, say, Path("/tmp/parts"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/audio.py", line 96, in _part
+    sound = llm.send([model], request, _sound, stand_in=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 109, in send
+    return self._round(models, body, read)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/climate-podcasts/climate-podcasts/ceewcast/llm.py", line 184, in _round
+    raise QuotaExhausted
+ceewcast.llm.QuotaExhausted
