@@ -24,15 +24,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That is what remote dashboards make you think, until someone walks through the gate. This December 2026 report from the Council on Energy, Environment and Water—working with Madhya Pradesh's renewable agency and power management company—pairs quarter-hour substation meter data across 10 farm-solar plants with field visits to 4 plants and substations. Their core finding is blunt: remote meters only catch output dropping to zero, not the physical, financial, and contracting failures behind the fence.",
+     "text": "That's what remote alerts make you think, until someone walks through the gate. This December 2026 report from the Council on Energy, Environment and Water—with Madhya Pradesh's renewable agency and power management company—pairs quarter-hour meter data across 10 farm-solar plants with field visits to 4 plants and substations. The meters separate plant faults from grid faults, while the visits uncover the physical and financial gaps behind the fence that numbers alone miss.",
      "style": "",
      "pages": [
-      3,
-      5,
+      1,
       8,
       9,
-      10,
-      17
+      10
      ]
     },
     {
@@ -47,16 +45,15 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Only up to a point. These are availability-based tariff—or ABT—meters at the substation, logging active power, reactive power, voltage, and frequency every 15 minutes. If grid voltage hits zero, the village line is down. If voltage looks normal and export hits zero, the plant tripped inside. That still won't show why. |mm-hm| Across seasonal rounds, researchers visited 4 plants built under PM-KUSUM, the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan farm-solar scheme: Mandsaur in the West, Sehore in Central, and Damoh and Panna in the East, visiting a nearby site when bad weather blocked Mandsaur. Inside Damoh and Panna, they found rat-chewed cables, clogged inverter fans, moisture, and substandard insulators. On the feeders outside, illegal tapping, loose jumpers, and monsoon branches caused short circuits.",
+     "text": "They can, up to a point. These availability-based tariff—or ABT—meters log power, voltage, and frequency every 15 minutes. Zero voltage means the feeder is down; very low grid voltage means the inverter tripped on undervoltage; and normal voltage with zero export points inside the plant. Still, meters don't show what broke. |mm-hm| Across seasonal visits to 4 plants under PM-KUSUM, the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan farm-solar scheme—Sehore, Damoh, Panna, and a nearby proxy when bad weather blocked Mandsaur—researchers saw rat-chewed cables, clogged inverter fans, and moisture issues. They also found substandard gear at Damoh and Panna, including weak insulators on Panna's connecting line, while illegal tapping, loose jumpers, and monsoon branches faulted feeders outside.",
      "style": "",
      "pages": [
-      8,
       10,
-      12,
-      17,
+      18,
       19,
       39,
-      40
+      40,
+      41
      ]
     },
     {
@@ -90,16 +87,15 @@
     },
     {
      "speaker": "NAINA",
-     "text": "You'd think so, if anyone were checking those curves against the contract. Today there is no routine process to catch performance gaps early, and handover checks don't test real output—while the authors don't explain how Damoh passed sign-off short of its contract. Against that smaller built rating, Damoh's average annual capacity utilisation factor—its CUF, actual power generated versus full-time rated output—was 9.7%, the study's lowest. Modelling away every trip recovers 19.8% of actual income, or INR 4.96 lakh per MW, yet Damoh still lags because of its missing panels.",
+     "text": "Nobody was checking those curves against the contract. Today there's no routine process to catch performance gaps early, handover checks don't test real output, and the authors don't explain how Damoh passed sign-off short of its contract. Against that smaller built rating, Damoh's annual capacity utilisation factor—its CUF, actual power generated versus full-time rated output—was 9.7%, the study's lowest. Modelling away every trip recovers 19.8% of actual income, or INR 4.96 lakh per MW, yet Damoh still lags because of slightly undersized panels and substandard gear.",
      "style": "",
      "pages": [
       12,
       13,
-      17,
-      18,
       33,
       34,
-      36
+      36,
+      40
      ]
     },
     {
@@ -175,7 +171,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The inverter still caps alternating-current export at the contracted limit, widening the midday plateau rather than spiking past it. |right| Still, scheme guidelines don't set an explicit cap on DC oversizing, and plants face penalties if they breach contracted limits in ways that disturb the grid.",
+     "text": "The inverter still caps alternating-current export at the contracted limit, widening the midday plateau rather than spiking past it. |right| Still, scheme guidelines don't set an explicit cap on DC oversizing, and breaching contracted limits in ways that disturb the grid may draw penalties.",
      "style": "",
      "pages": [
       36,
@@ -193,12 +189,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Only 2 out of 4 visited sites do periodic preventive maintenance, and it shows in how reliably their hardware runs. At Sehore, a robotic unit cleans module rows weekly dry and fortnightly with water, stopping dust from baking onto the glass. At Mandsaur, technicians seal ground holes, set rodenticides, check transformer oil, tighten cable terminations, and clean inverter fans every fortnight after sunset. <breath> Where sites skip those night-time routines, dust and rodents turn into recurring midday trips.",
+     "text": "Only 2 out of 4 visited sites do periodic preventive maintenance, and it shows in how reliably their hardware runs. At Sehore, a robotic unit cleans panels weekly dry and fortnightly with water. Near Mandsaur, technicians seal ground holes, lay rodenticides, and clean inverter fans and inspect gear every two weeks after sunset, while better-run sites also check transformer oil and tighten connections. <breath> Where sites skip upkeep, blocked fans, moisture, and rodents turn into inverter faults and unplanned trips.",
      "style": "appreciative, dry",
      "pages": [
       39,
-      41,
-      43
+      41
      ]
     },
     {
@@ -213,10 +208,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The report can't separate those cleanly. Sehore's 23.7% annual CUF reflects stronger grid connectivity alongside oversizing and robotic cleaning—the authors don't isolate each share. Still, seeing Harda and Barwani perform strongly on ordinary village feeders shows design and upkeep carry real weight.",
+     "text": "The report can't separate those cleanly. Sehore's 23.7% annual CUF reflects stronger grid connectivity alongside oversizing and robotic cleaning—the authors don't isolate each share. Harda and Barwani also perform well on 11 kV feeders with that same oversizing, though neither was visited so we don't have upkeep details for them. Equally, all three sit in Central and West utilities, where grid availability mostly stays above 95% and annual tripping is far lower than in the East, so a steadier local grid explains a big part of the gap.",
      "style": "",
      "pages": [
       17,
+      29,
+      34,
       36,
       39
      ]
@@ -255,12 +252,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Steep enough to squeeze a small site's budget. Owners who leave transformers on overnight reported monthly reactive-power bills of INR 20,000 to 25,000—versus INR 4,000 to 5,000 for owners who switch them off after dark. When utility payments also run late, operators run short of cash, and maintenance crews, spare fuses, and cable repairs get cut first.",
+     "text": "Steep enough to squeeze a small site's budget. One plant owner reported monthly reactive-power bills of INR 20,000 to 25,000, compared with INR 4,000 to 5,000 for others who switch transformers off overnight. When utility payments also run late, it squeezes cash flow and leaves operators with less money to spend on maintenance.",
      "style": "",
      "pages": [
-      13,
       40,
-      41,
       43
      ]
     },
@@ -355,10 +350,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Milestone-linked payments do just that. And once the builders clear out, the problem continues because nobody trains the people left running the hardware. Field visits showed plant operators and utility junior engineers alike often lack training on inverter settings, transformer care, and fault behaviour. Even mounting differs: most visited plants keep fixed panels year-round, while Mandsaur adjusts tilt seasonally—though adjustable frames add hardware cost and labour, and some owners worried shifting panels causes micro-cracks.",
+     "text": "Milestone-linked payments do just that. And once the builders leave, a wide technical-awareness gap persists on site. Field visits found plant operators, utility field staff, and builders alike often lack structured training on inverter operation, protection settings, and how plants interact with the grid. Even basic mounting varies: most visited plants use fixed panels year-round, while Mandsaur adjusts tilt seasonally—though some owners worried shifting panels causes micro-cracks.",
      "style": "",
      "pages": [
-      13,
       39,
       41,
       43,
@@ -377,15 +371,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "And a typical restart at the visited plants takes just 2 to 3 minutes. <laugh> Yet without joint training or clear fault labels—separating low grid voltage, feeder cuts, and internal trips—both sides spend hours arguing over blame instead of clearing monsoon branches ahead of storms. The report can't measure outage minutes saved by training alone, only that regular upkeep and closer coordination track fewer trips.",
+     "text": "A typical restart at the visited sites takes just 2 to 3 minutes. <laugh> Yet without clear fault labels—separating low grid voltage, feeder cuts, and internal trips—and close coordination with utility staff, recovery slows down and proactive fixes like pre-monsoon branch clearing get overlooked. The report can't measure outage minutes saved by training alone, only that regular upkeep and closer coordination track fewer trips.",
      "style": "",
      "pages": [
       13,
       39,
       41,
-      42,
-      43,
-      44
+      42
      ]
     }
    ]
@@ -405,7 +397,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "And the scale-up is already moving fast. India has about 25.3 GW of agricultural solar installed today—split between 15.3 GW under PM-KUSUM and roughly 10 GW under state farm-solar schemes, separate from India's rooftop solar fleet. That is already a huge fleet sitting on rural distribution wires, and states are preparing for an even bigger wave right behind it.",
+     "text": "And the scale-up is already moving fast. India has about 25.3 GW of agricultural solar installed today—15.3 GW across all three components of PM-KUSUM, plus roughly 10 GW under state farm-solar schemes, separate from rooftop solar. As grid-connected plants scale up, states are preparing for an even bigger wave right behind it.",
      "style": "",
      "pages": [
       8,
@@ -458,7 +450,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The authors warn against dumping that bill on rural consumers or broke utilities. They want New Delhi and states to pool central schemes and cheap credit—like a USD 460 million Asian Development Bank loan for farm solar—though the report calls for a cost-benefit study rather than calculating Madhya Pradesh's exact feeder upgrade bill.",
+     "text": "The authors warn against leaving upgrade costs on utilities alone instead of planning them up front. They point to pooling central schemes and cheap credit—like a USD 460 million Asian Development Bank loan—and call for a cost-benefit study rather than estimating Madhya Pradesh's exact feeder upgrade bill.",
      "style": "",
      "pages": [
       6,
@@ -498,12 +490,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Kabir, and that takes us back to Damoh. At the start, a 1 MW plant losing 31.1% of its sunny December hours and scraping along at a 9.7% annual CUF looked like a strange blip on a meter chart. Once you open the gate, you see why: an incomplete build waved through capacity-only checks, substandard equipment and chewed cables left to trip, and nearly a fifth of its actual income lost to tripping alone. <short pause> Counting megawatts installed is the easy part; reliable daytime power for farmers only happens if someone keeps checking after switch-on.",
+     "text": "Kabir, and that takes us back to Damoh. At the start, a 1 MW plant losing 31.1% of its sunny December hours and scraping along at a 9.7% annual CUF looked like a strange blip on a meter chart. Once you open the gate, you see why: an incomplete build, substandard gear, and nearly a fifth of its actual income lost to tripping alone. <short pause> Counting megawatts installed is the easy part; reliable daytime power for farmers only happens if someone keeps checking after switch-on.",
      "style": "slower, serious",
      "pages": [
       12,
       13,
-      17,
+      30,
+      31,
+      33,
       34,
       36,
       40,
