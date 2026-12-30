@@ -318,11 +318,12 @@ FIRST = {
 - The opening and the answer belong to the first segment. After the opening, nothing is teased. If you catch either of them saying that something is surprising, or worse, or about to get interesting, cut it and just say the thing.
 - Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
 - The episode has a short introduction. Once the opening has landed, in one of Naina's first turns after it, she names the show and says in one or two sentences what this episode is about, \
-growing out of what was just said. For example: "And that's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
+answering a real question that Kabir has just asked, in his own words, out of what they were saying. She never asks it herself. \
+For example, Kabir: "So if it isn't ..., why is ...?" Naina: "That's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
 Someone hearing it should not notice a formula, and the reply must follow from it. It is a signpost, not another hook: it says plainly what the listener will understand by the end. \
 Say the show's name there, spelled {show}, and nowhere else.""",
-    "review": "One line early on names the show, {show}, and says what the episode is about. Every episode has it, and it has to grow out of what they are saying. Object if it is missing, long, sounds inserted or like an advertisement, or if the next line does not follow from it.",
-    "polish": "- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain, and make it follow from the line before and lead into the one after. It is the one announcement in the script."}
+    "review": "One line early on names the show, {show}, and says what the episode is about. Every episode has it, and it has to grow out of what they are saying. Object if it is missing, long, does not answer a question Kabir has just asked, answers one Naina asks herself, sounds inserted or like an advertisement, or if the next line does not follow from it.",
+    "polish": "- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain, as her answer to a question Kabir has just asked, never one she asks herself, and make it lead into the one after. It is the one announcement in the script."}
 LATER = {
     "opening": "how the conversation gets here from the last thing said in the part before. No new hook, no scene that starts from nothing: one of them picks up what was just understood and it leads to this part's question.",
     "answer": "what this part establishes, in one or two plain sentences, said as soon as the question is on the table.",

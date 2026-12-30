@@ -274,8 +274,14 @@ def test_every_episode_says_early_what_it_is_about():
     assert not introduced(s, "Above Normal")            # the weather is not the show
     introduce(s, "Above Normal", "Why do hot nights matter?")
     introduce(s, "Above Normal", "Why do hot nights matter?")
-    assert turns[2]["text"] == "Very hot. And that's what we'll talk about in this episode of Above Normal. Why do hot nights matter?"
-    assert [t["text"].count("Above Normal") for t in turns] == [0, 0, 1, 0]
+    assert [(t["speaker"], t["text"]) for t in turns[2:]] == [("NAINA", "Very hot."), ("KABIR", "Why do hot nights matter?"),
+                                                              ("NAINA", "That's exactly what we'll talk about in this episode of Above Normal."), ("KABIR", "I see.")]
+    assert "introduces the episode" not in caught(s, "Above Normal")
+
+
+def test_nobody_answers_their_own_question_to_introduce_the_episode():
+    turns = [{"speaker": "KABIR", "text": "The weather?"}, {"speaker": "NAINA", "text": "Not that. What is? That's what we'll talk about in this episode of Above Normal."}]
+    assert "- [2] Naina asks the question" in caught({"segments": [{"turns": turns}]}, "Above Normal")
 
 
 def two_parts(tmp_path, repeats, *more):
@@ -286,18 +292,18 @@ def two_parts(tmp_path, repeats, *more):
 
 
 def test_nothing_is_said_twice_in_an_episode(tmp_path):
-    twice = [{"turn": 2, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
-    cut = {"turns": [{"turn": 2, "text": "NAINA: And they work.", "pages": []}, {"turn": 9, "text": "Stray.", "pages": []}]}
+    twice = [{"turn": 4, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
+    cut = {"turns": [{"turn": 4, "text": "NAINA: And they work.", "pages": []}, {"turn": 9, "text": "Stray.", "pages": []}]}
     llm, w = two_parts(tmp_path, [twice], cut, OK)
     s = w.episode(w.plan())
-    assert [t["text"] for t in turns_of(s)][1] == "And they work." and s["summary"] == "In short."
-    assert "- 79 million: turns 1, 2" in llm.whole
+    assert [t["text"] for t in turns_of(s)][3] == "And they work." and s["summary"] == "In short."
+    assert "- 79 million: turns 1, 4" in llm.whole
     assert sorted(p.name for p in tmp_path.iterdir()) == ["plan.json", "script.json"]
     assert w.episode(w.plan()) == s and not llm.answers          # finished, so asking again costs nothing
 
 
 def test_an_episode_that_keeps_repeating_itself_is_not_published(tmp_path):
-    twice = [{"turn": 2, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
+    twice = [{"turn": 4, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "serious"}]
     llm, w = two_parts(tmp_path, [twice, twice], {"turns": []})
     with pytest.raises(NeedsReview, match="repeats"):
         w.episode(w.plan())

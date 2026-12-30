@@ -68,7 +68,7 @@ def tidy(script):
 LABEL = re.compile(rf"^\s*(?:\[?\d+\]?\s*)?(?:{'|'.join(P.HOSTS)})\s*:\s*", re.I)      # a name in front of a line would be read aloud
 
 
-def caught(script):
+def caught(script, show=""):
     """Lines that break the show's rules in ways code can see."""
     out = []
     short = 0
@@ -89,6 +89,9 @@ def caught(script):
             out.append(f"- [{i - 5}] to [{i}] and maybe beyond are crumbs. Merge them into one or two proper turns")
         if t["speaker"] == P.HOSTS[1] and P.FEEDER.match(spoken):
             out.append(f"- [{i}] is an empty question")
+    for i, t in enumerate(turns_of(script)[:8], 1):
+        if show and show in t["text"] and "?" in t["text"].split(show)[0]:
+            out.append(f"- [{i}] {t['speaker'].title()} asks the question that introduces the episode and answers it too. The other host should ask it")
     return "\n".join(out) or "(none)"
 
 
@@ -103,7 +106,10 @@ def introduce(script, show, question):
         return
     turns = turns_of(script)
     turn = next((t for t in turns[1:8] if t["speaker"] == P.HOSTS[0]), turns[0])
-    turn["text"] = f"{turn['text'].rstrip()} And that's what we'll talk about in this episode of {show}. {question.strip()}"
+    segment = next(s["turns"] for s in script["segments"] if any(t is turn for t in s["turns"]))
+    at = next(i for i, t in enumerate(segment) if t is turn) + 1
+    segment[at:at] = [{**turn, "speaker": P.HOSTS[1], "text": question.strip(), "pages": []},
+                      {**turn, "text": f"That's exactly what we'll talk about in this episode of {show}.", "pages": []}]
 
 
 WAIT = re.compile(r"^((?:<[^>]*>\s*|\{[^}]*\}\s*)*)(?:wait|hold on|hang on)(?:,? (?:wait|stop|hold on|hang on|a (?:minute|second|sec)))?\s*[,.\u2014\u2013-]+\s*", re.I)
@@ -229,7 +235,7 @@ class Writer:
             review = self._kept(f"part-{n}.review.json", lambda: self._ask("checker_models", P.REVIEW.format(
                 naming=kind["review"].format(show=self.show), previous=previous or "(nothing, this is the start)", notes=notes, script=numbered(script)), P.REVIEW_SCHEMA, report=False))
             brief = "\n".join([f"- turns {x['turns']}: {x['problem']} Instead: {x['instead']}" for x in review["problems"]] + [f"- keep: {k}" for k in review["keep"]])
-            rules = caught(script) + ("" if n > 1 or introduced(script, self.show) else f"\n- Naina never says early on what this episode of {self.show} is about. Add it after the opening")
+            rules = caught(script, self.show) + ("" if n > 1 or introduced(script, self.show) else f"\n- Naina never says early on what this episode of {self.show} is about. Add it after the opening")
             polished = self._ask("writer_models", P.POLISH.format(n=n, total=len(parts), previous=previous or "(nothing, this is the start)", keep=kind["polish"].format(show=self.show), review=brief,
                                  treatment=json.dumps(treatment, indent=1, ensure_ascii=False), metrics=metrics, caught=rules, low=low, high=high, example=P.EXAMPLE,
                                  script=numbered(script)), P.SCRIPT_SCHEMA, temperature=1.0)
