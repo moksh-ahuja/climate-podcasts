@@ -1,0 +1,17 @@
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+/home/runner/work/climate-podcasts/climate-podcasts
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  64%|██████▎   | 7/11 [00:00<00:00, 65.86it/s]Fetching 11 files:  91%|█████████ | 10/11 [00:20<00:00, 65.86it/s]Fetching 11 files: 100%|██████████| 11/11 [00:33<00:00,  3.78s/it]Fetching 11 files: 100%|██████████| 11/11 [00:33<00:00,  3.06s/it]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.04s/it]Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.05s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.09it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.09it/s]
+Loading weights:   0%|          | 0/350 [00:00<?, ?it/s]Loading weights:  30%|███       | 105/350 [00:00<00:00, 1048.45it/s]Loading weights:  60%|██████    | 210/350 [00:00<00:00, 947.68it/s] Loading weights: 100%|██████████| 350/350 [00:00<00:00, 1451.19it/s]
+loaded torch.float32
+  first 2 s of speech made
+turn 0 Tanushree (named): 18.5 s of speech in 317 s, 17.1 s per second
+  first 2 s of speech made
+turn 1 Akshat (named): 17.9 s of speech in 306 s, 17.1 s per second
+  first 2 s of speech made
+  first 2 s of speech made
+turn 2 Tanushree (named): 31.3 s of speech in 530 s, 16.9 s per second
+  first 2 s of speech made
+turn 3 Akshat (named): 13.9 s of speech in 233 s, 16.8 s per second
