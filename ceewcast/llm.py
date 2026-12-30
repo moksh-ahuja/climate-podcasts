@@ -80,7 +80,8 @@ class Gemini:
     @staticmethod
     def _ok(r):
         if r.status_code in (401, 403) or "API_KEY_INVALID" in r.text or "API key expired" in r.text:
-            raise KeyRefused(f"Gemini refused the key. Check the CLIMATE_PODCASTS secret. ({r.text[:200]})")
+            said = re.search(r'"message":\s*"([^"]*)', r.text)
+            raise KeyRefused(f"Gemini refused the key: {said[1] if said else r.status_code}")
         if not r.ok:
             raise LLMError(f"Gemini returned {r.status_code}: {r.text[:500]}")
 
