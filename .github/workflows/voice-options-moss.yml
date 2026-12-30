@@ -1,0 +1,22 @@
+# MOSS-TTSD again, with swap space: the first run was shut down, most likely for lack of memory. Uses no secrets.
+name: MOSS-TTSD sample
+on:
+  push:
+    branches: [voice-options]
+    paths: [".github/workflows/voice-options-moss.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: moss
+      setup: |
+        sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 > /dev/null && sudo swapon /swap2; free -g; df -h / | tail -1
+        pip install -q numpy soundfile huggingface_hub
+        bash voice-options/dialogue/setup.sh || exit 1
+        (while sleep 30; do free -m | awk 'NR>1{printf "%s used %s free %s; ", $1, $3, $4} END{print ""}'; done) &
+        WATCH=$!
+      run: |
+        python -u voice-options/dialogue/talk.py moss || true
+        kill $WATCH
