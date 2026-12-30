@@ -259,7 +259,7 @@ def main():
         publish.write_site(Path("docs"), cfg["show"], site, published(state))
         return 0
     if args.command == "verify":
-        return publish.verify(publish.from_environment()[1], published(state))
+        return publish.verify(publish.from_environment()[1], published(state), cfg["show"]["title"])
     source = SOURCES[cfg["source"]]()
     llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=4)
     releases = None if args.no_publish else publish.from_environment()[0]
