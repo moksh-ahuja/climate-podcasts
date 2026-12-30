@@ -45,15 +45,15 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They can, up to a point. These availability-based tariff—or ABT—meters log power, voltage, and frequency every 15 minutes. Zero voltage means the feeder is down; very low grid voltage means the inverter tripped on undervoltage; and normal voltage with zero export points inside the plant. Still, meters don't show what broke. |mm-hm| Across seasonal visits to 4 plants under PM-KUSUM, the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan farm-solar scheme—Sehore, Damoh, Panna, and a nearby proxy when bad weather blocked Mandsaur—researchers saw rat-chewed cables, clogged inverter fans, and moisture issues. They also found substandard gear at Damoh and Panna, including weak insulators on Panna's connecting line, while illegal tapping, loose jumpers, and monsoon branches faulted feeders outside.",
+     "text": "They can, up to a point. These availability-based tariff—or ABT—meters log power, voltage, and frequency every 15 minutes. Zero voltage means the feeder is down; a severe voltage drop means an undervoltage trip; and zero export with usable grid voltage points inside the plant. Still, meters don't show what broke. |mm-hm| Across seasonal visits to 4 plants under PM-KUSUM, the Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyaan farm-solar scheme—Sehore, Damoh, Panna, and a nearby proxy when bad weather blocked Mandsaur—researchers saw rat-chewed cables, clogged inverter fans, and moisture issues. They also found substandard gear at Damoh and Panna, including weak insulators on Panna's connecting line, while illegal tapping, loose jumpers, and monsoon branches faulted feeders outside.",
      "style": "",
      "pages": [
       10,
+      12,
       18,
       19,
       39,
-      40,
-      41
+      40
      ]
     },
     {
@@ -109,11 +109,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They don't know every physical fault at the other 6 plants, and they're upfront about that. What the visits prove is that remote meter dashboards alone can't police what happens inside the yard.",
+     "text": "They don't know every physical fault at the other 7 metered plants, and they're upfront about that. What the visits prove is that remote meter dashboards alone can't police what happens inside the yard.",
      "style": "",
      "pages": [
-      10,
-      12,
       39
      ]
     }
@@ -134,11 +132,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Sehore is the top performer in the entire sample. A big difference sits right at the substation gate: Sehore connects straight onto a higher-voltage 33 kV line, whereas the other plants in the dataset—including Harda and Barwani in the wider sample—plug into 11 kV village feeders.",
+     "text": "Sehore is the top performer in the entire sample. A big difference sits right at the substation gate: Sehore connects at a higher 33 kV level, whereas the other 9 plants—including Harda and Barwani—tie into the 11 kV mains at their substations.",
      "style": "",
      "pages": [
       17,
-      39
+      20
      ]
     },
     {
@@ -313,12 +311,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They signed off on paperwork, not performance. Today there is no standardised pre-commissioning quality check—acceptance verifies capacity on site rather than testing certified gear, protection settings, or actual energy output. How Damoh passed sign-off short of its 2 MW sanctioned capacity isn't spelled out, though that capacity-only mindset is part of it. Engineering, procurement, and construction contractors—EPC firms—often hand over a site without a developer's long-term stake, and several contracts set no minimum CUF floor. So the report recommends pre-commissioning testing backed by performance bonds and milestone-linked payments.",
+     "text": "They signed off on paperwork, not performance. Today there is no standardised pre-commissioning quality check—acceptance verifies capacity on site rather than testing certified gear, protection settings, or actual energy output. How Damoh passed sign-off short of its 2 MW sanctioned capacity isn't spelled out, though that capacity-only mindset is part of it. Engineering, procurement, and construction contractors—EPC firms—may not carry the same awareness as developers, and a few contracts specify no minimum CUF floor. So the report recommends pre-commissioning testing backed by performance bonds and milestone-linked payments.",
      "style": "",
      "pages": [
-      13,
-      36,
-      41,
       42,
       43,
       44
@@ -350,12 +345,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Milestone-linked payments do just that. And once the builders leave, a wide technical-awareness gap persists on site. Field visits found plant operators, utility field staff, and builders alike often lack structured training on inverter operation, protection settings, and how plants interact with the grid. Even basic mounting varies: most visited plants use fixed panels year-round, while Mandsaur adjusts tilt seasonally—though some owners worried shifting panels causes micro-cracks.",
+     "text": "Milestone-linked payments do just that. And once the builders leave, a wide technical-awareness gap persists on site. Field visits found plant operators, utility field staff, and builders alike often lack structured training on inverter operation, protection settings, and how plants interact with the grid. Even basic mounting varies: most visited plants use fixed panels year-round, while one adjusts tilt seasonally—though some owners worried shifting panels causes micro-cracks.",
      "style": "",
      "pages": [
       39,
       41,
-      43,
       44
      ]
     },
@@ -432,7 +426,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "It turns into a regulatory fight mid-boom, like Brazil's. Net-metering rules let distributed solar surge to 8.4 GW by January 2022—nearly two-thirds of Brazil's grid-connected solar then—triggering utility revenue losses and forcing a legal overhaul. The mechanics aren't identical: Brazil's crunch came from rooftop owners exporting without paying grid charges, while Madhya Pradesh's farm-solar crunch is unbudgeted physical feeder upgrades. Still, the warning holds: unpriced grid costs catch up fast.",
+     "text": "It turns into a regulatory fight mid-boom, like Brazil's. Net-metering rules let distributed solar surge to 8.4 GW by January 2022—nearly two-thirds of Brazil's grid-connected solar then—triggering utility revenue losses and forcing a legal overhaul. The mechanics aren't identical: Brazil's crunch came from distributed solar plant owners exporting without paying grid charges, while Madhya Pradesh faces unbudgeted feeder upgrades. Still, the warning holds: unpriced grid costs catch up fast.",
      "style": "",
      "pages": [
       8,
@@ -490,18 +484,15 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Kabir, and that takes us back to Damoh. At the start, a 1 MW plant losing 31.1% of its sunny December hours and scraping along at a 9.7% annual CUF looked like a strange blip on a meter chart. Once you open the gate, you see why: an incomplete build, substandard gear, and nearly a fifth of its actual income lost to tripping alone. <short pause> Counting megawatts installed is the easy part; reliable daytime power for farmers only happens if someone keeps checking after switch-on.",
+     "text": "Kabir, and that takes us back to Damoh. At the start, a 1 MW plant losing 31.1% of sunny December hours to internal faults and scraping along at a 9.7% annual CUF looked like a blip on a meter chart. Once you open the gate, you see why: an incomplete build, substandard gear, and nearly a fifth of its actual income lost to tripping alone. <short pause> Counting megawatts installed is the easy part; reliable daytime power for farmers only happens if someone keeps checking after switch-on.",
      "style": "slower, serious",
      "pages": [
-      12,
-      13,
+      17,
       30,
       31,
       33,
       34,
-      36,
-      40,
-      41
+      36
      ]
     }
    ]

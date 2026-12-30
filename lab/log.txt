@@ -22,3 +22,4 @@ episode 2 2071 words in 43 turns, 48 words a turn on average (aim for 32 to 50),
   gemini-helium: 200 after 87 s
   gemini-4-hydrogen: 200 after 82 s
   gemini-helium: 200 after 183 s
+  gemini-4-hydrogen: 200 after 106 s
