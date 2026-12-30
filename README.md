@@ -1,8 +1,8 @@
-# Green Flag
+# Above Normal
 
-**A pipeline that turns India's climate research into podcasts, on its own and for free.**
+**India's climate research, in depth. A pipeline that turns long reports into podcasts, on its own and for free.**
 
-![Green Flag cover](cover.jpg)
+![Above Normal cover](cover.jpg)
 
 **Listen:** [start with this episode](https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india-1.mp3), on why ten solar plants built under one scheme earn so differently (18 minutes) · [all episodes](https://moksh-ahuja.github.io/climate-podcasts/) · [RSS feed](https://moksh-ahuja.github.io/climate-podcasts/feed.xml)
 
@@ -10,7 +10,7 @@
 
 Think tanks publish careful, detailed work on energy, water and climate as long PDFs, and most people who would care about it never get through them. Summaries are easy to make, but they drop what makes the work worth reading: the numbers, the technical terms and the reasoning between them.
 
-Green Flag watches for new reports from the [Council on Energy, Environment and Water](https://www.ceew.in) (CEEW) and turns each one into a short series. Two hosts argue it through at length: Naina, who has read the report, and Kabir, who has not. The figures stay in. No one has to press a button, and nothing in it costs money.
+Above Normal watches for new reports from the [Council on Energy, Environment and Water](https://www.ceew.in) (CEEW) and turns each one into a short series. It is named after the phrase in every Indian weather forecast. Two hosts argue it through at length: Naina, who has read the report, and Kabir, who has not. The figures stay in. No one has to press a button, and nothing in it costs money.
 
 ## How it works
 

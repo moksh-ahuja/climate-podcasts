@@ -18,7 +18,7 @@ NOTICE = "Independent, AI-generated adaptation. The figures and findings are the
 LICENCE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 
 # Podcast apps keep the old picture if its address stays the same: when cover.jpg changes, change this name too.
-COVER = "cover-2.jpg"
+COVER = "cover-3.jpg"
 
 
 def licence_allows_adaptation(pages):
@@ -124,7 +124,7 @@ def write_site(folder: Path, show, site, episodes):
     """Everything GitHub Pages serves."""
     folder.mkdir(exist_ok=True)
     (folder / "feed.xml").write_text(feed(show, site, episodes), encoding="utf-8")
-    for name in ("cover.jpg", COVER):
+    for name in ("cover.jpg", "cover-2.jpg", COVER):      # apps may still ask for an older name
         shutil.copy("cover.jpg", folder / name)
     rows = "".join(f"<li><a href={quoteattr(e['audio'])}>{escape(e['title'])}</a></li>" for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True))
     (folder / "index.html").write_text(f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>{escape(show['title'])}</title>"
