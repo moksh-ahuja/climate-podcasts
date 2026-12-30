@@ -1,0 +1,11 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+built in 202 s
+cmu_us_ksp_arctic
+cmu_us_slp_arctic
+samuel.wav
+cat: cmu_us_slp_arctic/COPYING: No such file or directory
+cat: cmu_us_ksp_arctic/COPYING: No such file or directory
+head: cannot open 'cmu_us_slp_arctic/README' for reading: No such file or directory
+head: cannot open 'cmu_us_ksp_arctic/README' for reading: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vibe15: 74.5 s of speech in 448 s, 6.0 s per second
