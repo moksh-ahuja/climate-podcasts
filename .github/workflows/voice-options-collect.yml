@@ -1,0 +1,23 @@
+# Saves samples from a run whose other jobs are still going. Runs only on the voice-options branch.
+name: Collect finished samples
+on:
+  push:
+    branches: [voice-options]
+    paths: [".github/workflows/voice-options-collect.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with: { pattern: "out-*", path: got, run-id: 52800307968, github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v5
+        with: { name: refs, path: "voice-options/results/refs", run-id: 52800307968, github-token: "${{ github.token }}" }
+      - run: |
+          for d in got/*/; do [ "$(ls "$d"*.wav 2>/dev/null)" ] && cp "$d"* voice-options/results/; done; rm -r got
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-options/results; git diff --cached --quiet && exit 0; git commit -qm "Collected samples"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 5)); done; exit 1
