@@ -1,0 +1,47 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           2          14
+Swap:             18           0          18
+/dev/root       145G   76G   69G  53% /
+built in 311 s
+cmu_us_ksp_arctic
+cmu_us_slp_arctic
+samuel.wav
+cat: cmu_us_slp_arctic/COPYING: No such file or directory
+cat: cmu_us_ksp_arctic/COPYING: No such file or directory
+head: cannot open 'cmu_us_slp_arctic/README' for reading: No such file or directory
+head: cannot open 'cmu_us_ksp_arctic/README' for reading: No such file or directory
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Mem: used 2259 free 1924; Swap: used 0 free 19455; 
+Mem: used 13314 free 163; Swap: used 988 free 18467; 
+Mem: used 12547 free 212; Swap: used 3261 free 16194; 
+Mem: used 11827 free 212; Swap: used 5509 free 13946; 
+Mem: used 11826 free 185; Swap: used 6668 free 12787; 
+Mem: used 12769 free 293; Swap: used 7436 free 12019; 
+Mem: used 14184 free 180; Swap: used 7439 free 12016; 
+Mem: used 15545 free 196; Swap: used 7440 free 12015; 
+Mem: used 15624 free 264; Swap: used 8686 free 10769; 
+Mem: used 15652 free 247; Swap: used 7567 free 11888; 
+Mem: used 15769 free 162; Swap: used 8800 free 10655; 
+Mem: used 15677 free 261; Swap: used 9447 free 10008; 
+Mem: used 15707 free 230; Swap: used 9446 free 10009; 
+Mem: used 15726 free 211; Swap: used 9446 free 10009; 
+Mem: used 15745 free 193; Swap: used 9446 free 10009; 
+Mem: used 15757 free 181; Swap: used 9446 free 10009; 
+Mem: used 15646 free 279; Swap: used 9554 free 9900; 
+Mem: used 15660 free 262; Swap: used 9554 free 9901; 
+Mem: used 15669 free 253; Swap: used 9554 free 9901; 
+Mem: used 15682 free 240; Swap: used 9554 free 9901; 
+Mem: used 15690 free 232; Swap: used 9554 free 9901; 
+Mem: used 15694 free 228; Swap: used 9554 free 9901; 
+Mem: used 15700 free 222; Swap: used 9554 free 9901; 
+Mem: used 15702 free 220; Swap: used 9554 free 9901; 
+Mem: used 15704 free 218; Swap: used 9554 free 9901; 
+Mem: used 15706 free 215; Swap: used 9554 free 9901; 
+Mem: used 15708 free 213; Swap: used 9554 free 9901; 
+Mem: used 15775 free 145; Swap: used 9825 free 9630; 
+Mem: used 15857 free 171; Swap: used 9841 free 9614; 
+Mem: used 15831 free 196; Swap: used 9874 free 9581; 
+Mem: used 15844 free 184; Swap: used 9853 free 9602; 
+Mem: used 15867 free 161; Swap: used 9966 free 9489; 
+moss: 81.6 s of speech in 945 s, 11.6 s per second
