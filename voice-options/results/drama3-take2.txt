@@ -1,0 +1,6 @@
+Model name:                              AMD EPYC 9V74 80-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           4          14
+Swap:             14           0          14
+/dev/root       145G   50G   95G  35% /
+drama3-take2: 82.0 s of speech in 971 s, 11.8 s per second
