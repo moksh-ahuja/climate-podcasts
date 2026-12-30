@@ -1,9 +1,11 @@
 name: Podcast
 on:
   push:                       # a changed setting only republishes the feed
-    branches: [main]
+    branches: [lab]
     paths: ["config.yaml", "ceewcast/**", ".github/workflows/podcast.yml"]
-  # The daily schedule is added once the first episode is approved.
+  schedule:
+    # Google's free models are often overloaded, so there are six chances a day. Each run carries on where the last one stopped.
+    - cron: "23 1,5,9,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       report:
@@ -13,12 +15,14 @@ permissions:
   contents: write             # save progress, and store the audio as releases
   pages: write                # publish the feed
   id-token: write
+  issues: write               # tell the owner when something needs them
+  actions: write              # keep the schedule from being paused
 concurrency:
   group: podcast
 jobs:
   podcast:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
@@ -32,20 +36,29 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v5        # parts voiced before a daily allowance ran out, for the next run
+        if: github.event_name != 'push'
+        with:
+          path: work
+          key: voiced-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: voiced-
       - name: Make podcasts
         if: github.event_name != 'push'
+        timeout-minutes: 280         # less than the job, so that progress is always saved
         run: |
           if [ -n "$REPORT" ]; then python -m ceewcast make "$REPORT"; else python -m ceewcast run; fi
-      # The steps below also run after a problem, so finished episodes always go out.
+      # The steps below also run after a problem, so finished reports always go out.
       - name: Save progress
         if: always()
         run: |
-          git config user.name "podcast-bot"
-          git config user.email "podcast-bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in state.json library; do if [ -e "$f" ]; then git add "$f"; fi; done
-          git diff --cached --quiet || (git commit -qm "Progress $(date -u +%F)" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet && exit 0
+          git commit -qm "Progress $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 20)); done
+          exit 1
       - name: Build the feed
         if: always()
         run: python -m ceewcast site
@@ -56,3 +69,27 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: pages
         if: always()
+      - name: Check the public feed
+        if: always() && steps.pages.outcome == 'success'
+        run: python -m ceewcast verify
+      # GitHub pauses schedules after 60 days without activity. Every run saves its date, and this makes sure.
+      - name: Keep the schedule on
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/podcast.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Tell the owner if a step failed
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ failure() }}
+          TITLE: The podcast workflow did not finish
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ "$FAILED" = true ] && [ -z "$open" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "A step failed in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Another issue here may say why.
+
+          The next run tries again within four hours, and this closes by itself if that works. If it is still open tomorrow, open the run, click the step with the red cross, and give its log to someone who can read it, or to an AI assistant. @$GITHUB_REPOSITORY_OWNER"
+          elif [ "$FAILED" != true ] && [ -n "$open" ]; then
+            gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "A later run went through. Nothing to do."
+          fi

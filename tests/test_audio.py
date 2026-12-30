@@ -11,13 +11,19 @@ SCRIPT = {"segments": [{"heading": h, "turns": [{"speaker": "NAINA", "text": f"{
                                                 {"speaker": "KABIR", "text": "Because the feeder failed", "style": ""}]} for h in ("A", "B")]}
 
 
+@pytest.fixture(autouse=True)
+def any_pace(monkeypatch):
+    monkeypatch.setattr(audio, "PACE", (0, 99))
+
+
 class FakeVoices:
     """Speaks one second for each request. says maps a model to what the listener hears."""
 
     def __init__(self, says="solar plants tripping again at nine percent because the feeder failed", quota=99):
+        self.gone, self.stand_ins = {}, set()
         self.spent, self.says, self.quota, self.asked = set(), says, quota, []
 
-    def send(self, models, body, read):
+    def send(self, models, body, read, stand_in=True):
         if models == ["ear"]:
             return read([{"text": self.says}])
         self.asked.append((models[0], body))

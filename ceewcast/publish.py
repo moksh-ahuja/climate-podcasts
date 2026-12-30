@@ -5,6 +5,8 @@ import html
 import os
 import re
 import shutil
+import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -124,6 +126,28 @@ def write_site(folder: Path, show, site, episodes):
     (folder / "index.html").write_text(f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>{escape(show['title'])}</title>"
         f"<body style='font:18px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem'><h1>{escape(show['title'])}</h1><p>{escape(show['description'])}</p>"
         f"<p>Feed for podcast apps: <a href=feed.xml>{escape(site)}/feed.xml</a></p><ul>{rows}</ul></html>", encoding="utf-8")
+
+
+def verify(site, episodes, tries=10, http=requests, sleep=time.sleep):
+    """After publishing: is the public feed up to date, and can its newest audio be downloaded? Returns 1 if not."""
+    want = {e["guid"] for e in episodes}
+    for left in reversed(range(tries)):
+        try:
+            r = http.get(f"{site}/feed.xml", params={"check": int(time.time())}, timeout=60)
+            r.raise_for_status()
+            have = {g.text for g in ET.fromstring(r.content).iter("guid")}
+            broken = [e["audio"] for e in sorted(episodes, key=lambda e: e["published"])[-8:]
+                      if int(http.head(e["audio"], allow_redirects=True, timeout=60).headers.get("Content-Length", 0)) != e["bytes"]]
+            if have == want and not broken:
+                print(f"The public feed is fine: {len(have)} episodes")
+                return 0
+            problem = f"feed has {len(have)} of {len(want)} episodes, audio not reachable: {broken}"
+        except (requests.RequestException, ET.ParseError) as e:
+            problem = f"{type(e).__name__}: {e}"
+        print(problem, flush=True)
+        if left:
+            sleep(30)
+    return 1
 
 
 def now():

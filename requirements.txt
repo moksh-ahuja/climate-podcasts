@@ -1,7 +1,9 @@
-beautifulsoup4>=4.12
-numpy
-pillow
-pypdfium2>=4.30
-pyyaml
-requests>=2.32
-soundfile
+# Fixed versions, so that a new release of one of them cannot stop the show.
+beautifulsoup4==4.15.0
+imageio-ffmpeg==0.8.2
+numpy==2.5.5
+pillow==13.0.0
+pypdfium2==5.16.0
+PyYAML==6.0.5
+requests==2.34.2
+soundfile==0.14.0

@@ -5,6 +5,7 @@ on:
     paths: ["lab/probe.py"]
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: probe
   cancel-in-progress: true
@@ -14,12 +15,13 @@ jobs:
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.CLIMATE_PODCASTS }}
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -q requests pyyaml pypdfium2 beautifulsoup4 numpy imageio-ffmpeg soundfile
+      - run: pip install -q -r requirements.txt pytest
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
