@@ -217,6 +217,8 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
     app.update_queue(state, {"new": "u", "a": "u"})
     assert app.next_up(state, {"backlog": False}) == ["new", "c", "a"]
     assert app.next_up(state, {"backlog": True}) == ["new", "c", "a", "b"]
+    app.add_wanted(state, ["https://x/publications/a", "https://x/publications/c"], S)      # rearranged later
+    assert state["reports"]["a"]["order"] < state["reports"]["c"]["order"]
 
 
 def test_names_in_front_of_a_repaired_line_are_not_read_aloud():

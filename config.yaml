@@ -5,7 +5,12 @@ source: ceew
 types: [report, issue brief, policy brief]
 # Older reports to make, one address per line, in the order you want them. For example:
 #   - https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india
-wanted: []
+wanted:
+  - https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india
+  - https://www.ceew.in/publications/mapping-climate-risks-and-impacts-of-extreme-heatwave-disaster-in-indian-districts
+  - https://www.ceew.in/publications/diversifying-india-institutional-food-procurement
+  - https://www.ceew.in/publications/nature-based-solutions-economic-value-himalayas
+  - https://www.ceew.in/publications/india-power-demand-planning-rajasthan
 # Every other older publication, newest first. Set the year to stop at, or null for everything.
 backlog: false
 backlog_since_year: 2024

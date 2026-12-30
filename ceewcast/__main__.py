@@ -52,7 +52,9 @@ def add_wanted(state, urls, source):
             summary(f"`{url}` under `wanted` is not the address of a publication page.")
             continue
         r = state["reports"].setdefault(key, {"url": url, "status": "queued", "queue": "wanted", "seen": date.today().isoformat(), "order": i})
-        if r["queue"] == "backlog":
+        if r["queue"] == "wanted":
+            r["order"] = i               # the list can be rearranged at any time
+        elif r["queue"] == "backlog":
             r.update(queue="wanted", order=i)
             if r["status"] == "skipped" and "too old" in r.get("reason", ""):
                 r["status"] = "queued"
@@ -147,6 +149,8 @@ def run(cfg, state, source, llm, releases, only=None):
         entry = state["reports"][key]
         try:
             made += make(key, entry, source, cfg, llm, releases, state)
+            if entry["status"] == "skipped" and entry["queue"] == "wanted":
+                summary(f"Left out `{key}`, asked for under `wanted`: {entry['reason']}")
         except QuotaExhausted:
             summary("The free allowances are used up for today. The next run carries on from here.")
             break
