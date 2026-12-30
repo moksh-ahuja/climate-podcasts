@@ -1,0 +1,17 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+/home/runner/work/climate-podcasts/climate-podcasts
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  18%|█▊        | 2/11 [00:00<00:00, 19.68it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:00<00:00, 12.16it/s]Fetching 11 files:  91%|█████████ | 10/11 [00:20<00:00, 12.16it/s]Fetching 11 files: 100%|██████████| 11/11 [00:30<00:00,  3.88s/it]Fetching 11 files: 100%|██████████| 11/11 [00:30<00:00,  2.80s/it]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:00<00:00, 19.55it/s]Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.20s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]
+Loading weights:   0%|          | 0/350 [00:00<?, ?it/s]Loading weights: 100%|██████████| 350/350 [00:00<00:00, 7853.79it/s]
+loaded torch.bfloat16
+  first 2 s of speech made
+turn 0 Nivedita (named): 19.5 s of speech in 229 s, 11.7 s per second
+  first 2 s of speech made
+turn 1 Abhay (named): 20.6 s of speech in 228 s, 11.0 s per second
+  first 2 s of speech made
+  first 2 s of speech made
+turn 2 Nivedita (named): 33.1 s of speech in 371 s, 11.2 s per second
+  first 2 s of speech made
+turn 3 Abhay (named): 14.6 s of speech in 159 s, 10.9 s per second
