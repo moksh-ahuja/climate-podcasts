@@ -7,7 +7,7 @@ import os
 import shutil
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
@@ -44,20 +44,19 @@ def update_queue(state, found):
     return [] if first else fresh
 
 
-def add_wanted(state, urls, source):
-    """Older reports asked for by name in config.yaml. They wait their turn behind new ones."""
-    for i, url in enumerate(urls or []):
+def add_named(state, cfg, source):
+    """Older reports asked for by name in config.yaml: `first` goes ahead of new ones, `wanted` behind them."""
+    named = [(q, i, url) for q in ("wanted", "first") for i, url in enumerate(cfg.get(q) or [])]
+    for queue, i, url in named:
         key = source.key(url)
         if not key:
-            summary(f"`{url}` under `wanted` is not the address of a publication page.")
+            summary(f"`{url}` under `{queue}` is not the address of a publication page.")
             continue
-        r = state["reports"].setdefault(key, {"url": url, "status": "queued", "queue": "wanted", "seen": date.today().isoformat(), "order": i})
-        if r["queue"] == "wanted":
-            r["order"] = i               # the list can be rearranged at any time
-        elif r["queue"] == "backlog":
-            r.update(queue="wanted", order=i)
-            if r["status"] == "skipped" and "too old" in r.get("reason", ""):
-                r["status"] = "queued"
+        r = state["reports"].setdefault(key, {"url": url, "status": "queued", "queue": queue, "seen": date.today().isoformat()})
+        if r["status"] == "skipped" and "too old" in r.get("reason", ""):
+            r["status"] = "queued"
+        if queue == "first" or r["queue"] != "new":
+            r.update(queue=queue, order=i)               # the lists can be rearranged at any time
 
 
 def next_up(state, cfg):
@@ -69,13 +68,14 @@ def next_up(state, cfg):
         return r["status"] == "queued" and r.get("tried") != date.today().isoformat()
 
     waiting = [(k, r) for k, r in state["reports"].items() if ready(r)]
-    # New reports first, then the ones asked for by name, then the backlog. Part-finished ones lead their group.
-    waiting.sort(key=lambda kr: (["new", "wanted", "backlog"].index(kr[1]["queue"]), "report" not in kr[1], kr[1]["order"]))
+    # Part-finished ones lead their group.
+    waiting.sort(key=lambda kr: (["first", "new", "wanted", "backlog"].index(kr[1]["queue"]), "report" not in kr[1], kr[1]["order"]))
     return [k for k, _ in waiting]
 
 
 def published(state):
-    return [e for r in state["reports"].values() for e in r.get("episodes", {}).values()]
+    """The episodes in the feed. A report's episodes all come out together, once the last one is ready."""
+    return [e for r in state["reports"].values() if r.get("published") for e in r.get("episodes", {}).values()]
 
 
 def make(key, entry, source, cfg, llm, releases, state):
@@ -128,6 +128,9 @@ def make(key, entry, source, cfg, llm, releases, state):
         out.unlink()
         shutil.rmtree(WORK / "parts", ignore_errors=True)
     if releases:
+        out_at = publish.now()
+        for n, e in done.items():          # a minute apart, so that apps keep them in order
+            e["published"] = (out_at - timedelta(minutes=total - int(n))).isoformat()
         entry.update(status="published", published=date.today().isoformat())
         entry.pop("error", None)
         summary(f"Published **{report.title}** in {total} episodes.")
@@ -140,7 +143,7 @@ def run(cfg, state, source, llm, releases, only=None):
     state["last_run"] = publish.now().isoformat()     # also gives GitHub a daily commit, so it keeps the schedule on
     if only is None:
         fresh = update_queue(state, source.discover())
-        add_wanted(state, cfg.get("wanted"), source)
+        add_named(state, cfg, source)
         save(STATE, state)
         summary(f"{len(fresh)} new on {source.name}'s site. {len(next_up(state, cfg))} waiting.")
     for key in only or next_up(state, cfg):
@@ -149,8 +152,8 @@ def run(cfg, state, source, llm, releases, only=None):
         entry = state["reports"][key]
         try:
             made += make(key, entry, source, cfg, llm, releases, state)
-            if entry["status"] == "skipped" and entry["queue"] == "wanted":
-                summary(f"Left out `{key}`, asked for under `wanted`: {entry['reason']}")
+            if entry["status"] == "skipped" and entry["queue"] in ("first", "wanted"):
+                summary(f"Left out `{key}`, asked for by name: {entry['reason']}")
         except QuotaExhausted:
             summary("The free allowances are used up for today. The next run carries on from here.")
             break
@@ -201,7 +204,7 @@ def main():
             ap.error("make needs the address of a publication page")
         entry = state["reports"].setdefault(key, {"url": args.report, "queue": "wanted", "seen": date.today().isoformat(), "order": -1})
         # "wanted", so that later runs finish it if this one is cut short
-        entry.update(status="queued", attempts=0, queue="new" if entry["queue"] == "new" else "wanted")
+        entry.update(status="queued", attempts=0, queue=entry["queue"] if entry["queue"] in ("first", "new") else "wanted")
         only = [key]
     return 1 if run(cfg, state, source, llm, releases, only) else 0
 

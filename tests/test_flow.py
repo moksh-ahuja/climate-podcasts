@@ -212,13 +212,20 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
         key = staticmethod(lambda url: url.rsplit("/", 1)[-1] if "/publications/" in url else None)
     state = {"reports": {}}
     app.update_queue(state, {"a": "u", "b": "u", "c": "u"})
-    app.add_wanted(state, ["https://x/publications/c", "https://x/publications/a", "nonsense"], S)
+    app.add_named(state, {"wanted": ["https://x/publications/c", "https://x/publications/a", "nonsense"]}, S)
     assert app.next_up(state, {"backlog": False}) == ["c", "a"]
     app.update_queue(state, {"new": "u", "a": "u"})
     assert app.next_up(state, {"backlog": False}) == ["new", "c", "a"]
     assert app.next_up(state, {"backlog": True}) == ["new", "c", "a", "b"]
-    app.add_wanted(state, ["https://x/publications/a", "https://x/publications/c"], S)      # rearranged later
-    assert state["reports"]["a"]["order"] < state["reports"]["c"]["order"]
+    app.add_named(state, {"wanted": ["https://x/publications/a", "https://x/publications/c"], "first": ["https://x/publications/b"]}, S)      # rearranged later
+    assert app.next_up(state, {"backlog": False}) == ["b", "new", "a", "c"]
+
+
+def test_a_report_stays_out_of_the_feed_until_every_episode_is_ready():
+    state = {"reports": {"k": {"status": "queued", "episodes": {"1": {"title": "T"}}}}}
+    assert app.published(state) == []
+    state["reports"]["k"].update(status="published", published="2026-12-30")
+    assert len(app.published(state)) == 1
 
 
 def test_names_in_front_of_a_repaired_line_are_not_read_aloud():
@@ -242,3 +249,11 @@ def test_a_loosely_put_point_does_not_sink_an_episode_but_a_false_one_does(tmp_p
     w = writer(FakeLLM(plan(1), script("There are 79 million meters."), issue("minor"), fix, issue("serious")), tmp_path / "b")
     with pytest.raises(NeedsReview):
         w.episode(w.plan(), 1)
+
+
+def test_only_a_few_turns_may_open_with_wait():
+    from ceewcast.writer import calm
+    texts = ["Wait\u2014how steady is it?", "Waiting is dear.", "Hold on. why?", "<sigh> Wait, stop\u2014a link?", "Hang on a second, no."]
+    s = {"segments": [{"turns": [{"text": x} for x in texts]}]}
+    calm(s)
+    assert [t["text"] for t in s["segments"][0]["turns"]] == ["Wait\u2014how steady is it?", "Waiting is dear.", "Why?", "<sigh> A link?", "No."]

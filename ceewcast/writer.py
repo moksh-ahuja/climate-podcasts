@@ -92,6 +92,21 @@ def caught(script):
     return "\n".join(out) or "(none)"
 
 
+WAIT = re.compile(r"^((?:<[^>]*>\s*|\{[^}]*\}\s*)*)(?:wait|hold on|hang on)(?:,? (?:wait|stop|hold on|hang on|a (?:minute|second|sec)))?\s*[,.\u2014\u2013-]+\s*", re.I)
+
+
+def calm(script):
+    """The writers open far too many turns with "Wait" or "Hold on". One in every ten turns or so may stay."""
+    last = -10
+    for i, t in enumerate(turns_of(script)):
+        if m := WAIT.match(t["text"]):
+            if i - last < 10:
+                rest = t["text"][m.end():]
+                t["text"] = m[1] + rest[:1].upper() + rest[1:]
+            else:
+                last = i
+
+
 class Writer:
     def __init__(self, llm, cfg, source_name, report, pdf, pages, folder):
         self.llm, self.cfg, self.source_name, self.report = llm, cfg, source_name, report
@@ -190,6 +205,7 @@ class Writer:
         problems = []
         findings = "\n".join(f"- {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in plan["evidence"] if e["kind"] == "finding")
         for attempt in range(self.cfg["max_repairs"] + 1):
+            calm(script)
             hard, soft = self._figures(script)
             flags = "\n".join(f"- turn {i}: {m}" for i, m in hard + soft) or "(none)"
             verdict = self._ask("checker_models", P.CHECK.format(flags=flags, findings=findings, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)

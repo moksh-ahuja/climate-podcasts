@@ -7,3 +7,4 @@ Every script is reviewed against these before it is recorded. Add a line, and al
 - The people in them care about the subject, and that makes you care.
 - Keep the technical terms and the exact numbers. Do not simplify them away.
 - It must sound like people talking, never like a report being read out.
+- Kabir kept opening with "wait" and "hold on". Now and then is fine. Most of the time he should just say what he thinks.
