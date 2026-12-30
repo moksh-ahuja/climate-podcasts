@@ -1,5 +1,13 @@
 episode 2 gemini-3.8-flash-lite-tts
-  gemini-3.8-flash-lite-tts: 200 after 19 s
-  gemini-transcribe-1: 200 after 3 s
-  206 s voiced, 98% heard as written
+  part already voiced
+  gemini-3.8-flash-lite-tts: 200 after 15 s
+  gemini-transcribe-1: 200 after 2 s
+  119 s voiced, 97% heard as written
+  gemini-3.8-flash-lite-tts: 429 after 0 s
+ stopped: QuotaExhausted  2 parts kept
 episode 3 gemini-3.8-flash-lite-tts
+ stopped: QuotaExhausted  2 parts kept
+episode 1 gemini-3.8-flash-tts
+  part already voiced
+  gemini-3.8-flash-tts: 429 after 0 s
+ stopped: QuotaExhausted  3 parts kept
