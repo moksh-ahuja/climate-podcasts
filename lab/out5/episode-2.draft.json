@@ -1,0 +1,398 @@
+{
+ "summary": "Across rural Madhya Pradesh, local grid voltage breaks legal limits in opposite directions—crashing past inverter trip limits at tail-end feeders like Panna while spiking near major substation hubs like Barwani. This episode examines why wider grid stability masks local wire stress, how 0.8 per-unit inverter shutoff cliffs destroy solar generation in East discom, and how targeted substation hardware and inverter software fixes can solve voltage stress without costly grid rebuilds.",
+ "segments": [
+  {
+   "heading": "The midday tug-of-war on a rural wire",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Out in Panna, a small rural solar plant spends 76.7% of its sunny hours in September watching the power on its grid wire sag. Yet across the state in Barwani, a plant built under the exact same government scheme hits the opposite wall—power on its wire keeps pushing too high.",
+     "style": "calm, setting the scene",
+     "pages": [
+      25
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That sounds like a contradiction. If rural grid trouble comes from weak local wires, I would expect power to drag down across the region. Why would one place collapse while another spikes up?",
+     "style": "puzzled",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because local grid voltage is sharply site-specific rather than a uniform regional flaw, while wider grid frequency stays completely steady. That is the core finding of a report published in December 2026 by the Council on Energy, Environment and Water, together with Madhya Pradesh's renewable energy agency and power management company. They analyzed 10 rural solar plants connected to 11 kV lines across the state. To see how this plays out hour by hour, picture the representative 33/11 kV substation at Mandsaur. It uses a 5 MVA transformer and a 1,500 kVAR capacitor bank to feed two 8 km domestic lines, two long farm lines running 15 km and 20 km out into the fields, and a 1 MW solar plant just 0.6 km down the 11 kV mains.",
+     "style": "",
+     "pages": [
+      19,
+      20,
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So the substation takes 33 kV power from the high-voltage grid and steps it down to 11 kV for villages and farms. What are the legal limits for line pressure there?",
+     "style": "",
+     "pages": [
+      20
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Under Central Electricity Authority 2024 rules, voltage must stay within 6% above or 9% below normal—or 1.06 down to 0.91 in per-unit terms. Across all 10 plants and all months, national grid frequency holds rock steady between 49.7 and 50.3 Hz. So the big transmission backbone is doing its job. The trouble starts locally during the winter rabi cropping season. When farmers switch on heavy irrigation pumps in daytime rotational shifts, that motor load drags voltage down along those 15 km and 20 km lines. Because solar plants only export while the sun shines, their active hours line up directly with daytime pumping. At Mandsaur, undervoltage below 0.91 p.u. happens in 12.7% to 20.0% of all winter hours, but jumps to 26.0% to 42.8% during solar generation hours. Overvoltage is virtually absent, topping out at just 0.3% of solar hours in May 2025.",
+     "style": "",
+     "pages": [
+      19,
+      20,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hang on. If the solar plant is pumping electricity onto the wire at noon right next to the substation, shouldn't it push local voltage back up rather than letting it sag?",
+     "style": "",
+     "pages": [
+      22
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report notes solar output likely softens the drop slightly, because without it the sag would be even worse. But a 1 MW plant cannot overpower heavy rotational pumps pulling across 20 km of rural wire. |mm-hm| Keep in mind how these numbers are measured: automatic meters log data every 15 minutes, defining solar generation hours each month from the earliest to latest observed output, and average all three phase voltages into one per-unit number, which smooths over brief single-phase imbalances.",
+     "style": "",
+     "pages": [
+      22,
+      25,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "I find it telling that nobody has to blame the national grid here. The frequency holds tight all year, which proves the transmission backbone works fine. The fight is happening entirely on the last 20 km of rural wire.",
+     "style": "thoughtful",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is the whole point. Because daytime agricultural shifts directly overlap with sunshine, rural substations must be managed for daytime voltage stress rather than assuming a solar plant automatically fixes voltage drops on its own.",
+     "style": "",
+     "pages": [
+      22,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Two opposite walls: Panna's sag and Barwani's spike",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "So Mandsaur shows how winter farm pumping pulls midday voltage down on a typical feeder, which still does not explain why Panna collapses even in the monsoon or why Barwani breaks the upper ceiling instead. That comes down to distance from the high-voltage source and local load.",
+     "style": "",
+     "pages": [
+      25,
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Where are Panna and Barwani sitting on the network compared to Mandsaur?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Panna sits far out at the tail end of a long rural feeder in East discom. In Madhya Pradesh, some tail-end rural substations sit up to 100 km away from their 132/33 kV extra-high-voltage source. Over that distance, wire resistance eats voltage away, so any extra farm load or weak line gear pulls pressure down fast. At Panna, voltage breaks the 0.91 p.u. floor during 76.7% of solar hours in September, and stays between 55.9% and 71.8% throughout winter from December to February. By contrast, at Sehore in Central discom, which plugs directly into a 33 kV line rather than an 11 kV village feeder, undervoltage hits a maximum of just 0.1% of solar hours in December.",
+     "style": "",
+     "pages": [
+      12,
+      25,
+      26,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "<laugh> That is a massive difference—from nearly 77% down to 0.1%. What about Barwani?",
+     "style": "amused, incredulous",
+     "pages": [
+      25
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Barwani sits at the opposite extreme in West discom. Its 2 MW plant is plugged in right next to a major 132/33 kV substation where supply voltage already runs high. During the monsoon, fields are soaked, so farmers turn their pumps off and local demand vanishes. When Barwani's 2 MW solar plant pushes electricity onto a nearly empty line next to a high-voltage hub, line pressure backs up. Voltage breaks the 1.06 p.u. upper ceiling for 49.9% of sunny hours in August and 36.8% in July.",
+     "style": "",
+     "pages": [
+      25,
+      26
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Is Barwani's overvoltage knocking the plant offline the same way Panna's undervoltage does, because the grid cannot absorb the power?",
+     "style": "",
+     "pages": [
+      25,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The billing meters show both types of rule breaches worsen when plants are exporting. But high voltage is rare across the sample—concentrated heavily at Barwani and moderate at Rewa—and unlike Panna's low voltage, the meters do not log widespread overvoltage tripping. Still, it shows how absurd it is for a uniform state scheme to treat a plant 100 km out on a sagging village wire the same as one sitting beside a 132 kV hub.",
+     "style": "",
+     "pages": [
+      25,
+      26,
+      40,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "It really is absurd. If voltage problems pull in opposite directions depending on where the plant plugs in, applying one single blanket fix across the state discoms would miss what is happening on the ground entirely.",
+     "style": "serious",
+     "pages": []
+    }
+   ]
+  },
+  {
+   "heading": "Why winter dips look good in West, and fatal in East",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "We have seen Mandsaur breach the 0.91 p.u. undervoltage floor for over 40% of November solar hours, yet earlier we learned Mandsaur and Central discom plants still post high output—so how can heavy winter undervoltage coexist with high generation? The answer lies in the gap between legal rules and inverter safety limits.",
+     "style": "",
+     "pages": [
+      19,
+      22,
+      34
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Meaning a line can break the legal standard without actually stopping the plant from making power?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. India's grid rules set the undervoltage warning mark at 0.91 per-unit, or a 9% drop. But the string inverters inside these plant fences—made by manufacturers like Havells, Polycab, and Sungrow—only trip offline to protect their electronics when voltage drops below 0.8 p.u., a 20% crash. In Central and West discoms, heavy winter pumping pulls voltage below 0.91 p.u. constantly, so the meters log lots of legal violations. But because voltage stays above 0.8 p.u., the inverters ride through it and keep exporting into cool, bright winter sunshine. |right|",
+     "style": "",
+     "pages": [
+      19,
+      22,
+      32,
+      34,
+      36
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, so when the study looks at monthly data in Central and West discoms, winter undervoltage actually shows a positive statistical correlation with solar output? That sounds backwards, like bad voltage is somehow helping panels generate power.",
+     "style": "",
+     "pages": [
+      34,
+      36,
+      37
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That would be a wild mechanism! But correlation is not causation here. Spearman rank correlation is plus 0.57 in Central discom—climbing to plus 0.64 at Harda—and plus 0.28 in West, with Mandsaur at plus 0.33. Winter brings cool air and clear skies that boost panel efficiency at the exact same months daytime pumping sags the wire. As long as line pressure stays above 0.8 p.u., output rises alongside the sags.",
+     "style": "smiling",
+     "pages": [
+      34,
+      36,
+      37,
+      38
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And what happens when a site plunges past that 0.8 p.u. cliff?",
+     "style": "",
+     "pages": [
+      36,
+      37
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is Panna in East discom. Panna crosses the 0.8 p.u. boundary, logging undervoltage trips during 13.1% of solar hours in December. Once voltage falls past 0.8 p.u., the inverter cuts generation straight to zero even though the grid is live. That turns mild sags into lost energy, giving East discom a negative Spearman correlation of minus 0.23, and Panna a sharp minus 0.76.",
+     "style": "",
+     "pages": [
+      34,
+      36,
+      37,
+      38
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So tracking only whether voltage stays inside the legal 0.91 p.u. band hides which plants are actually losing power. Utilities have to track which substations cross that 0.8 p.u. trip cliff.",
+     "style": "thoughtful",
+     "pages": [
+      19,
+      36,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Idle inverters, winter-only capacitors, and broken switches",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Once we know Panna keeps plunging past 0.8 p.u. while Mandsaur stays above it, the next question is why substation equipment is not catching those drops—and why the solar plant's own inverters are not helping. The reason inverters stay passive comes down to contract rules.",
+     "style": "",
+     "pages": [
+      19,
+      27,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "How so? Inverters convert power anyway—can't they adjust line pressure while they do it?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "To hold voltage steady on a wire, you need reactive power alongside active power. Think of active power as the electricity doing work in a motor, and reactive power as the magnetic pressure keeping the voltage wave stable. Modern solar inverters can inject or absorb reactive power to smooth out sags and spikes. But existing power purchase agreements require these plants to run in unity power factor mode, maintaining a monthly average power factor between 0.96 and 0.99 during solar hours across all 10 plants. That forces inverters to export active power only, providing zero voltage support to sagging rural wires.",
+     "style": "",
+     "pages": [
+      19,
+      27,
+      40
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "If inverters are forced to stay passive, then keeping voltage stable falls entirely on the substation gear. What did the researchers find when they inspected those sites?",
+     "style": "",
+     "pages": [
+      40,
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "<sigh> When the research team visited four 33/11 kV substations, they inspected the capacitor banks—the equipment meant to boost weak voltage by injecting reactive power. Out of four substations visited, one had a non-functional capacitor bank sitting broken. And in all four substations, operators ran the capacitor banks only during the winter rabi season. That leaves tail-end sites like Panna completely unprotected against voltage sags during non-winter months like September.",
+     "style": "",
+     "pages": [
+      40,
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That is incredibly frustrating. The gear is sitting right there on the platform, yet one is broken and the rest are turned off for eight months of the year. What about feeder protection?",
+     "style": "",
+     "pages": [
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It gets worse. Operators at those substations reported broken protection switches on outgoing village feeders. When a storm drops a tree branch onto one village line, that specific feeder switch ought to trip and isolate the fault. Because the switch is broken, the fault climbs right back to the shared 11 kV bus at the substation, tripping the whole bar and shutting down the healthy solar plant alongside the broken line.",
+     "style": "",
+     "pages": [
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So weak rural voltage isn't just an unavoidable law of physics on long wires. Outdated contract rules and unmaintained substation switches are actively turning local village faults into total solar shutdowns.",
+     "style": "",
+     "pages": [
+      40,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Fixing the wire selectively, starting with inverter software",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "We have traced voltage shutdowns to tail-end distance, seasonal-only capacitor banks, passive inverters, and cascading feeder faults—so what actually fixes this without bankrupting discoms? The report's answer is to target hardware upgrades locally and unlock software already sitting inside existing inverters.",
+     "style": "",
+     "pages": [
+      14,
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Where does a discom start on hardware?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "First, repair broken capacitor banks at chronic tail-end substations like Panna, run them year-round where non-winter sags occur, and test dynamic devices called D-STATCOMs at severe pockets. Second, where village line faults keep tripping the main bus, install a dedicated solar bus bar on the 11 kV side. That separates the solar plant from surrounding feeders, so a faulty village line trips alone while the solar plant keeps exporting. Installing a solar bus bar costs about INR 1 to 2 lakh per substation, or INR 10 to 15 lakh if new switchgear is needed.",
+     "style": "",
+     "pages": [
+      14,
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Spending INR 15 lakh per substation across a whole state adds up quickly. How does a utility know where that money is actually justified?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That is why the authors insist utilities must check physical substation logbooks before spending capital. ABT billing meters record voltage and outages at the point of interconnection, but they cannot distinguish an 11 kV feeder fault from an upstream 33 kV outage. If logbooks show outages originate upstream on the 33 kV line, a dedicated 11 kV bus bar will not prevent the shutdown.",
+     "style": "",
+     "pages": [
+      39,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That is a very smart check. What about the inverter software fix you mentioned?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "I love this recommendation because it uses hardware already bolted in the field. The 250 to 350 kVA string inverters at these sites can be updated via software to enable dynamic reactive power support and voltage ride-through. That lets inverters stay online during brief voltage dips while actively steadying line pressure. Madhya Pradesh is already testing inverter reactive power support, though contracts must be updated so plant owners are compensated fairly if supplying reactive power slightly trims their active sales.",
+     "style": "enthusiastic",
+     "pages": [
+      14,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Looking at the whole picture, Panna and Barwani no longer seem like a mystery. Panna sits 100 km out at the sagging tail end where winter pumps and unmaintained seasonal gear push voltage past the 0.8 p.u. cliff. Barwani sits beside a high-voltage hub pushing power into empty monsoon lines. They are two opposite faces of local grid physics.",
+     "style": "",
+     "pages": [
+      25,
+      26,
+      40,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Exactly. And when 15-minute substation data flags a failing plant, the next question is what is actually happening inside the gate—and how do we fix the contracts and maintenance practices that caused it? That is where we pick up next time, looking behind the fence at rodent damage, incomplete builds like Damoh, and overnight billing surprises.",
+     "style": "",
+     "pages": []
+    }
+   ]
+  }
+ ]
+}
