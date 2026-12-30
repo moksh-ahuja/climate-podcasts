@@ -1,0 +1,19 @@
+# Checks whether an open model can judge delivery. Runs only on the voice-options branch and uses no secrets.
+name: Judge the samples
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/judge/**", ".github/workflows/voice-options-judge.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: judge
+      setup: |
+        pip install -q numpy soundfile huggingface_hub
+        command -v ffmpeg > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+        bash voice-options/expressive/setup.sh audio_flamingo || exit 1
+        curl -sfL -o /tmp/live.mp3 https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india-1.mp3
+      run: python -u voice-options/judge/judge.py /tmp/live.mp3 maya2-a parler qwen vibe15 voxcpm2
