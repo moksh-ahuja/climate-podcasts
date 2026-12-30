@@ -1,0 +1,9 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           4          14
+Swap:             14           0          14
+/dev/mapper/cow-root  145G   47G   99G  32% /
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+out/s2pro-ref-NAINA.wav: 10.7 s of speech in 67 s, 6.3 s per second
+out/s2pro-ref-KABIR.wav: 8.2 s of speech in 53 s, 6.5 s per second
+out/s2pro-0.wav: 69.0 s of speech in 920 s, 13.3 s per second
