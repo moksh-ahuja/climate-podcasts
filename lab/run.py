@@ -1,38 +1,29 @@
-"""Writes and voices one whole episode with the real pipeline. Files go to lab/out5."""
-import os, shutil, sys
+"""Voices the openings of the three PM-KUSUM episodes again, now that they name the show. Files go to lab/out6."""
+import json, os, sys
 from pathlib import Path
 sys.path.insert(0, ".")
+import soundfile as sf
 import yaml
 from ceewcast import audio
 from ceewcast.llm import Gemini
-from ceewcast.pdf import page_texts
-from ceewcast.prompts import CLOSING
-from ceewcast.sources import SOURCES
-from ceewcast.writer import Writer, measure
 
-VOICE = os.path.exists("lab/voice-it")      # added once the script has been read and approved
+audio.WORDS_PER_REQUEST = 640      # keeps each opening in one piece, as it was
 cfg = yaml.safe_load(open("config.yaml"))
-src = SOURCES["ceew"]()
-url = "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india"
-key = src.key(url)
-print("start", flush=True)
-rep = src.resolve(key, url)
-print("page read", flush=True)
-out = Path("lab/out5"); out.mkdir(exist_ok=True)
-pdf = Path("/tmp/r.pdf"); src.download(rep, pdf)
-print("PDF downloaded", flush=True)
-llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=12)
-w = Writer(llm, cfg["script"], "CEEW", rep, pdf, page_texts(pdf), out)
-plan = w.plan()
-script = w.episode(plan, 1)
-for n in range(2, len(plan['episodes']) + 1):
-    print('episode', n, measure(w.episode(plan, n))[1], 'spent', llm.spent, flush=True)
-print(plan["argument"], measure(script)[1], "spent", llm.spent, flush=True)
-if VOICE:
-    say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
-    wav = Path("/tmp/e.wav")
-    chapters = audio.narrate(script, cfg["voice"], say, wav, llm, closing=CLOSING.format(source="CEEW"))
-    print(chapters, audio.mp3(wav, Path("/tmp/e.mp3"), plan["episodes"][0]["title"], "Green Flag"))
-    shutil.move("/tmp/e.mp3", out / "episode-1.mp3")      # only once finished, as the log saver commits whatever it sees
-# rewrite with the report at hand
-# check again with simpler corrections, then voice
+voice, model = cfg["voice"], cfg["voice"]["models"][0]
+folder, out = Path("library/distributed-solar-performance-pm-kusum-india"), Path("lab/out6")
+out.mkdir(exist_ok=True)
+plan = json.loads((folder / "plan.json").read_text())
+say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
+llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=6)
+for n in (1, 2, 3):
+    path = out / f"opening-{n}.flac"
+    if path.exists():
+        continue
+    print("episode", n, model, flush=True)
+    seg = json.loads((folder / f"episode-{n}.json").read_text())["segments"][0]
+    parts = audio.parts_of(seg)
+    assert len(parts) == 1, len(parts)
+    sound = audio._part(llm, model, voice["listener"], parts[0], voice, say, Path("/tmp/parts"))
+    sf.write("/tmp/o.flac", sound, audio.RATE)
+    os.replace("/tmp/o.flac", path) if os.stat("/tmp").st_dev == os.stat("lab").st_dev else __import__("shutil").move("/tmp/o.flac", path)
+# go
