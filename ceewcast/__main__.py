@@ -12,10 +12,10 @@ from pathlib import Path
 
 import yaml
 
-from . import audio, publish
-from .llm import Busy, Gemini, KeyRefused, QuotaExhausted
+from . import alerts, audio, publish
+from .llm import Busy, Gemini, KeyRefused, ModelsGone, QuotaExhausted
 from .pdf import page_texts
-from .sources import SOURCES, Report
+from .sources import SOURCES, Report, SiteBlocked
 from .writer import NeedsReview, Writer, save, turns_of
 from .prompts import CLOSING
 
@@ -96,7 +96,11 @@ def make(key, entry, source, cfg, llm, releases, state):
     pdf, folder = WORK / f"{key}.pdf", LIBRARY / key
     if not pdf.exists():
         source.download(report, pdf)
-    pages = page_texts(pdf)
+    try:
+        pages = page_texts(pdf)
+    except Exception:
+        pdf.unlink()                       # damaged on the way, so fetch it again next time
+        raise
     if not publish.licence_allows_adaptation(pages):
         entry.update(status="skipped", reason="no licence for adaptations found in the PDF")
         return False
@@ -133,16 +137,26 @@ def make(key, entry, source, cfg, llm, releases, state):
             e["published"] = (out_at - timedelta(minutes=total - int(n))).isoformat()
         entry.update(status="published", published=date.today().isoformat())
         entry.pop("error", None)
+        pdf.unlink(missing_ok=True)
         summary(f"Published **{report.title}** in {total} episodes.")
     return True
 
 
 def run(cfg, state, source, llm, releases, only=None):
     """Works through the queue. Returns the number of problems worth an email."""
-    started, made, errors = time.monotonic(), 0, 0
+    started, made, errors, blocked = time.monotonic(), 0, 0, False
     state["last_run"] = publish.now().isoformat()     # also gives GitHub a daily commit, so it keeps the schedule on
     if only is None:
-        fresh = update_queue(state, source.discover())
+        try:
+            fresh = update_queue(state, source.discover())
+            alerts.solved(state, "site")
+        except Exception as e:             # reports already in the queue can still be made
+            fresh = []
+            summary(f"Could not look for new reports: {e}")
+            alerts.raised(state, "site", f"{source.name}'s site cannot be read", f"No new reports can be found: {e}\n\n"
+                          f"1. Open {source.base}/publications in your browser. If it is down for you too, wait.\n"
+                          "2. If it works for you, the site has started turning automatic readers away, or has a new design. In the first case, ask the "
+                          "publisher whether they will allow this one. In the second, `discover` in `ceewcast/sources.py` needs an update.", days=2)
         add_named(state, cfg, source)
         save(STATE, state)
         summary(f"{len(fresh)} new on {source.name}'s site. {len(next_up(state, cfg))} waiting.")
@@ -160,8 +174,20 @@ def run(cfg, state, source, llm, releases, only=None):
         except Busy as e:
             summary(f"The free models are overloaded ({e}). The next run carries on from here.")
             break
-        except KeyRefused:
-            save(STATE, state)
+        except ModelsGone as e:
+            blocked = True
+            summary(f"Google has withdrawn {e}.")
+            alerts.raised(state, "models", "Google has withdrawn the models this show uses", f"Gone: {e}. No free one was found to take their place, so nothing can be made.\n\n"
+                          "Look for current names at https://ai.google.dev/gemini-api/docs/models and put them in `config.yaml`. If none is free any more, "
+                          "the show needs another provider: `ceewcast/llm.py` and `narrate` in `ceewcast/audio.py` are the parts to change.")
+            break
+        except SiteBlocked as e:
+            summary(f"The site did not hand over `{key}` ({e}). The next run tries again.")
+            continue
+        except KeyRefused as e:
+            alerts.raised(state, "key", "The Gemini key is refused", f"{e}\n\nNothing can be made until it is replaced:\n\n"
+                          "1. Create a key at https://aistudio.google.com/apikey, in a project with billing off.\n"
+                          "2. Save it here under Settings > Secrets and variables > Actions as `CLIMATE_PODCASTS`.")
             raise
         except Exception as e:
             entry.update(attempts=entry.get("attempts", 0) + 1, tried=date.today().isoformat(), error=f"{type(e).__name__}: {e}"[:500])
@@ -173,12 +199,46 @@ def run(cfg, state, source, llm, releases, only=None):
                 break
         finally:
             save(STATE, state)
+    if only is None:
+        look_after(state, cfg, llm, blocked)
+        save(STATE, state)
     return errors if not made else 0
+
+
+def look_after(state, cfg, llm, blocked):
+    """Raises or clears the problems that only show over several runs, or that the show worked around."""
+    alerts.solved(state, "key")
+    alerts.solved(state, "crash")
+    for key, r in state["reports"].items():
+        lost = r["status"] == "failed" or (r["status"] == "skipped" and r["queue"] in ("first", "wanted"))
+        if lost:
+            alerts.raised(state, f"report {key}", f"Not made: {key}", f"{r['url']}\n\nReason: {r.get('reason') or r.get('error')}\n\n" + (
+                "It is tried again every week. To try now, open Actions > Podcast > Run workflow and paste the address above."
+                if r["status"] == "failed" else "It is left out for good. Remove it from `config.yaml`, or name another report there."))
+        else:
+            alerts.solved(state, f"report {key}")
+    if llm.stand_ins:
+        alerts.raised(state, "models", "Google has withdrawn the models this show uses", "Every model in one of the lists in `config.yaml` has gone: "
+                      + ", ".join(f"{m} ({why})" for m, why in llm.gone.items()) + f"\n\nThe show carries on with {', '.join(sorted(llm.stand_ins))}. "
+                      "Listen to the next episode. If it is good enough, put those names in `config.yaml`. The list of models is at https://ai.google.dev/gemini-api/docs/models.")
+    elif llm.asked and not blocked:
+        alerts.solved(state, "models")
+    waiting = next_up(state, cfg)
+    last = max((r.get("published", "") for r in state["reports"].values()), default="")
+    if waiting:
+        alerts.raised(state, "stuck", "No episode for ten days, although reports are waiting", f"Waiting: {', '.join(waiting[:5])}\n\n"
+                      "Open the Actions tab and the latest Podcast run. Its summary says what stopped it. The README has a table of what to do.", days=10)
+        if last > state["problems"]["stuck"]["since"]:
+            state["problems"]["stuck"]["since"] = last
+            if state["problems"]["stuck"].get("issue"):
+                alerts.solved(state, "stuck")
+    else:
+        alerts.solved(state, "stuck")
 
 
 def main():
     ap = argparse.ArgumentParser(prog="ceewcast")
-    ap.add_argument("command", choices=["run", "make", "status", "site"])
+    ap.add_argument("command", choices=["run", "make", "status", "site", "verify"])
     ap.add_argument("report", nargs="?", help="for make: a publication's address or key")
     ap.add_argument("--no-publish", action="store_true", help="leave the MP3s in work/")
     args = ap.parse_args()
@@ -194,6 +254,8 @@ def main():
         _, site = publish.from_environment()
         publish.write_site(Path("docs"), cfg["show"], site, published(state))
         return 0
+    if args.command == "verify":
+        return publish.verify(publish.from_environment()[1], published(state))
     source = SOURCES[cfg["source"]]()
     llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=4)
     releases = None if args.no_publish else publish.from_environment()[0]
@@ -206,7 +268,18 @@ def main():
         # "wanted", so that later runs finish it if this one is cut short
         entry.update(status="queued", attempts=0, queue=entry["queue"] if entry["queue"] in ("first", "new") else "wanted")
         only = [key]
-    return 1 if run(cfg, state, source, llm, releases, only) else 0
+    try:
+        return 1 if run(cfg, state, source, llm, releases, only) else 0
+    except KeyRefused as e:
+        summary(str(e))
+        return 1
+    except Exception as e:
+        alerts.raised(state, "crash", "The podcast program stopped with an error", f"`{type(e).__name__}: {e}`\n\nThe next run tries again. If this stays open "
+                      "for a few days, open the latest Podcast run under Actions and give its log to someone who can read it, or to an AI assistant.", days=1)
+        raise
+    finally:
+        alerts.report(state)
+        save(STATE, state)
 
 
 if __name__ == "__main__":

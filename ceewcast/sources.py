@@ -15,6 +15,10 @@ USER_AGENT = "report-podcast/1.0 (personal, non-commercial)"
 MONTHS = "January February March April May June July August September October November December".split()
 
 
+class SiteBlocked(Exception):
+    """The site is down or turns automatic readers away. Nothing is wrong with the report, so try again later."""
+
+
 @dataclass
 class Report:
     key: str
@@ -38,6 +42,7 @@ class Ceew:
         self.http = requests.Session()
         self.http.headers["User-Agent"] = USER_AGENT
         self._last = 0.0
+        self.sleep = time.sleep
 
     def _get(self, url, **kw):
         wait = self.crawl_delay - (time.monotonic() - self._last)
@@ -46,13 +51,17 @@ class Ceew:
         for attempt in range(3):
             try:
                 r = self.http.get(url, timeout=60, **kw)
-                if r.status_code < 500:
+                challenged = r.headers.get("cf-mitigated") or b"<title>Just a moment" in r.content[:2000]
+                if r.status_code < 500 and r.status_code not in (403, 429) and not challenged:
                     break
+                problem = "asked for proof of being human" if challenged else f"answered {r.status_code}"
             except requests.RequestException as e:
-                print(f"  {url}: {type(e).__name__}", flush=True)
-                if attempt == 2:
-                    raise
-            time.sleep(self.crawl_delay * (attempt + 1))
+                problem = type(e).__name__
+            print(f"  {url}: {problem}", flush=True)
+            if attempt == 2:
+                self._last = time.monotonic()
+                raise SiteBlocked(f"{url}: {problem}")
+            self.sleep(self.crawl_delay * 3 * (attempt + 1))
         self._last = time.monotonic()
         r.raise_for_status()
         return r
@@ -93,13 +102,18 @@ class Ceew:
         return found
 
     def resolve(self, key, url):
-        return parse_publication(key, url, self._get(url).content)
+        report = parse_publication(key, url, self._get(url).content)
+        if not report.kind:                # never take a page that cannot be read for a type that is not wanted
+            raise RuntimeError(f"the publication page has no type on it, so CEEW may have changed its design: {url}")
+        return report
 
     def download(self, report, path: Path):
         r = self._get(report.pdf_url)
         if not r.content.startswith(b"%PDF"):
             raise RuntimeError(f"Not a PDF: {report.pdf_url}")
-        path.write_bytes(r.content)
+        tmp = path.with_suffix(".part")
+        tmp.write_bytes(r.content)
+        tmp.replace(path)
 
 
 SOURCES = {"ceew": Ceew}

@@ -12,12 +12,13 @@ import imageio_ffmpeg
 import numpy as np
 import soundfile as sf
 
-from .llm import LLMError, QuotaExhausted
+from .llm import LLMError, ModelsGone, QuotaExhausted
 from .prompts import HOSTS
 from .speech import speakable
 
 RATE = 24000
 WORDS_PER_REQUEST = 520        # longer requests drift in tone; shorter ones use up the daily allowance
+PACE = (1.3, 4.5)              # words a second; outside this, something was skipped or added
 MIN_MATCH = 0.8                # share of the script's words that have to be heard, in order
 
 
@@ -92,7 +93,11 @@ def _part(llm, model, listener, turns, voice, say_as, keep):
         return sf.read(saved, dtype="float32")[0]
     best, score = None, -1.0
     for _ in range(2):
-        sound = llm.send([model], request, _sound)
+        sound = llm.send([model], request, _sound, stand_in=False)
+        words = sum(len(re.sub(r"<[^>]*>|\|[^|]*\|", " ", t["text"]).split()) for t in turns)
+        if not PACE[0] < words / (len(sound) / RATE) < PACE[1]:
+            print(f"  {len(sound) / RATE:.0f} s for {words} words cannot be right", flush=True)
+            continue
         try:
             match = heard(llm, listener, sound, turns, say_as)
         except (QuotaExhausted, LLMError) as e:
@@ -115,8 +120,13 @@ def narrate(script, voice, say_as, wav, llm, closing=""):
     if closing:
         last = {"speaker": HOSTS[0], "text": closing, "style": "relaxed, signing off"}
         segments = segments[:-1] + [{**segments[-1], "turns": segments[-1]["turns"] + [last]}]
-    for model in voice["models"]:
-        if model in llm.spent:
+    for model in voice["models"] + ["stand-in"]:
+        if model == "stand-in":            # only if every voice model named in config.yaml has gone
+            if not all(m in llm.gone for m in voice["models"]) or not (others := llm.alternatives(voices=True)):
+                break
+            model = others[0]
+            llm.stand_ins.add(model)
+        if model in llm.spent or model in llm.gone:
             continue
         chunks, chapters, length = [np.zeros(int(RATE * 0.3), dtype=np.float32)], [], 0.3
         try:
@@ -126,10 +136,12 @@ def narrate(script, voice, say_as, wav, llm, closing=""):
                     sound = _part(llm, model, voice["listener"], turns, voice, say_as, wav.parent / "parts")
                     chunks += [sound, np.zeros(int(RATE * 0.35), dtype=np.float32)]
                     length += len(sound) / RATE + 0.35
-        except QuotaExhausted:
+        except (QuotaExhausted, ModelsGone):
             continue                   # start again with the next model, so the voices do not change halfway
         sf.write(wav, np.concatenate(chunks), RATE)
         return chapters
+    if all(m in llm.gone for m in voice["models"]):
+        raise ModelsGone("every voice model, " + ", ".join(voice["models"]))
     raise QuotaExhausted
 
 
