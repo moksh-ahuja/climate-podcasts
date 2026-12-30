@@ -1,0 +1,30 @@
+# More open voices, each saved as soon as it is ready. Runs only on the voice-options branch and uses no secrets.
+name: More voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/more/**", ".github/workflows/voice-options-more.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: maya2-a
+            setup: &maya |
+              git init -q /tmp/maya && cd /tmp/maya && git fetch -q --depth 1 https://github.com/MayaResearch/maya2-native c6b376868e268551d065c4206193e96257bef4a1 && git checkout -q FETCH_HEAD && cd -
+              pip install -q triton==3.4.0 transformers==5.6.2 "tokenizers>=0.22,<0.23" numpy scipy soundfile speechbrain==1.1.2 huggingface_hub safetensors pyyaml
+            run: python -u voice-options/more/maya2.py maya2-a Nivedita Abhay
+          - name: maya2-b
+            setup: *maya
+            run: python -u voice-options/more/maya2.py maya2-b Tanushree Akshat
+          - name: svara
+            setup: pip install -q transformers snac numpy accelerate
+            run: python -u voice-options/more/svara.py
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: ${{ matrix.setup }}
+      run: ${{ matrix.run }}

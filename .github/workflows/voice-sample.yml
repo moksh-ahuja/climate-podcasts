@@ -1,0 +1,46 @@
+# Makes one sample with read-only access, then saves it to the branch in a separate job.
+name: Voice sample
+on:
+  workflow_call:
+    inputs:
+      name: { type: string, required: true }
+      setup: { type: string, required: true }
+      run: { type: string, required: true }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    permissions: { contents: read }
+    env:
+      MAYA: /tmp/maya
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Make the sample
+        run: |
+          mkdir -p out
+          { lscpu | grep 'Model name'
+            pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+            ${{ inputs.setup }}
+            ${{ inputs.run }}
+          } 2>&1 | tee "out/${{ inputs.name }}.txt"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: "sample-${{ inputs.name }}", path: out }
+  save:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with: { name: "sample-${{ inputs.name }}", path: got }
+      - run: |
+          mkdir -p voice-options/results; cp got/* voice-options/results/; rm -r got
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-options/results; git commit -qm "Sample: ${{ inputs.name }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 5)); done; exit 1
