@@ -1,0 +1,25 @@
+# Second tries with the models that voice both hosts in one take. Runs only on the voice-options branch and uses no secrets.
+name: Second tries
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/second/**", ".github/workflows/voice-options-second.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: moss-lively, seed: "3", extra: "1.5" }
+          - { name: moss-calm, seed: "3", extra: "1.1" }
+          - { name: drama3-take2, seed: "22", extra: ref }
+          - { name: drama3-own, seed: "5", extra: own }
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: |
+        pip install -q numpy soundfile huggingface_hub
+        bash voice-options/expressive/setup.sh fish_drama3,moss_ttsd || exit 1
+      run: python -u voice-options/second/again.py ${{ matrix.name }} ${{ matrix.seed }} ${{ matrix.extra }}
