@@ -82,14 +82,14 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          FAILED: ${{ failure() }}
+          STATUS: ${{ job.status }}
           TITLE: The podcast workflow did not finish
         run: |
           open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
-          if [ "$FAILED" = true ] && [ -z "$open" ]; then
+          if [ "$STATUS" = failure ] && [ -z "$open" ]; then
             gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "A step failed in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Another issue here may say why.
 
           The next run tries again within four hours, and this closes by itself if that works. If it is still open tomorrow, open the run, click the step with the red cross, and give its log to someone who can read it, or to an AI assistant. @$GITHUB_REPOSITORY_OWNER"
-          elif [ "$FAILED" != true ] && [ -n "$open" ]; then
+          elif [ "$STATUS" = success ] && [ -n "$open" ]; then
             gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "A later run went through. Nothing to do."
           fi

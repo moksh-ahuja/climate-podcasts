@@ -95,6 +95,8 @@ The schedule is the `schedule:` block in `.github/workflows/podcast.yml`. If it 
     - cron: "23 1,5,9,13,17,21 * * *"     # UTC. Six chances a day, as free models are often overloaded
 ```
 
+GitHub sometimes starts a scheduled run late or drops it. `.github/workflows/watch.yml` looks every hour and starts the show if it has missed a turn. To stop everything, disable both workflows in the Actions tab.
+
 ## Reading a run yourself
 
 Open the Actions tab and click the latest Podcast run. The summary says what happened, and the log of "Make podcasts" shows each model's answers.
