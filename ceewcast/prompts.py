@@ -244,7 +244,7 @@ explanations by Naina of 60 to 150 words each. Use all of the why. The opening a
 - Within the first two minutes, work in that this comes from a report, who published it and what they looked at.
 - Every episode has a short introduction. Once the opening has landed, in one of Naina's first turns after it, she names the show and says in one or two sentences what this episode is about, \
 growing out of what was just said. For example: "And that's exactly what we'll talk about in this episode of {show}: why ..., and what it would take to ...". \
-It is a signpost, not another hook: it says plainly what the listener will understand by the end. Find your own words each time, never those of the previous episode. \
+Someone hearing it should not notice a formula, and the reply must follow from it. It is a signpost, not another hook: it says plainly what the listener will understand by the end. Find your own words each time, never those of the previous episode. \
 Say the show's name there, spelled {show}, and nowhere else.
 - For each turn, list the PDF pages its facts are on, from the treatment. Use an empty list if it states no fact.
 - {ending}
@@ -266,7 +266,7 @@ Judge it on these, and be specific about where it fails:
 - pace: where does it drag, repeat or recap?
 - care: do these two care about the subject, for reasons you can feel in what they pursue? Or is it neutral, or excited for no reason?
 - talk: where does it sound written, scripted or like a report?
-One line early on names the show, {show}, and says what the episode is about. Every episode has it, so object only if it is missing, long, or sounds like an advertisement.
+One line early on names the show, {show}, and says what the episode is about. Every episode has it, and it has to grow out of what they are saying. Object if it is missing, long, sounds inserted or like an advertisement, or if the next line does not follow from it.
 
 SCRIPT
 {script}
@@ -295,7 +295,7 @@ And in general:
 - Check that each segment builds on the last and ends on something understood, not on a cliffhanger.
 - Wherever it sounds written, or like the report, say it the way a person would. Long turns must still sound like talk: they wander slightly, give an example, come back.
 - Break any fixed rhythm of long turn, medium reply, long turn. Somewhere they should really argue, over several quick turns. A caveat is said once.
-- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain. It is the one announcement in the script.
+- Early in the first segment, Naina says once what this episode of {show} is about. Keep that, short and plain, and make it follow from the line before and lead into the one after. It is the one announcement in the script.
 - Kabir never wraps up a section or announces the next one. No line sounds like a policy brief.
 - Cut any repeated reaction and any stock phrase.
 - The report is attached, for one purpose: when the listener asks why something happens, how it is measured or what a figure is a share of, look it up and \
