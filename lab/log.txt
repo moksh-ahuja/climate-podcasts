@@ -17,3 +17,4 @@ PDF downloaded
 episode 2 2071 words in 43 turns, 48 words a turn on average (aim for 32 to 50), 14 full explanations of 60 words or more (aim for 10 to 16), 0 turns under 10 words (aim for fewer than 12). Kabir has 32% of the words (aim for 25 to 35). spent set()
   gemini-4-hydrogen: 200 after 53 s
   gemini-4-hydrogen: 200 after 307 s
+  gemini-helium: 200 after 84 s
