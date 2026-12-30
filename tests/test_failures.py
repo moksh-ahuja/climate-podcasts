@@ -216,16 +216,19 @@ def test_the_public_feed_is_checked():
     e = {"guid": "k/1", "audio": "https://x/a.mp3", "bytes": 3, "published": "2026-12-30"}
 
     class Web:
-        get = staticmethod(lambda url, **k: Page(200, b"<rss><channel><item><guid>k/1</guid></item></channel></rss>"))
-        size = 3
+        get = staticmethod(lambda url, **k: Page(200, b"<rss><channel><title>T</title><item><guid>k/1</guid></item></channel></rss>"))
+        size, cover = 3, publish.Path("cover.jpg").stat().st_size
 
         def head(self, url, **k):
-            return Page(200, headers={"Content-Length": str(self.size)})
+            return Page(200, headers={"Content-Length": str(self.cover if url.endswith(publish.COVER) else self.size)})
     web, no_wait = Web(), lambda s: None
-    assert publish.verify("https://s", [e], 2, web, no_wait) == 0
-    web.size = 0
-    assert publish.verify("https://s", [e], 2, web, no_wait) == 1
-    assert publish.verify("https://s", [e, {**e, "guid": "k/2"}], 2, web, no_wait) == 1
+    assert publish.verify("https://s", [e], "T", 2, web, no_wait) == 0
+    assert publish.verify("https://s", [e], "New name", 2, web, no_wait) == 1
+    web.cover = 0
+    assert publish.verify("https://s", [e], "T", 2, web, no_wait) == 1
+    web.size, web.cover = 0, Web.cover
+    assert publish.verify("https://s", [e], "T", 2, web, no_wait) == 1
+    assert publish.verify("https://s", [e, {**e, "guid": "k/2"}], "T", 2, web, no_wait) == 1
 
 
 def test_a_script_that_nearly_passed_is_carried_on_once_and_then_written_afresh(tmp_path):

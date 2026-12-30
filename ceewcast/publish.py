@@ -132,20 +132,24 @@ def write_site(folder: Path, show, site, episodes):
         f"<p>Feed for podcast apps: <a href=feed.xml>{escape(site)}/feed.xml</a></p><ul>{rows}</ul></html>", encoding="utf-8")
 
 
-def verify(site, episodes, tries=10, http=requests, sleep=time.sleep):
-    """After publishing: is the public feed up to date, and can its newest audio be downloaded? Returns 1 if not."""
+def verify(site, episodes, title, tries=10, http=requests, sleep=time.sleep):
+    """After publishing: are the public feed and cover up to date, and can the newest audio be downloaded? Returns 1 if not."""
     want = {e["guid"] for e in episodes}
     for left in reversed(range(tries)):
         try:
             r = http.get(f"{site}/feed.xml", params={"check": int(time.time())}, timeout=60)
             r.raise_for_status()
-            have = {g.text for g in ET.fromstring(r.content).iter("guid")}
+            root = ET.fromstring(r.content)
+            have, name = {g.text for g in root.iter("guid")}, root.findtext("channel/title")
             broken = [e["audio"] for e in sorted(episodes, key=lambda e: e["published"])[-8:]
                       if int(http.head(e["audio"], allow_redirects=True, timeout=60).headers.get("Content-Length", 0)) != e["bytes"]]
-            if have == want and not broken:
-                print(f"The public feed is fine: {len(have)} episodes")
+            cover = http.head(f"{site}/{COVER}", params={"check": int(time.time())}, timeout=60)
+            if not cover.ok or int(cover.headers.get("Content-Length", 0)) != Path("cover.jpg").stat().st_size:
+                broken.append(COVER)
+            if have == want and name == title and not broken:
+                print(f"The public feed is fine: {name}, {len(have)} episodes, cover {COVER}")
                 return 0
-            problem = f"feed has {len(have)} of {len(want)} episodes, audio not reachable: {broken}"
+            problem = f"feed is called {name!r} and has {len(have)} of {len(want)} episodes, not reachable or out of date: {broken}"
         except (requests.RequestException, ET.ParseError) as e:
             problem = f"{type(e).__name__}: {e}"
         print(problem, flush=True)
