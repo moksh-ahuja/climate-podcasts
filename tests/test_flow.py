@@ -218,7 +218,11 @@ def test_only_named_older_reports_are_made_when_the_backlog_is_off():
     assert app.next_up(state, {"backlog": False}) == ["new", "c", "a"]
     assert app.next_up(state, {"backlog": True}) == ["new", "c", "a", "b"]
     app.add_named(state, {"wanted": ["https://x/publications/a", "https://x/publications/c"], "first": ["https://x/publications/b"]}, S)      # rearranged later
-    assert app.next_up(state, {"backlog": False}) == ["b", "new", "a", "c"]
+    assert app.next_up(state, {"backlog": False}) == ["b"]         # nothing overtakes the reports under first
+    state["reports"]["b"]["tried"] = app.date.today().isoformat()
+    assert app.next_up(state, {"backlog": False}) == []
+    state["reports"]["b"]["status"] = "failed"
+    assert app.next_up(state, {"backlog": False}) == ["new", "a", "c"]
 
 
 def test_a_report_stays_out_of_the_feed_until_every_episode_is_ready():

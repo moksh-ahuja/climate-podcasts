@@ -26,7 +26,7 @@ flowchart TD
     G --> H{Fact-check}
     H -- mistakes found --> I[Rewrite those lines]
     I --> H
-    H -- still wrong after two rewrites --> Y[Not published. Start afresh another day]
+    H -- still wrong after four rewrites --> Y[Not published. Start afresh another day]
     H -- passed --> J[Record both voices in one conversation]
     J --> K{Listen back:<br/>was every line said?}
     K -- no --> J
@@ -80,7 +80,7 @@ Independent, AI-generated and non-commercial. CEEW has not made, reviewed or end
 4. Once every episode of the report has passed, voices them with Google's Indian English voices, both hosts in one conversation, listens back to catch skipped lines, and stores the audio in a GitHub release.
 5. Saves progress to `state.json` and `library/`, and publishes the feed. A report's episodes all appear in the feed together, once the last one is ready. If a free allowance runs out, the next run carries on from there, without duplicates.
 
-A script that still has a false or unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. 
+A script that still has a false or unsupported claim after four rewrites is never published. It is tried again on the next two days, then once a week, and other reports go ahead of it from then on. 
 ## When something needs you
 
 You do not have to watch it. When a person is needed, the show opens an issue here that says what happened and what to do, and GitHub emails it to you. The issue closes by itself once the problem has gone. It covers a refused key, models that Google has withdrawn, a source site that cannot be read for two days, a report that failed three times or was left out, no episode for ten days, and a workflow that did not finish. Small troubles, such as an overloaded model, are waited out in silence.

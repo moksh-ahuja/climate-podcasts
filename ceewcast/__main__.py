@@ -68,6 +68,10 @@ def next_up(state, cfg):
         return r["status"] == "queued" and r.get("tried") != date.today().isoformat()
 
     waiting = [(k, r) for k, r in state["reports"].items() if ready(r)]
+    # The reports under `first` come out in the order given, so nothing overtakes one that is due another try tomorrow.
+    first = [r["order"] for r in state["reports"].values() if r["queue"] == "first" and r["status"] == "queued"]
+    if first:
+        waiting = [(k, r) for k, r in waiting if r["queue"] == "first" and r["order"] == min(first)]
     # Part-finished ones lead their group.
     waiting.sort(key=lambda kr: (["first", "new", "wanted", "backlog"].index(kr[1]["queue"]), "report" not in kr[1], kr[1]["order"]))
     return [k for k, _ in waiting]
@@ -223,7 +227,7 @@ def look_after(state, cfg, llm, blocked):
                       "Listen to the next episode. If it is good enough, put those names in `config.yaml`. The list of models is at https://ai.google.dev/gemini-api/docs/models.")
     elif llm.asked and not blocked:
         alerts.solved(state, "models")
-    waiting = next_up(state, cfg)
+    waiting = [k for k, r in state["reports"].items() if r["status"] == "queued" and (r["queue"] != "backlog" or cfg["backlog"])]
     last = max((r.get("published", "") for r in state["reports"].values()), default="")
     if waiting:
         alerts.raised(state, "stuck", "No episode for ten days, although reports are waiting", f"Waiting: {', '.join(waiting[:5])}\n\n"
