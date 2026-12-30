@@ -141,6 +141,7 @@ def make(key, entry, source, cfg, llm, releases, state):
             e["published"] = (out_at - timedelta(minutes=total - int(n))).isoformat()
         entry.update(status="published", published=date.today().isoformat())
         entry.pop("error", None)
+        entry.pop("waiting", None)
         pdf.unlink(missing_ok=True)
         summary(f"Published **{report.title}** in {total} episodes.")
     return True
@@ -173,9 +174,11 @@ def run(cfg, state, source, llm, releases, only=None):
             if entry["status"] == "skipped" and entry["queue"] in ("first", "wanted"):
                 summary(f"Left out `{key}`, asked for by name: {entry['reason']}")
         except QuotaExhausted:
+            entry["waiting"] = "the day's free allowance ran out"
             summary("The free allowances are used up for today. The next run carries on from here.")
             break
         except Busy as e:
+            entry["waiting"] = "Google's free models were overloaded"
             summary(f"The free models are overloaded ({e}). The next run carries on from here.")
             break
         except ModelsGone as e:
@@ -221,6 +224,15 @@ def look_after(state, cfg, llm, blocked):
                 if r["status"] == "failed" else "It is left out for good. Remove it from `config.yaml`, or name another report there."))
         else:
             alerts.solved(state, f"report {key}")
+    slow = next(((k, r) for k, r in state["reports"].items() if r["status"] == "queued" and r.get("waiting") and "report" in r), None)
+    if slow:
+        key, r = slow
+        scripts = sum('"checked": true' in p.read_text(encoding="utf-8") for p in (LIBRARY / key).glob("episode-?.json"))
+        alerts.raised(state, "slow", f"Still being made: {r['report']['title']}", "This is a wait, not a breakdown, and there is nothing to do. The show uses only the best free models, and they allow a few "
+                      f"requests a day.\n\nSo far {scripts} scripts have passed their checks and {len(r.get('episodes', {}))} episodes are recorded. The last run stopped because {r['waiting']}. "
+                      "All episodes come out together when the last one is ready. If something is really stuck, a second issue says so after ten days without an episode.", days=4)
+    else:
+        alerts.solved(state, "slow")
     if llm.stand_ins:
         alerts.raised(state, "models", "Google has withdrawn the models this show uses", "Every model in one of the lists in `config.yaml` has gone: "
                       + ", ".join(f"{m} ({why})" for m, why in llm.gone.items()) + f"\n\nThe show carries on with {', '.join(sorted(llm.stand_ins))}. "

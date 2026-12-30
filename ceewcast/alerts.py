@@ -1,5 +1,5 @@
 """Tells the owner when something needs a person. Each problem is one GitHub issue, which GitHub emails to them.
-An issue closes by itself once the problem has gone, so an open one always means there is something to do."""
+An issue closes by itself once the problem has gone. All but "Still being made" mean there is something to do."""
 from __future__ import annotations
 
 import os

@@ -247,3 +247,18 @@ def test_a_show_that_fails_every_day_still_counts_as_stuck():
     state = {"reports": {"a": {"url": "u", "order": 0, "status": "queued", "queue": "first", "tried": date.today().isoformat()}}}
     app.look_after(state, {"backlog": False}, llm, False)
     assert "solved" not in state["problems"]["stuck"]
+
+
+def test_a_long_wait_is_told_apart_from_a_breakdown():
+    llm = FakeLLM()
+    llm.asked, llm.gone, llm.stand_ins = 1, {}, set()
+    r = {"url": "u", "order": 0, "status": "queued", "queue": "first", "report": {"title": "Heat"}, "waiting": "the day's free allowance ran out"}
+    state = {"reports": {"a": r}}
+    app.look_after(state, {"backlog": False}, llm, False)
+    assert not alerts.due(state["problems"]["slow"])              # two or three days are normal
+    state["problems"]["slow"]["since"] = old(4)
+    app.look_after(state, {"backlog": False}, llm, False)
+    assert alerts.due(state["problems"]["slow"]) and "not a breakdown" in state["problems"]["slow"]["body"]
+    r.update(status="published", published=date.today().isoformat())
+    app.look_after(state, {"backlog": False}, llm, False)
+    assert state["problems"]["slow"]["solved"]

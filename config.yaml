@@ -24,10 +24,10 @@ script:
   words_per_episode: [1800, 3000]     # about 12 to 20 minutes, as the argument needs
   max_episodes: 4
   # Tried in order. Each has its own free daily allowance, so a used-up model falls through to the next.
-  # Only the best two write. When their allowance is used up the show waits for tomorrow, as weaker models write noticeably worse.
+  # Only the best two write and check. When their allowance is used up the show waits for tomorrow, as weaker models are noticeably worse.
   # If Google withdraws both, current models stand in by themselves and you are told.
   writer_models: [gemini-4-hydrogen, gemini-helium]
-  checker_models: [gemini-helium, gemini-4-hydrogen, gemini-3.6-flash, gemini-3.8-flash, gemini-3.5-flash]
+  checker_models: [gemini-helium, gemini-4-hydrogen]
   # The checker also reviews each script as a listener, so it should lead with a different model from the writer.
   max_repairs: 4
 
@@ -35,8 +35,9 @@ voice:
   # Google's Indian English voices. The full list is at GET /v1beta/voices?region_code=IN
   NAINA: en-in-podcaster-4
   KABIR: en-in-podcaster-3
-  # Each has its own free daily allowance. An episode is voiced by one model from start to finish.
-  models: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+  # Only the best one, so that a series never changes voice. It gives about 12 recordings a day, and an episode takes 5 to 7.
+  # When they are used up the show waits for tomorrow. If Google withdraws it, a current one stands in and you are told.
+  models: [gemini-3.8-flash-tts]
   listener: [gemini-transcribe-1, gemini-3.5-transcribe]     # hears each part back, to catch skipped or garbled lines
 
 show:

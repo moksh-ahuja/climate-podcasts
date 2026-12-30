@@ -40,7 +40,7 @@ It runs on GitHub Actions. The scripts and voices come from Gemini's free tier, 
 
 - **The argument comes before the script.** Asked for a podcast, a model writes a chain of hooks. So the pipeline first works out what the report argues, step by step, and each part of the episode has to stand on the one before.
 - **The fact-check is two checks.** Code looks for every spoken figure in the PDF's own text, because a model will vouch for a number that is not there. A model then compares each claim with the report, because code cannot tell whether a correct number is attached to the wrong place.
-- **The free tier shapes the design.** Models are often overloaded and allowances run out in the middle of an episode. Every step is saved, so the next run picks up where the last one stopped.
+- **The free tier shapes the design.** Models are often overloaded and allowances run out in the middle of an episode. Every step is saved, so the next run picks up where the last one stopped. Only the best free models write, check and speak, and the show waits a day rather than use a weaker one.
 - **Feedback is a text file.** [`listener-notes.md`](listener-notes.md) holds what real listeners said, and every script is reviewed against it.
 
 ## What it still gets wrong
@@ -83,7 +83,7 @@ Independent, AI-generated and non-commercial. CEEW has not made, reviewed or end
 A script that still has a false or unsupported claim after four rewrites is never published. It is tried again on the next two days, then once a week, and other reports go ahead of it from then on. 
 ## When something needs you
 
-You do not have to watch it. When a person is needed, the show opens an issue here that says what happened and what to do, and GitHub emails it to you. The issue closes by itself once the problem has gone. It covers a refused key, models that Google has withdrawn, a source site that cannot be read for two days, a report that failed three times or was left out, no episode for ten days, and a workflow that did not finish. Small troubles, such as an overloaded model, are waited out in silence.
+You do not have to watch it. When a person is needed, the show opens an issue here that says what happened and what to do, and GitHub emails it to you. The issue closes by itself once the problem has gone. It covers a refused key, models that Google has withdrawn, a source site that cannot be read for two days, a report that failed three times or was left out, no episode for ten days, and a workflow that did not finish. Small troubles, such as an overloaded model, are waited out in silence. One issue asks for nothing: "Still being made" tells you, after four days, that a series is waiting for free allowances and has not broken.
 
 Keep GitHub's emails on for this repository: Watch > All activity, or at least Participating and @mentions.
 
@@ -107,7 +107,7 @@ Open the Actions tab and click the latest Podcast run. The summary says what hap
 | `503`, or "overloaded" | Nothing. The next run carries on. |
 | "free allowances are used up" | Nothing. Google's resets at midnight Pacific time. |
 | "refused the key" | Create a new key and replace the secret. |
-| "withdrawn" or "trying ..." | Google retired a model. The next in the list is used, and when all have gone, a current one stands in. Put good current names in `config.yaml`. |
+| "withdrawn" or "trying ..." | Google retired a model. The next in the list is used if there is one, and when all have gone, a current one stands in. Put good current names in `config.yaml`. |
 | "asked for proof of being human" | The source site turned the run away. It is tried again every four hours. |
 | "attempt 3" or `failed` | It is tried again weekly. To retry now, run the workflow with the report's address. |
 | Nothing new is ever found | CEEW may have changed its site. Fix `discover` or `resolve` in `ceewcast/sources.py`. |
