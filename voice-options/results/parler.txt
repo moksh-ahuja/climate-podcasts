@@ -1,5 +1,7 @@
-Model name:                              AMD EPYC 7763 64-Core Processor
-Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 22.35it/s]Fetching 10 files: 100%|██████████| 10/10 [00:12<00:00,  1.23s/it]
+Model name:                              AMD EPYC 9V45 96-Core Processor
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+descript-audiotools 0.7.4 requires protobuf!=4.24.0,<5.0.0,>=3.19.6, but you have protobuf 7.37.1 which is incompatible.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 20.46it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.62s/it]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.62s/it]
 The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
 0it [00:00, ?it/s]0it [00:00, ?it/s]
 Flash attention 2 is not installed
@@ -108,32 +110,8 @@ Config of the decoder: <class 'parler_tts.modeling_parler_tts.ParlerTTSForCausal
   "vocab_size": 1088
 }
 
-Traceback (most recent call last):
-  File "/home/runner/work/climate-podcasts/climate-podcasts/voice-options/gated/parler.py", line 11, in <module>
-    tok, look = AutoTokenizer.from_pretrained(name), AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 920, in from_pretrained
-    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2213, in from_pretrained
-    return cls._from_pretrained(
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2447, in _from_pretrained
-    tokenizer = cls(*init_inputs, **init_kwargs)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama_fast.py", line 157, in __init__
-    super().__init__(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 132, in __init__
-    slow_tokenizer = self.slow_tokenizer_class(*args, **kwargs)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama.py", line 169, in __init__
-    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama.py", line 201, in get_spm_processor
-    model_pb2 = import_protobuf(f"The new behaviour of {self.__class__.__name__} (with `self.legacy = False`)")
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 38, in import_protobuf
-    from sentencepiece import sentencepiece_model_pb2
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sentencepiece/sentencepiece_model_pb2.py", line 9, in <module>
-    from google.protobuf import runtime_version as _runtime_version
-ImportError: cannot import name 'runtime_version' from 'google.protobuf' (/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/protobuf/__init__.py)
+`prompt_attention_mask` is specified but `attention_mask` is not. A full `attention_mask` will be created. Make sure this is the intended behaviour.
+turn 0: 20.2 s of speech in 135 s, 6.7 s per second
+turn 1: 19.4 s of speech in 126 s, 6.5 s per second
+turn 2: 30.3 s of speech in 198 s, 6.5 s per second
+turn 3: 12.8 s of speech in 83 s, 6.5 s per second
