@@ -202,7 +202,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They checked that on the plants studied: Havells, Polycab, and Sungrow inverters all trip at 0.8 p.u.",
+     "text": "By the manufacturer specs, the brands used there—Havells, Polycab, and Sungrow—all trip at 0.8 p.u.",
      "style": "",
      "pages": [
       19
@@ -303,17 +303,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Look at December. Damoh loses 31.1% of its solar hours to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage below 0.8 p.u., on top of feeder outages. |right| Panna's undervoltage also spikes during the monsoon, and here the meter hits a limit: it can't tell us how much of Panna's year-round sag comes from long feeder distance versus local substation gear without checking the site.",
+     "text": "Look at December. Damoh loses 31.1% of its solar hours to internal faults inside its own fence. That same month, Panna loses 13.1% to undervoltage tripping, on top of feeder outages. |right| Panna also sees heavy voltage dips during the monsoon without always tripping, and here the meter hits a limit: it can't tell us how much of that year-round sag comes from feeder distance versus substation gear without checking the site.",
      "style": "",
      "pages": [
-      12,
-      17,
-      19,
-      25,
+      26,
       30,
       31,
-      32,
-      40
+      32
      ]
     },
     {
@@ -350,11 +346,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample because its feeder stays relatively reliable. Running the model there shows that eliminating tripping recovers just 1.5% of its actual income—about INR 0.67 lakh per megawatt, or a CUF lift of only 0.25 percentage points. That plant is leaving almost nothing on the table.",
+     "text": "Take Mandsaur in West discom, which sits at the steady end of the sample. Its feeder stays reliable, and regular preventive maintenance, rodent protection, and close coordination with discom staff keep its own faults low—so both sides hold up well compared with Damoh. Running the model there shows eliminating tripping recovers just 1.5% of its actual income, about INR 0.67 lakh per megawatt, or a 0.25 percentage point CUF lift. It's leaving almost nothing on the table.",
      "style": "",
      "pages": [
       33,
-      34
+      34,
+      35,
+      39,
+      41
      ]
     },
     {
@@ -467,10 +466,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows is Rewa following June with another 43.2 unavailable hours in July. Put those two months together and you're at about 88 hours, against 50 allowed for a whole contract year. The contract remedy already exists. The report wants it tracked, and applied consistently.",
+     "text": "I can't tell you whether compensation went unpaid, because the report doesn't verify payments or motives, and I won't guess. What the meter shows across Rewa's 12-month record is 43.2 unavailable hours in July as well—meaning single months on their own are nearly hitting a 50-hour annual cap. The contract remedy already exists. The report wants it tracked, and applied consistently.",
      "style": "cautious, factual",
      "pages": [
-      13,
       34,
       35
      ]
