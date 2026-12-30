@@ -1,0 +1,21 @@
+# Models that voice both hosts together, with Indian English sample voices. Runs only on the voice-options branch and uses no secrets.
+name: Dialogue voice options
+on:
+  push:
+    branches: [voice-options]
+    paths: ["voice-options/dialogue/**", ".github/workflows/voice-options-dialogue.yml"]
+permissions:
+  contents: write
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [vibe15, vibe7, moss]
+    uses: ./.github/workflows/voice-sample.yml
+    with:
+      name: ${{ matrix.name }}
+      setup: |
+        pip install -q numpy soundfile huggingface_hub
+        bash voice-options/dialogue/setup.sh || exit 1
+      run: python -u voice-options/dialogue/talk.py ${{ matrix.name }}
