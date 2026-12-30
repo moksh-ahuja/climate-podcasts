@@ -243,7 +243,18 @@
    "status": "queued",
    "queue": "first",
    "seen": "2026-12-30",
-   "order": 2
+   "order": 2,
+   "report": {
+    "key": "diversifying-india-institutional-food-procurement",
+    "url": "https://www.ceew.in/publications/diversifying-india-institutional-food-procurement",
+    "title": "Diversifying What India Eats and Grows: Reimagining Food Procurement for Better Diets, Farmer Livelihoods, and Environmental Sustainability",
+    "kind": "report",
+    "date": "2026-11",
+    "pdf_url": "https://www.ceew.in/sites/default/files/ceew-food-security-reimagined-institutional-procurement.pdf",
+    "authors": "Ardra Venugopal, Suhani Gupta, Ritika Dube, Pallavi K. R., Apoorve Khandelwal, and Shashwat Shukla"
+   },
+   "episodes": {},
+   "season": 3
   },
   "clean-cooking-stack-indo-gangetic-plain": {
    "url": "https://www.ceew.in/publications/clean-cooking-stack-indo-gangetic-plain",
@@ -1125,7 +1136,21 @@
    "status": "queued",
    "queue": "first",
    "seen": "2026-12-30",
-   "order": 1
+   "order": 1,
+   "report": {
+    "key": "mapping-climate-risks-and-impacts-of-extreme-heatwave-disaster-in-indian-districts",
+    "url": "https://www.ceew.in/publications/mapping-climate-risks-and-impacts-of-extreme-heatwave-disaster-in-indian-districts",
+    "title": "How Extreme Heat is Impacting India: Assessing District-level Heat Risk",
+    "kind": "report",
+    "date": "2025-05",
+    "pdf_url": "https://www.ceew.in/sites/default/files/ceew-how-extreme-heat-is-impacting-india-final-web-file.pdf",
+    "authors": "Shravan Prabhu, Keerthana Anthikat Suresh, Srishti Mandal, Divyanshu Sharma, and Vishwas Chitale"
+   },
+   "episodes": {},
+   "season": 2,
+   "attempts": 1,
+   "tried": "2026-12-30",
+   "error": "NeedsReview: episode-1 still has 2 unsupported claims after 2 repairs, such as: Naina states that average summer relative humidity rose by more than 4 percentage points in half of Indian districts, confusing per cent with percentage points. The report states it increased by more "
   },
   "how-decentralised-renewable-energy-technologies-impact-livelihoods-in-india": {
    "url": "https://www.ceew.in/publications/how-decentralised-renewable-energy-technologies-impact-livelihoods-in-india",
@@ -5216,5 +5241,14 @@
    "order": 727
   }
  },
- "last_run": "2026-12-30T12:22:24+00:00"
+ "last_run": "2026-12-30T14:36:10+00:00",
+ "problems": {
+  "stuck": {
+   "since": "2026-12-30",
+   "title": "No episode for ten days, although reports are waiting",
+   "body": "Waiting: diversifying-india-institutional-food-procurement, nature-based-solutions-economic-value-himalayas, india-power-demand-planning-rajasthan\n\nOpen the Actions tab and the latest Podcast run. Its summary says what stopped it. The README has a table of what to do.",
+   "days": 10,
+   "seen": "2026-12-30"
+  }
+ }
 }
