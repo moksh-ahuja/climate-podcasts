@@ -9,3 +9,5 @@ PDF downloaded
   gemini-3.6-flash: 200 after 135 s
   gemini-helium: 200 after 56 s
   gemini-4-hydrogen: 200 after 212 s
+  gemini-helium: 200 after 105 s
+  gemini-4-hydrogen: 503 after 7 s
