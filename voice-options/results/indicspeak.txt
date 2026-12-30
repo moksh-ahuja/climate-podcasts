@@ -1,0 +1,12 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:03,  5.63it/s]Fetching 21 files:  38%|███▊      | 8/21 [00:00<00:00, 28.25it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:00<00:00, 30.33it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:00<00:00, 25.26it/s]Fetching 21 files:  90%|█████████ | 19/21 [00:00<00:00, 21.97it/s]Fetching 21 files:  95%|█████████▌| 20/21 [00:20<00:00, 21.97it/s]Fetching 21 files: 100%|██████████| 21/21 [00:36<00:00,  3.87s/it]Fetching 21 files: 100%|██████████| 21/21 [00:36<00:00,  1.74s/it]
+device lines: ['def ids_to_codes(ids: list[int], base: int, device) -> list[torch.Tensor]:', 'return [torch.from_numpy(x.copy()).long().unsqueeze(0).to(device)', 'device: str | None = None):', 'self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")', 'model, dtype=torch.bfloat16, attn_implementation="sdpa").to(self.device).eval()', 'self.snac = SNAC.from_pretrained(SNAC_REPO).to(self.device).eval()', 'self.vocos = _load_vocos(vocos, self.device)', 'ids = torch.tensor([prompt], device=self.device)', 'codes = ids_to_codes(new_ids, self._base, self.device)', 'def _load_vocos(ckpt_path: str, device):', 'return load_vocos(ckpt_path, device=device)']
+signatures: (self, model: 'str' = '.', vocos: 'str | None' = None, device: 'str | None' = None) (self, text: 'str', speaker: 'str' = '', style: 'str' = '', *, temperature: 'float' = 0.6, top_p: 'float' = 0.9, top_k: 'int' = 50, max_new_tokens: 'int' = 2520, seed: 'int | None' = None, stock: 'bool' = False) -> 'np.ndarray'
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 17187.55it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+turn 0: 20.7 s of speech in 655 s, 31.7 s per second
+turn 1: 22.6 s of speech in 711 s, 31.5 s per second
+turn 2: 33.6 s of speech in 1114 s, 33.2 s per second
+/home/runner/work/climate-podcasts/climate-podcasts/voice-options/gated/indicspeak.py:24: RuntimeWarning: generation hit max_new_tokens (2520) without emitting <|end_of_speech|> — audio is likely truncated or runaway babble
+  got = tts(p, speaker="Kavya" if who == "NAINA" else "Amit")
+turn 3: 30.8 s of speech in 1242 s, 40.3 s per second
