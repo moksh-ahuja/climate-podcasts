@@ -1,8 +1,66 @@
 # Green Flag
 
-Finds new CEEW reports, turns each into a fact-checked two-voice podcast, and publishes it to a feed that Spotify and other podcast apps read. Runs entirely on GitHub, with your own free keys, and costs nothing. No other computer or account is involved.
+**A pipeline that turns India's climate research into podcasts, on its own and for free.**
 
-Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commercial. Only reports whose PDF carries a Creative Commons licence that allows adaptation are used, and every episode credits and links its report.
+![Green Flag cover](cover.jpg)
+
+**Listen:** [start with this episode](https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india-1.mp3), on why ten solar plants built under one scheme earn so differently (18 minutes) · [all episodes](https://moksh-ahuja.github.io/climate-podcasts/) · [RSS feed](https://moksh-ahuja.github.io/climate-podcasts/feed.xml)
+
+## The problem
+
+Think tanks publish careful, detailed work on energy, water and climate as long PDFs, and most people who would care about it never get through them. Summaries are easy to make, but they drop what makes the work worth reading: the numbers, the technical terms and the reasoning between them.
+
+Green Flag watches for new reports from the [Council on Energy, Environment and Water](https://www.ceew.in) (CEEW) and turns each one into a short series. Two hosts argue it through at length: Naina, who has read the report, and Kabir, who has not. The figures stay in. No one has to press a button, and nothing in it costs money.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Look for reports six times a day] --> B{Licence allows adaptation?}
+    B -- no --> X[Skip it, and say why]
+    B -- yes --> C[Read the whole PDF, charts included.<br/>List the evidence with page numbers]
+    C --> D[Plan the series and each episode's argument]
+    D --> E[Write the script]
+    E --> F[A second model reviews it<br/>as a demanding listener]
+    F --> G[Rewrite with the PDF at hand]
+    G --> H{Fact-check}
+    H -- mistakes found --> I[Rewrite those lines]
+    I --> H
+    H -- still wrong after two rewrites --> Y[Not published. Start afresh another day]
+    H -- passed --> J[Record both voices in one conversation]
+    J --> K{Listen back:<br/>was every line said?}
+    K -- no --> J
+    K -- yes --> L[Hold until every episode is ready]
+    L --> M[Release the series to Spotify<br/>and other podcast apps]
+```
+
+It runs on GitHub Actions. The scripts and voices come from Gemini's free tier, the audio sits in GitHub Releases, and the feed is a static file on GitHub Pages. There is no server and no database: the state is a JSON file in this repository.
+
+## Choices worth explaining
+
+- **The argument comes before the script.** Asked for a podcast, a model writes a chain of hooks. So the pipeline first works out what the report argues, step by step, and each part of the episode has to stand on the one before.
+- **The fact-check is two checks.** Code looks for every spoken figure in the PDF's own text, because a model will vouch for a number that is not there. A model then compares each claim with the report, because code cannot tell whether a correct number is attached to the wrong place.
+- **The free tier shapes the design.** Models are often overloaded and allowances run out in the middle of an episode. Every step is saved, so the next run picks up where the last one stopped.
+- **Feedback is a text file.** [`listener-notes.md`](listener-notes.md) holds what real listeners said, and every script is reviewed against it.
+
+## What it still gets wrong
+
+- **The fact-check misses things.** Given an earlier script with three known faults, the current version caught two. It missed a figure that had been stretched to say more than it could. Treat an episode as a way into a report, never as a source to quote.
+- **Leaving something out is harder to catch than getting it wrong.** One script compared a strong solar plant with a weak one and never said that the strong one had 20% more panels. Every sentence was true. The check now looks for this, but it cannot be complete.
+- **The hosts have opinions, and those are not the report's.** They are written for the show. The episode notes say so.
+- **The first series had human help.** The scripts of its three episodes were read against the PDF, and some lines were corrected by hand, before release. Later ones go out without that.
+- **It is at the mercy of free services.** A report can take a day or more, and if Google changes its free tier, the models have to be replaced.
+- **One source so far.** A new one needs its own small class in `ceewcast/sources.py`.
+
+## Who made it
+
+Built by [Moksh Ahuja](https://github.com/moksh-ahuja) with Claude Code: the idea, the requirements, the editorial bar and the listening are human, and most of the code was written by AI under that direction.
+
+Independent, AI-generated and non-commercial. CEEW has not made, reviewed or endorsed it. Only reports whose PDF carries a Creative Commons licence that allows adaptation are used, and every episode credits and links its report.
+
+---
+
+# Running it yourself
 
 ## Set it up (once)
 
@@ -21,7 +79,12 @@ Independent and AI-generated. Not made, reviewed or endorsed by CEEW. Non-commer
 4. Once every episode of the report has passed, voices them with Google's Indian English voices, both hosts in one conversation, listens back to catch skipped lines, and stores the audio in a GitHub release.
 5. Saves progress to `state.json` and `library/`, and publishes the feed. A report's episodes all appear in the feed together, once the last one is ready. If a free allowance runs out, the next run carries on from there, without duplicates.
 
-A script that still has a false or unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. GitHub emails you only when a run achieves nothing because something is broken, such as a refused key.
+A script that still has a false or unsupported claim after two rewrites is never published. It is written afresh on the next days, three times, and then once a week. Other reports carry on meanwhile. 
+## When something needs you
+
+You do not have to watch it. When a person is needed, the show opens an issue here that says what happened and what to do, and GitHub emails it to you. The issue closes by itself once the problem has gone. It covers a refused key, models that Google has withdrawn, a source site that cannot be read for two days, a report that failed three times or was left out, no episode for ten days, and a workflow that did not finish. Small troubles, such as an overloaded model, are waited out in silence.
+
+Keep GitHub's emails on for this repository: Watch > All activity, or at least Participating and @mentions.
 
 ## Turn the schedule on or off
 
@@ -32,7 +95,7 @@ The schedule is the `schedule:` block in `.github/workflows/podcast.yml`. If it 
     - cron: "23 1,5,9,13,17,21 * * *"     # UTC. Six chances a day, as free models are often overloaded
 ```
 
-## When something goes wrong
+## Reading a run yourself
 
 Open the Actions tab and click the latest Podcast run. The summary says what happened, and the log of "Make podcasts" shows each model's answers.
 
@@ -41,7 +104,8 @@ Open the Actions tab and click the latest Podcast run. The summary says what hap
 | `503`, or "overloaded" | Nothing. The next run carries on. |
 | "free allowances are used up" | Nothing. Google's resets at midnight Pacific time. |
 | "refused the key" | Create a new key and replace the secret. |
-| "is not available to this key" | The model was retired. Put a current name in `config.yaml`. |
+| "withdrawn" or "trying ..." | Google retired a model. The next in the list is used, and when all have gone, a current one stands in. Put good current names in `config.yaml`. |
+| "asked for proof of being human" | The source site turned the run away. It is tried again every four hours. |
 | "attempt 3" or `failed` | It is tried again weekly. To retry now, run the workflow with the report's address. |
 | Nothing new is ever found | CEEW may have changed its site. Fix `discover` or `resolve` in `ceewcast/sources.py`. |
 

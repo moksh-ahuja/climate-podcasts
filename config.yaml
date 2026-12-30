@@ -16,7 +16,7 @@ wanted: []
 # Every other older publication, newest first. Set the year to stop at, or null for everything.
 backlog: false
 backlog_since_year: 2024
-max_reports_per_run: 2
+max_reports_per_run: 1      # a report is in the feed as soon as its run ends, so do not make it wait for the next one
 # Stop starting new work after this many minutes. GitHub does not charge for minutes in a public repository.
 minutes_per_run: 90
 
