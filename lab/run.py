@@ -9,13 +9,13 @@ from ceewcast.llm import Gemini
 
 audio.WORDS_PER_REQUEST = 640      # keeps each opening in one piece, as it was
 cfg = yaml.safe_load(open("config.yaml"))
-voice, model = cfg["voice"], cfg["voice"]["models"][0]
+voice, model = cfg["voice"], cfg["voice"]["models"][1]
 folder, out = Path("library/distributed-solar-performance-pm-kusum-india"), Path("lab/out6")
 out.mkdir(exist_ok=True)
 plan = json.loads((folder / "plan.json").read_text())
 say = {t["term"]: t["say_as"] for t in plan["terms"] if t["say_as"].strip() and t["term"].isascii() and len(t["term"]) < 40}
 llm = Gemini(os.environ["GEMINI_API_KEY"], rounds=6)
-for n in (1, 2, 3):
+for n in (2, 3):         # these two were voiced by the second model on the day
     path = out / f"opening-{n}.flac"
     if path.exists():
         continue
