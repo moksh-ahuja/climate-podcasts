@@ -36,3 +36,4 @@ problems {}
   gemini-4-hydrogen: 200 after 230 s
 {'word': 'hello'}
 gone {'gemini-1.0-gone': 'retired or renamed', 'gemini-2.5-flash': 'retired or renamed', 'gemini-4-argon': 'retired or renamed', 'gemini-4-carbon': 'no longer free'} stand-ins {'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-4-carbon', 'gemini-4-argon', 'gemini-4-helium', 'gemini-4-neon'}
+Wed Dec 30 12:31:03 UTC 2026
