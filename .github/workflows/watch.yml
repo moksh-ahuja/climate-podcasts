@@ -1,0 +1,30 @@
+# GitHub sometimes starts scheduled runs hours late, or not at all. This looks every hour, and starts the show if it has missed a turn.
+name: Watch
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      API: repos/${{ github.repository }}/actions/workflows
+    steps:
+      - name: Start the show if it has missed a turn
+        run: |
+          # Runs caused by a push only republish the feed, so they do not count.
+          last=$(gh api "$API/podcast.yml/runs?per_page=30" -q '[.workflow_runs[] | select(.event != "push")][0].created_at // "2000-01-01T00:00:00Z"')
+          busy=$(gh api "$API/podcast.yml/runs?per_page=30" -q '[.workflow_runs[] | select(.status != "completed")] | length')
+          hours=$(( ($(date +%s) - $(date -d "$last" +%s)) / 3600 ))
+          echo "Last run started $hours hours ago, $busy under way" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$busy" = 0 ] && [ "$hours" -ge 5 ]; then
+            gh api -X POST "$API/podcast.yml/dispatches" -f ref="$GITHUB_REF_NAME"
+            echo "Started it" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep both schedules on
+        if: always()
+        run: for w in podcast watch; do gh api -X PUT "$API/$w.yml/enable"; done
