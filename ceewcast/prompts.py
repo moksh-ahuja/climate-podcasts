@@ -339,6 +339,12 @@ SCRIPT
 {script}
 """
 
+TAKE_OUT = """\
+Some of these turns were corrected before and are still wrong. This time do not reword the disputed claim: take it out. Keep what is sound in the turn, \
+and use only figures and wording that you can point to on a page of the PDF. Copy the report's unit exactly: "4 per cent" is not "4 percentage points".
+
+"""
+
 REPAIR = """\
 The fact-checker found problems in this script. Rewrite only the turns listed, so that each is accurate and still \
 flows from the turn before it to the turn after it. Correct by making it simpler, not by adding: drop or loosen the part that is wrong, and choose words that are plainly true, \

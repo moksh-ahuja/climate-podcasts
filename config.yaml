@@ -24,10 +24,12 @@ script:
   words_per_episode: [1800, 3000]     # about 12 to 20 minutes, as the argument needs
   max_episodes: 4
   # Tried in order. Each has its own free daily allowance, so a used-up model falls through to the next.
-  writer_models: [gemini-4-hydrogen, gemini-helium, gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash]      # weaker models write noticeably worse, so wait instead
+  # Only the best two write. When their allowance is used up the show waits for tomorrow, as weaker models write noticeably worse.
+  # If Google withdraws both, current models stand in by themselves and you are told.
+  writer_models: [gemini-4-hydrogen, gemini-helium]
   checker_models: [gemini-helium, gemini-4-hydrogen, gemini-3.6-flash, gemini-3.8-flash, gemini-3.5-flash]
   # The checker also reviews each script as a listener, so it should lead with a different model from the writer.
-  max_repairs: 2
+  max_repairs: 4
 
 voice:
   # Google's Indian English voices. The full list is at GET /v1beta/voices?region_code=IN

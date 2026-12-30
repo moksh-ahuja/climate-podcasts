@@ -226,3 +226,21 @@ def test_the_public_feed_is_checked():
     web.size = 0
     assert publish.verify("https://s", [e], 2, web, no_wait) == 1
     assert publish.verify("https://s", [e, {**e, "guid": "k/2"}], 2, web, no_wait) == 1
+
+
+def test_a_script_that_nearly_passed_is_carried_on_once_and_then_written_afresh(tmp_path):
+    from ceewcast.writer import NeedsReview
+    from tests.test_flow import writer
+    bad = script("There are 97 million meters.")
+    for left in (True, False):
+        with pytest.raises(NeedsReview):
+            writer(FakeLLM(*([bad] if left else []), OK, {"turns": []}, OK), tmp_path).episode(plan(1), 1)
+        assert (tmp_path / "episode-1.json").exists() == left
+
+
+def test_a_show_that_fails_every_day_still_counts_as_stuck():
+    llm = FakeLLM()
+    llm.asked, llm.gone, llm.stand_ins = 1, {}, set()
+    state = {"reports": {"a": {"url": "u", "order": 0, "status": "queued", "queue": "first", "tried": date.today().isoformat()}}}
+    app.look_after(state, {"backlog": False}, llm, False)
+    assert "solved" not in state["problems"]["stuck"]

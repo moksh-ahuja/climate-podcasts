@@ -227,12 +227,17 @@ class Writer:
                 return
             if not attempt:                  # while turns are being rewritten anyway, stock phrases go too
                 problems += [(int(m[1]), f"It {m[2]}. Say it plainly instead, and change no fact.") for m in re.finditer(r"^- \[(\d+)\] ((?:says|teases).*)$", caught(script), re.M)]
-            fixed = self._ask("writer_models", P.REPAIR.format(issues="\n".join(f"- turn {i}: {m}" for i, m in problems),
+            again = P.TAKE_OUT if attempt else ""
+            fixed = self._ask("writer_models", again + P.REPAIR.format(issues="\n".join(f"- turn {i}: {m}" for i, m in problems),
                               script=numbered(script)), P.REPAIR_SCHEMA, temperature=0.3)
             wanted, turns = {i for i, _m in problems}, turns_of(script)
             for f in fixed["turns"]:
                 if f["turn"] in wanted and 1 <= f["turn"] <= len(turns) and f["text"].strip():
                     turns[f["turn"] - 1].update(text=LABEL.sub("", f["text"]).strip(), pages=f["pages"])
             save(path, script)
-        path.unlink()            # the next attempt starts from a fresh script
+        if script.get("failed"):
+            path.unlink()            # twice is enough, so the next attempt starts from a fresh script
+        else:
+            script["failed"] = True  # nearly there, so the next attempt goes on from here
+            save(path, script)
         raise NeedsReview(f"{path.stem} still has {len(problems)} unsupported claims after {self.cfg['max_repairs']} repairs, such as: {problems[0][1][:200]}")
