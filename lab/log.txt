@@ -35,3 +35,7 @@
   gemini-transcribe-1: 200 after 2 s
   160 s voiced, 100% heard as written
   part 7 of 12, gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 200 after 33 s
+  gemini-transcribe-1: 200 after 2 s
+  195 s voiced, 95% heard as written
+  part 8 of 12, gemini-3.8-flash-tts
