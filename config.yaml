@@ -1,6 +1,6 @@
 # Everything you are likely to change lives here.
 source: ceew
-paused: false      # true: keep looking for new reports, but make nothing
+paused: true       # true: keep looking for new reports, but make nothing
 
 # Publication types to turn into podcasts. CEEW's own names, lower case.
 types: [report, issue brief, policy brief]
