@@ -11,3 +11,7 @@
   gemini-helium: 200 after 57 s
 10 issues, 8 repeats, 0 serious
   part 1 of 12, gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 200 after 27 s
+  gemini-transcribe-1: 200 after 2 s
+  162 s voiced, 99% heard as written
+  part 2 of 12, gemini-3.8-flash-tts
