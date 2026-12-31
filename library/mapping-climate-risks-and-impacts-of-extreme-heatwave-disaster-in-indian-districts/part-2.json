@@ -1,0 +1,521 @@
+{
+ "segments": [
+  {
+   "heading": "Rebuilding forty years of Indian summers on a 12-km grid",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "To check what shifted in the weather records, we have to look past the map at where four decades of district temperatures came from. Most people picture researchers downloading city thermometer logs and averaging May afternoons. That breaks down across all 734 Indian districts because weather stations leave huge blank spots between towns, and connecting across them smooths out coastal breezes and mountain valleys. Instead, CEEW used a 12 km grid running every hour over 40 years, giving small coastal districts and valleys their own continuous timelines.",
+     "style": "",
+     "pages": [
+      10,
+      32,
+      33,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "You can't conjure hourly readings for every square out of thin air if no thermometer sat there. Sounds like calling a computer model history.",
+     "style": "skeptical",
+     "pages": [
+      32,
+      33
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's a hybrid, not raw station logs. They call it a reanalysis—the Indian Monsoon Data Analysis and Assimilation dataset, built by IMD, the UK Met Office, and India's National Centre for Medium Range Weather Forecasting under the National Monsoon Mission. First a weather model fills every square hour by hour, and then it gets nudged back toward satellite and ground-station readings. |mm-hm| From those hourly files, the team built daily highs, lows, humidity, and rainfall on the grid, calculated their heat hazard indices there, and then aggregated those indices to each district.",
+     "style": "",
+     "pages": [
+      32,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even nudged back toward real readings, models carry quirks. If it runs slightly warm in summer, those tidy squares could exaggerate four decades of heat.",
+     "style": "",
+     "pages": [
+      33
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They checked for that instead of burying the plumbing behind a slick map. The team validated their reanalysis against IMD's own station-only dataset, which sits at a much coarser 100 km resolution. And an independent evaluation paper cited in the report openly flags the quirk: this reanalysis runs slightly cool in winter and slightly warm in summer compared with station logs. I respect them for putting that right on the table, though I still wish every district just had dense thermometers so nobody had to model gaps.",
+     "style": "",
+     "pages": [
+      32,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, I can live with a flagged tilt. Still, what stops one brutal El Nino summer near the end from dragging the whole line up?",
+     "style": "",
+     "pages": [
+      34,
+      35
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They avoided a plain straight line through averages, because one freak outlier can pull it sideways. Instead, they ran the Mann-Kendall trend test at 95% confidence—a rank-based check that detects upward or downward trends without letting one extreme summer dominate. Separately, Sen's slope estimates the rate of change as the median slope across all pairs of data points. So a trend only survives if it holds steadily.",
+     "style": "",
+     "pages": [
+      34
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So a rural district that never had a weather station next door finally gets its own local baseline instead of borrowing a metro's.",
+     "style": "",
+     "pages": [
+      32,
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's what this grid buys them—a consistent four-decade baseline inside every district, even with that mild summer bias. Next comes deciding what actually counts as heat hazard inside all that data.",
+     "style": "",
+     "pages": [
+      32,
+      33,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Twelve ways heat hits, weighted by twelve experts",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Here's where someone can quietly bake their conclusion into the soup. Shift the dials across highs, lows, rain, and humidity, and you can make Goa jump or Rajasthan jump.",
+     "style": "",
+     "pages": [
+      28,
+      33
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Which is why they didn't toss 12 weather signals into one index equally—if they had, a single afternoon record would count as much as weeks of relentless warmth. They used the Analytic Hierarchy Process, or AHP. Picture 12 specialists from academia and NGOs working through structured pairwise matchups on a 1-to-9 scale, scoring just two indicators at a time. Instead of inventing percentages out of thin air, they answer one concrete question repeatedly: compared with hotter afternoons, how much more does losing a cool night matter?",
+     "style": "",
+     "pages": [
+      28,
+      30,
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Still judgment, not physics. One stubborn voice among those 12 could drag the scorecard toward whatever metric they care about most.",
+     "style": "",
+     "pages": [
+      30
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They blunt an extreme opinion by combining scorecards with geometric means—multiplying and taking roots instead of plain averaging. Then a consistency ratio checks for circular logic: if you rank A over B and B over C, A has to stay ahead of C. Every component cleared the 10% cutoff with plenty of room; Hazard came in at 3.32%, and the other three ranged from under one percent for exposure up to just over four percent for adaptive capacity.",
+     "style": "",
+     "pages": [
+      30
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Consistency only proves nobody contradicted themselves. It doesn't prove the dials match who actually ends up in a hospital bed. What came out on top?",
+     "style": "",
+     "pages": [
+      30,
+      33
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Fair point—AHP checks internal coherence, not mortality on the ground. Still, the resulting weights are telling: very hot days, above the local 95th percentile, take the largest slice at 17%, and very warm nights sit right behind at 15%. Nighttime heat gets nearly equal billing with afternoons.",
+     "style": "",
+     "pages": [
+      33
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That's already a break from standard afternoon alerts. What takes the rest?",
+     "style": "",
+     "pages": [
+      33,
+      34
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Relative humidity increase carries 12%, and hot spell duration—consecutive days when both day and night top their local 90th percentile—takes 10%. Together with warm nights, well over a third of the hazard weight sits in non-peak conditions. Single-day and night peak records sit much lower, while the rest spreads across the 10 hottest days and nights, early onset, late withdrawal, lower rain, and overnight cooling, so no single headline number blinds the map.",
+     "style": "",
+     "pages": [
+      33,
+      34
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "I'm still uneasy about who sat in the room. 12 researchers and NGO specialists, with no state officials or outdoor-worker unions? Who gets consulted shapes what gets funded later.",
+     "style": "pointed",
+     "pages": [
+      28,
+      30
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No government consultations were part of this process, and the report says so upfront. To me, though, putting every weight openly in a table is still better than fixed advisories that silently pretend humidity and warm nights don't count. At least now you can argue with the numbers.",
+     "style": "",
+     "pages": [
+      2,
+      33,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The night shift: when cooling stopped keeping up",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "The sharpest change in India's weather record didn't hit at two in the afternoon. Picture a cramped flat after a punishing May day: the sun finally drops, everyone switches on the ceiling fans hoping the room will breathe before sunrise, and instead the air stays thick and warm straight past 3 a.m. When we talk about heatwaves, we picture noon sun on bare asphalt. Across most of the country, what broke was the overnight reset.",
+     "style": "slower, grounded",
+     "pages": [
+      12,
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Is that just waking up exhausted, or is something physically dangerous happening while you lie there under a fan?",
+     "style": "",
+     "pages": [
+      12,
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's physical strain carrying straight into the next day. Your body handles tough daytime heat mainly by dumping stored heat overnight once air cools down. When nights stay above the local extreme mark, that reset never finishes. Blood vessels keep working hard to cool your core, sleep breaks apart, and cardiovascular and metabolic stress roll directly into morning. |right| That compounds heatstroke risk and worsens diabetes and hypertension—hitting children, older adults, pregnant women, and marginalised communities hardest.",
+     "style": "",
+     "pages": [
+      12,
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Couldn't huge Pacific swings be skewing that recent jump? We had some brutal El Nino summers over those decades.",
+     "style": "",
+     "pages": [
+      12,
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "El Nino and La Nina clearly tug the national line up and down. You can watch it spike sharply in a strong El Nino year like 2016 and dip in a strong La Nina year like 1999. Even looking right past those natural swings, though, both extremes climbed steadily across four decades.",
+     "style": "",
+     "pages": [
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait—if both climbed steadily, did nights actually pull ahead of days on the national line?",
+     "style": "",
+     "pages": [
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Only slightly on the national mean: the slope is 0.20 very warm nights a year versus 0.19 very hot days. Over the last decade versus the baseline, India saw up to 4 extra hot days and 5 extra warm nights each summer.",
+     "style": "",
+     "pages": [
+      42
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Those two slopes sound almost identical. If nights and days are creeping up at nearly the same rate nationally, why treat warm nights as the runaway story?",
+     "style": "puzzled",
+     "pages": [
+      42,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because the national mean hides how unevenly those extra nights spread across districts. Compare the recent decade against the earlier baseline from March through June: nearly 70% of districts—the report phrases it as over that mark in another spot—logged at least 5 additional very warm nights every summer. Only 28% crossed that same mark for very hot days. The report doesn't explicitly explain why the national slopes sit so close while the district shares split more than two to one, though a mean can hide big local hot-day spikes sitting inside fewer districts while gentler night gains cover almost the whole map.",
+     "style": "",
+     "pages": [
+      12,
+      15,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And think who swallows that difference. One household shuts the bedroom door and runs an AC straight till dawn. A family in a tin-roofed room sweats through the dark and still clocks in at 7 a.m.",
+     "style": "quiet, firm",
+     "pages": [
+      12,
+      42
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the bind. Cooling policy written only for midday spikes misses the hours meant for recovery, and underestimates overnight power surges and clinic strain. Warm nights are now a nationwide shift.",
+     "style": "",
+     "pages": [
+      12,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Concrete cities and fragile mountains getting squeezed at both ends",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "I still picture inland plains—Delhi or Jaipur—leading that night chart. A coastal city like Mumbai should get cooled by the sea after dark, and Ladakh isn't losing sleep over summer heat.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Mumbai actually tops the million-plus urban districts in the study. Over that recent decade, Mumbai logged 15 additional very warm nights every summer, ahead of Bengaluru at 11 and Delhi at 6. Think of concrete, asphalt, and tiled roofs as giant storage heaters: they soak up sun all afternoon, then bleed warmth slowly back into narrow streets after dark while high-rises block cooling breezes.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "15 extra nights in Mumbai against 6 in Delhi? I figured the sea would pull heat out. And Chennai is humid, coastal, and packed with concrete too.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's a fair push—Chennai only logged 4 extra warm nights, behind Bhopal and Jaipur at 7 each. Honestly, the report doesn't explain why Mumbai and Chennai diverge so sharply on that count; it attributes the broader metro jump to the urban heat island effect from dense built-up surfaces.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So we don't have the report's reason for separating those two harbours. Is this mainly a problem for the biggest metros, though?",
+     "style": "",
+     "pages": [
+      12,
+      15,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Not anymore. Built-up concrete spread rapidly in smaller growing cities too, like Pune, Kozhikode, and Guwahati. Research cited in the report notes urban heat islands can leave cities 5°C to 10°C warmer than surrounding areas. |mm-hm| Another study estimates urban expansion alone drove a 60% increase in city warming—strongest in eastern tier-II cities—with Indian cities warming twice as fast as the rest of the country.",
+     "style": "",
+     "pages": [
+      11,
+      15,
+      24,
+      44
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "If growing towns pour concrete now with barely any shade or airflow, local councils are practically locking in their own heatwaves before global warming even adds to them.",
+     "style": "",
+     "pages": [
+      15,
+      24,
+      44
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's what bothers me. <breath> To me, that's installing a permanent night heater right before nearly 50% of India is projected to live in cities by 2050. Once those blocks go up, you're stuck with hotter nights for decades.",
+     "style": "dry",
+     "pages": [
+      12,
+      15
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, concrete explains cities. What about Ladakh? There aren't glass towers trapping heat in a cold desert.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Up there, both sides of the clock are jumping together. Across India, over 20% of districts saw more than 5 extra very hot days and 5 extra very warm nights together each year, especially along the west coast and in the far north. Even in traditionally cooler Himalayan regions with lower heat thresholds than the plains, Jammu & Kashmir and Ladakh jumped by over 15 extra days and nights each summer.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And Ladakh isn't just quiet villages anymore—it's meant to anchor a big slice of India's renewable energy build-out.",
+     "style": "",
+     "pages": [
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the worry. The report flags threats to fragile mountain ecosystems and to Ladakh as a renewable energy hub, though it stops short of measuring how much extra load that puts on solar equipment. Either way, old plains-only heat assumptions don't fit smaller booming cities or mountain valleys.",
+     "style": "",
+     "pages": [
+      12,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Longer spells, a shrinking gap, and what comes next",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Put days and nights side by side, and Indian summers look more relentless rather than wildly hotter at noon. The metric here is the diurnal temperature range, or DTR: the gap between afternoon high and dawn low. Normally the ground cools all night until sunrise, carving out a trough. Over the latest decade, that gap narrowed in almost 86% of Indian districts, with only 14% seeing it widen. The sharpest drops were in Punjab, West Bengal, Uttar Pradesh, Bihar, and Haryana—driven mostly by rising night lows alongside a slight decline in daytime highs.",
+     "style": "",
+     "pages": [
+      44
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Afternoon highs dipped slightly in parts of those plains states? That cuts straight against every headline screaming about record May temperatures.",
+     "style": "surprised",
+     "pages": [
+      44
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes, slight dips in daytime highs in parts of those states—and the report just observes that pattern without offering a physical cause. A shrinking DTR still hits hard, though. For people, it links to higher cardiovascular mortality and shifts mosquito breeding cycles for malaria and dengue. For staple crops like wheat, rice, and maize, warmer nights speed up nighttime respiration so plants burn more stored energy, reduce photosynthesis efficiency, and shorten grain filling—quietly pulling yields down.",
+     "style": "",
+     "pages": [
+      44,
+      45
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So farmers lose yield through the back door at night, where television tickers never even look. What about how long those stretches last?",
+     "style": "",
+     "pages": [
+      45
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That day-and-night spell measure from the hazard weights stretched longer by more than 3 days in 38% of Indian districts compared with the earlier baseline.",
+     "style": "",
+     "pages": [
+      45
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Longer spells, right—did the very hottest peaks climb just as sharply?",
+     "style": "",
+     "pages": [
+      45
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Modestly. The average of the ten hottest days rose by 0.4°C to 1°C, while the ten warmest nights climbed slightly higher, up to 1.2°C. |mm-hm| Planning only for a rare shock afternoon misses the grind of longer spells and shrinking recovery windows.",
+     "style": "",
+     "pages": [
+      45
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And that's just what we've lived through. Under heavy future emissions, do models keep squeezing that day-night gap, or do afternoons catch right back up?",
+     "style": "",
+     "pages": [
+      21,
+      43
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report doesn't give a future projection for that day-night gap itself. Stepping outside CEEW's reanalysis into separate modelled projections under a high-emissions scenario called RCP 8.5, one cited projection warns it could bring 70% more warm nights and 55% more warm days, relative to 1976 to 2005.",
+     "style": "",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "70% more warm nights on top of baselines already climbing—so overlapping heat stops being a freak event.",
+     "style": "",
+     "pages": [
+      21
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "<short pause> That same projection sees India's average temperature rising around 4.4°C by 2100. Other cited models warn heatwaves could hit three to four times as often and last nearly twice as long, while three-day overlapping hot day-and-night episodes could jump fourfold by mid-century and twelvefold by century's end. Rare emergencies turn into routine summer weather.",
+     "style": "measured, serious",
+     "pages": [
+      21,
+      43
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "One piece still nags at me. If afternoon highs dipped slightly across parts of Punjab, UP, and Bihar, why do May afternoons on the Indo-Gangetic Plain still feel so suffocating?",
+     "style": "",
+     "pages": [
+      14,
+      44,
+      47
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because everything we've tracked so far only measures air temperature, and leaves out moisture. When relative humidity rises in that same air, sweat evaporates much more slowly off your skin, so your body struggles to shed heat even without a new record on the thermometer. Air temperature alone understates what those summers actually put a body through.",
+     "style": "",
+     "pages": [
+      14,
+      47
+     ]
+    }
+   ]
+  }
+ ],
+ "checked": true
+}
