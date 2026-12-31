@@ -3,3 +3,4 @@
   gemini-4-hydrogen: ReadTimeout after 540 s
   all busy (gemini-4-hydrogen: ReadTimeout), waiting
   gemini-helium: 200 after 86 s
+  gemini-helium: 200 after 101 s
