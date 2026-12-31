@@ -51,3 +51,10 @@
   gemini-transcribe-1: 200 after 2 s
   188 s voiced, 99% heard as written
   part 11 of 12, gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 200 after 33 s
+  gemini-transcribe-1: 200 after 2 s
+  174 s voiced, 97% heard as written
+  part 12 of 12, gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 429 after 0 s
+    10; GenerateRequestsPerDayPerProjectPerModel-FreeTier
+stopped: QuotaExhausted , 14 recordings kept
