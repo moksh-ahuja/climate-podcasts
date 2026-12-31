@@ -1,0 +1,143 @@
+{
+ "issues": [
+  {
+   "turn": 11,
+   "problem": "Describes the 11 kV plants as connecting to an \"11 kV village line,\" which sounds like tapping onto a rural village feeder rather than the substation's 11 kV mains.",
+   "report_says": "PM-KUSUM plants are connected and metered at the 33/11 kV substation's 11 kV mains (or 33 kV for Plant 8), separate from the outgoing domestic and agricultural feeders (e.g., via a 0.6 km link in the representative Plant 9 schematic).",
+   "page": 20,
+   "severity": "minor",
+   "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant connects to an 11 kV village line; only Sehore connects at 33 kV."
+  },
+  {
+   "turn": 17,
+   "problem": "When explaining why comparing Sehore and Damoh is unfair, says only that \"Damoh has slightly fewer panels than its rating.\" That reflects the 4% DC undersizing (0.96 MW vs 1.0 MW rating), but leaves out the report's accompanying finding that Damoh is an incomplete installation built to roughly half its sanctioned capacity.",
+   "report_says": "Plant 2 (Damoh) has 4 per cent undersizing (0.96 MW against a 1.0 MW rating), consistent with field visits confirming incomplete installation—only close to 1 MW installed against a sanctioned capacity of 2 MW.",
+   "page": 36,
+   "severity": "minor",
+   "text": "Partly. All of these 1 or 2 MW units follow the same scheme rules, so the report traces the gap to local grids and how plants are run. But I set you up with an unfair pair there. Sehore has 2.4 MW of panels behind a 2 MW connection. That's 20% extra, and it's called DC oversizing. Panels rarely reach their lab rating outdoors, because heat, haze and a low sun in the morning and evening pull them down, so the extra ones keep the plant near its limit for more of the day. Harda and Barwani do the same, and those three have the highest CUFs in the study. Damoh has slightly fewer panels than its rating. So part of that gap was there before any feeder failed."
+  },
+  {
+   "turn": 51,
+   "problem": "Says the observed 0.96 to 0.99 power factor leaves 'virtually no room for voltage support', loosely conflating the outcome of the PPA's unity power factor mandate with inverter headroom or capability.",
+   "report_says": "The power factor staying at approximately 0.96 to 0.99 indicates operation in UPF control mode as typically mandated under current PPAs, meaning plants export active power with little or no reactive power support. The report notes modern inverters can provide reactive power support via software-level upgrades if rules and compensation allow.",
+   "page": 27,
+   "severity": "minor",
+   "text": "Contract rules typically keep them passive. Holding voltage steady takes two things: active power, which does real work in a farm pump, and reactive power, which acts like pressure steadying the voltage wave. Modern inverters can supply reactive power to prop up dips. But current power purchase agreements typically call for unity power factor mode—1.0, active power only. Across the plants, monthly solar-hour averages stayed roughly between 0.96 and 0.99, leaving virtually no room for voltage support."
+  },
+  {
+   "turn": 63,
+   "problem": "When explaining why Damoh still sits far below Sehore after removing tripping, the turn cites only Sehore's 'extra panels' (DC oversizing) and Damoh's incomplete build, omitting other causes the report credits for the gap: Sehore's robotic module cleaning (weekly dry, fortnightly wet), its stronger 33 kV connection (noted earlier in turn 14), and substandard equipment at Damoh.",
+   "report_says": "Section 4.4 credits Plant 8's (Sehore) consistently higher CUF to both 20% DC oversizing and robotic module cleaning (weekly dry, fortnightly wet), while Plant 2 (Damoh) is 4% undersized (0.96 MW DC vs 1.0 MW AC) with incomplete installation and substandard equipment observed in field visits (pp. 36, 40-41).",
+   "page": 41,
+   "severity": "minor",
+   "text": "Good catch, Kabir, because this is where the meter runs out of answers and field visits step in. First, the two ratios diverge because Damoh's baseline output is already so shrunken—9.7% CUF against Mandsaur's 16.4%—so dividing recoverable rupees by a much smaller income base inflates the percentage share compared with rupees per megawatt. <short pause> Second, fixing tripping doesn't give Damoh the extra panels Sehore has. And when the team walked the site, they found Damoh had been left incomplete: only about 1 MW installed."
+  },
+  {
+   "turn": 65,
+   "problem": "Attributes the 0.96 MW DC against 1.0 MW AC figure to the field visits, slightly merging two parts of the study.",
+   "report_says": "The DC oversizing analysis (Section 3.8, Figure 19) reports 0.96 MW DC against a 1.0 MW AC rating (4% undersizing), while field visits confirmed incomplete installation of close to 1 MW against a sanctioned capacity of 2 MW.",
+   "page": 36,
+   "severity": "minor",
+   "text": "Let's keep the capacities straight. Field visits found 0.96 MW of direct-current panels installed against a 1.0 MW alternating-current plant rating, when 2 MW was originally sanctioned. The main plant table lists Damoh at that smaller rating and uses rated capacity in the CUF formula, though the report doesn't explicitly state whether the per-megawatt rupee figure uses the installed rating or the sanctioned capacity. Either way, Damoh is a compound failure: an incomplete build and heavy December internal shutdowns dragged it down alongside the grid issues."
+  },
+  {
+   "turn": 95,
+   "problem": "Links both regular upkeep and closer coordination with utility staff to fewer tripping events. The report links regular preventive maintenance to fewer trips, whereas close coordination with discom personnel is specifically linked to faster recovery and improved availability.",
+   "report_says": "Plants with regular preventive maintenance showed fewer tripping events and relatively better performance (PDF p. 13). Close coordination with discom personnel during feeder outages and restoration enables faster plant recovery and improved availability (PDF p. 41).",
+   "page": 41,
+   "severity": "minor",
+   "text": "A typical restart at the visited sites takes just 2 to 3 minutes. <laugh> Yet without clear fault labels—separating low grid voltage, feeder cuts, and internal trips—and close coordination with utility staff, recovery slows down and proactive fixes like pre-monsoon branch clearing get overlooked. The report can't measure outage minutes saved by training alone, only that regular upkeep and closer coordination track fewer trips."
+  },
+  {
+   "turn": 107,
+   "problem": "Describes both voltage ride-through and reactive power support as software updates on existing inverters, and says inverters trip at 0.8 without specifying below 0.8 p.u. The report states that reactive power support alone can be achieved via software-level upgrades (citing a separate paper under review), while saying inverters could be configured for ride-through capabilities.",
+   "report_says": "Inverters trip when voltage falls below 0.8 p.u. (PDF p. 19). Reactive power support can be achieved through software-level upgrades alone, without substantial additional infrastructure investment, citing Ghosh, Srivastava and Agarwal 2026; inverters could also be configured for ride-through capabilities so plants stay connected through brief voltage dips and overvoltage events instead of tripping offline (PDF p. 42).",
+   "page": 42,
+   "severity": "minor",
+   "text": "That is the fix I find most practical, because it uses software on inverters already installed—at the four visited plants, string inverters of 250 to 350 kVA. You can update them for voltage ride-through, so they ride past brief dips instead of tripping at 0.8, and reactive power support, to push voltage back up. Madhya Pradesh is already taking initial steps on reactive power."
+  },
+  {
+   "turn": 111,
+   "problem": "Frames the recommendation as asking policymakers to pay for grid upgrades with central schemes or low-interest loans like the USD 460 million ADB loan. The report recommends exploring funding provisions and low-interest financing routes, and the cited ADB loan's title refers to supporting agricultural solarisation in India broadly rather than grid upgrades specifically.",
+   "report_says": "Explore provisions within DRE schemes, or convergence across central schemes, to fund grid infrastructure upgrades, and explore low-interest financing routes, citing ADB 2025 (PDF p. 43). Reference title: ADB Approves $460 Million Loan to Support Agricultural Solarization in India (PDF p. 46).",
+   "page": 43,
+   "severity": "minor",
+   "text": "The report doesn't follow it as far as the consumer, but it's worried about the same bill. States mostly treat solar targets as quotas for the utility to meet, instead of planning them into the grid. So the plants plug in, the feeder needs work, and the bill lands on a utility that never budgeted for it. India already has about 25.3 GW of agricultural solar, and that 60 GW I mentioned is expected by FY2030. So they ask policymakers to pay for grid upgrades through the central schemes, or with low-interest loans like the USD 460 million one from the Asian Development Bank. And I'm with them on that one. Work out who pays for the wires before the plants arrive."
+  },
+  {
+   "turn": 115,
+   "problem": "Says nobody has measured how much downtime better training would save, widening a gap in this study into a claim about all research.",
+   "report_says": "The report recommends joint structured training for discom officials and plant owners and does not quantify downtime savings from training; it does not state that no one has ever measured it.",
+   "page": 44,
+   "severity": "minor",
+   "text": "It might, and the report doesn't put a price on fixing Madhya Pradesh's lines. It asks for a cost-benefit study first. That's one of three things still open. The second is whether a plant should be charged for reactive power at night at all, which is for the regulator to settle. And the third is how much downtime better training would really save. Nobody has measured that."
+  },
+  {
+   "turn": 117,
+   "problem": "Says Damoh went dark for nearly a third of its December sun without qualifying that this refers only to internal plant-side tripping (31.1% of solar hours). Damoh's total tripping in December was 35.7% of solar hours, which is more than a third, not nearly a third. The summary also rounds close to 1 MW installed against 2 MW sanctioned to half never got built, and omits Damoh's grid-side tripping.",
+   "report_says": "At Plant 2 (Damoh) in December, total tripping was 35.7% of solar hours (Figure 10, PDF p. 30), made up of 31.1% plant-side internal tripping (Figure 12, PDF p. 31), 4.5% feeder tripping (Figure 11, PDF p. 31), and 0.1% undervoltage tripping (Figure 13, PDF p. 32). Field visits confirmed only close to 1 MW installed against a sanctioned capacity of 2 MW (PDF p. 36).",
+   "page": 30,
+   "severity": "minor",
+   "text": "At the start, Damoh was just the bad plant next to the good one. Now you can say what happened to it. Half of what was sanctioned never got built. Some of the equipment wasn't good enough. It went dark for nearly a third of its December sun, and there was no routine check that would have caught any of it early. <short pause> None of that shows when you count megawatts. Counting what's been installed is the easy part. A farmer only gets reliable daytime power if somebody keeps checking after the ribbon's been cut."
+  }
+ ],
+ "repeats": [
+  {
+   "turn": 11,
+   "repeats_turn": 5,
+   "what": "Re-introduces the sample of 10 plants across Madhya Pradesh's three distribution companies, already stated in turn 5, before giving the regional split and plant names.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 12,
+   "repeats_turn": 2,
+   "what": "Repeats the weather wrong-guess pattern from turn 2 (cloudier skies or harsher heat), even though turn 3 already said weather is not the main story, narrowing it here to East versus West.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 75,
+   "repeats_turn": 73,
+   "what": "The closing sentence restates turn 73's point that a meter or dashboard alone cannot show what is happening inside the plant yard.",
+   "do": "cut a sentence",
+   "severity": "minor"
+  },
+  {
+   "turn": 92,
+   "repeats_turn": 89,
+   "what": "Kabir suggests holding back final payout until the plant passes an output test as if it were a new alternative, even though Naina already listed milestone-linked payments in turn 89.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 97,
+   "repeats_turn": 71,
+   "what": "Restates the recommendation to track grid availability against the 50-hour cap and pay compensation, already urged in turn 71, though it adds the 98.5% to 98.7% solar-hour availability figure.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 105,
+   "repeats_turn": 27,
+   "what": "Re-explains that a neighbouring-line fault and an upstream outage both show up identically on the meter, already explained in turn 27, though it now ties that limit to deciding whether to buy a bus bar.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 115,
+   "repeats_turn": 85,
+   "what": "Recaps the open regulatory question about charging plants for reactive power at night, already raised in turn 85, without adding anything new.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  },
+  {
+   "turn": 115,
+   "repeats_turn": 95,
+   "what": "Recaps that nobody has measured how much downtime better training would save, already stated in turn 95, without adding anything new.",
+   "do": "reduce it to a few words of callback",
+   "severity": "minor"
+  }
+ ],
+ "summary": "In Madhya Pradesh, two small rural solar plants built under the same national farm-solar scheme run worlds apart: Damoh averages a 9.7% capacity utilisation factor, less than half of Sehore's 23.7%, and loses an estimated 19.8% of its actual income to daytime interruptions. Reading existing 15-minute billing meters across 10 plants alongside field visits, a December 2026 study by the Council on Energy, Environment and Water and state agencies traces the gap to dead rural feeders, sagging tail-end voltage, an incomplete build, and overnight transformer bills. Before India adds another 60 GW of farm solar by FY2030, this episode looks at what breaks after the ribbon is cut and who ends up paying for it."
+}

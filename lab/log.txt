@@ -8,3 +8,6 @@
   gemini-4-hydrogen: ReadTimeout after 540 s
   all busy (gemini-4-hydrogen: ReadTimeout), waiting
   gemini-helium: 200 after 137 s
+  gemini-helium: 200 after 57 s
+10 issues, 8 repeats, 0 serious
+  part 1 of 12, gemini-3.8-flash-tts
