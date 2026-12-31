@@ -48,7 +48,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's the soft spot in the biggest slice. Population density carries 46% of exposure, and with no newer Census, they projected 2011 counts forward to 2022 using the previous decade's growth rates. |mm-hm| Where states carved out new districts later, they split the parent district's population purely by land area—so a fast-growing town can get smoothed out beside empty fields next door.",
+     "text": "That's the soft spot in the biggest slice. Population density carries 46% of exposure, and with no newer Census, they projected 2011 counts forward to 2022 using the previous decade's growth rates. |mm-hm| Where states carved out new districts later, they split the parent district's population trends by land area, then refined the figures with GIS shapefiles, socio-economic reports, and Census handbooks.",
      "style": "",
      "pages": [
       35
@@ -81,10 +81,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's where the 2024 Google building footprints invert the usual picture. Building density takes 36% of exposure, counting structures per 500 square metres—and instead of skyscrapers, it picks up miles of low-rise brick and concrete homes packed edge to edge with zero room for airflow. Layer those three metrics together, and Uttar Pradesh and Bihar light up right beside Mumbai, Delhi, and Kolkata, turning moderate warming into high exposure because so many bodies share so little open air.",
+     "text": "That's where the 2024 Google building footprints change the picture. Building density takes 36% of exposure, counting buildings per 500 square metres—and it captures dense residential and commercial sprawl, not just city skylines, which cuts off natural ventilation and green space. Layer those three metrics together, and Uttar Pradesh and Bihar light up right beside Mumbai, Delhi, and Kolkata on the exposure map, simply because so many people and buildings sit packed together.",
      "style": "",
      "pages": [
-      15,
       35,
       50,
       51
@@ -116,11 +115,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Because longer lives and widespread chronic illness turn moderate humid heat into a medical threat. The fifth National Family Health Survey shows heavy loads of anaemia, hypertension, and diabetes there—and when core body heat climbs, the heart pumps harder toward the skin, destabilising blood pressure and blood sugar. <sigh> Watch one messy slip in the report, though: the summary casually calls the elderly bracket 60-plus, while the method table sets it above 65, carrying 11%.",
+     "text": "Because widespread chronic illness still turns extreme heat into a medical threat, and Kerala's heat hazard is already high to very high—with much of Tamil Nadu moderate to high. The fifth National Family Health Survey tracks anaemia, hypertension, and diabetes there, and high rates of those raise heat-related health risks. <sigh> Watch one slip in the report, though: the summary calls the elderly bracket 60-plus, while the method table sets it above 65, carrying 11%.",
      "style": "",
      "pages": [
       15,
       36,
+      49,
       52
      ]
     },
@@ -135,7 +135,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Agricultural labourers carry 7%, alongside single-digit shares for temporary slum-proxy housing, disability, and Scheduled Caste and Tribe populations, plus two less obvious signals: marginal workers on unstable seasonal pay, and a low sex ratio, because women—especially pregnant and elderly women—face higher heat strain and steeper barriers to care. Built-up sprawl replacing greenery adds another 10%—splitting sensitivity cleanly between southern chronic disease and northern or central outdoor labour.",
+     "text": "Agricultural workers and main cultivators carry 7%, alongside single-digit shares for slum-proxy housing, disability, and Scheduled Caste and Tribe populations. Two quieter signals sit there too: marginal workers with economic instability and limited health access, and a low sex ratio. Built-up sprawl replacing greenery adds 10%—and there's no neat north-south split, since chronic illness hits Punjab and West Bengal too, while Andhra Pradesh shares that outdoor farm risk.",
      "style": "",
      "pages": [
       36,
@@ -146,7 +146,7 @@
     },
     {
      "speaker": "KABIR",
-     "text": "Wait—if it's counting workers and lost greenery, does it also count where heatwaves have actually killed people before?",
+     "text": "If it's counting workers and lost greenery, does it also count where heatwaves have actually killed people before?",
      "style": "",
      "pages": [
       36,
@@ -190,7 +190,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Seven of those twelve indicators—agricultural and marginal workers, slum-proxy housing, disability, sex ratio, and Scheduled Caste and Tribe shares—come straight from 2011 without projection.",
+     "text": "7 of those 12 indicators—agricultural and marginal workers, slum-proxy housing, disability, sex ratio, and Scheduled Caste and Tribe shares—come straight from 2011 without projection.",
      "style": "",
      "pages": [
       36,
@@ -223,7 +223,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The report doesn't claim Bihar or Chhattisgarh are hotter, nor does it publish exact canopy percentages by state; it simply notes Odisha kept higher green cover and blue infrastructure. Inside adaptive capacity, 2024 satellite green cover—measured by NDVI, the Normalised Difference Vegetation Index—and healthcare centres per 1,000 people tie at the top at 19% each. |mm-hm| Which does mean greenery gets counted twice inside vulnerability: losing canopy sits in sensitivity, while remaining trees act here as a buffer.",
+     "text": "The report doesn't claim Bihar or Chhattisgarh are hotter, nor does it publish state canopy figures; it simply notes Odisha had higher green cover and better blue infrastructure. Trees and water don't explain the whole gap, though. The report separately points to Chhattisgarh's large Scheduled Tribe and Scheduled Caste population, facing social and economic discrimination that has limited access to adaptive resources—so comparing it to Odisha brings in social access as well as natural cover. Inside adaptive capacity, 2024 satellite green cover—measured by NDVI, the Normalised Difference Vegetation Index—and healthcare centres per 1,000 people tie at the top at 19% each. |mm-hm| Which does mean greenery gets counted twice inside vulnerability: losing canopy sits in sensitivity, while remaining trees act here as a buffer.",
      "style": "",
      "pages": [
       15,
@@ -310,6 +310,7 @@
      "text": "With 35 indicators laid out across hazard, exposure, and vulnerability, CEEW still has to blend temperatures, Google buildings, anaemia, and tree cover into one national map. Since you can't add degrees Celsius directly to clinic counts, every metric runs through min-max normalisation—putting India's lowest district at 0 and highest at 1, and flipping adaptive capacity upside down so missing trees or clinics count toward higher risk.",
      "style": "",
      "pages": [
+      10,
       38,
       39
      ]
@@ -344,10 +345,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That is the trade-off of multiplication: empty land can't outrank crowded cities, so even low-tier districts aren't heat-safe, just lower comparatively. From those multiplied scores, the team groups districts into 5 tiers from Very Low to Very High using the natural breaks method, and flags any normalised indicator at 0.8 or above as a primary risk driver for district collectors.",
+     "text": "That's the trade-off: empty land can't outrank crowded cities, so low-tier districts aren't heat-safe, just lower comparatively. From those scores, the team sorts districts into 5 tiers from Very Low to Very High using natural breaks, and in high and very high risk districts flags indicators at 0.8 or above as primary drivers in state handbooks.",
      "style": "",
      "pages": [
-      11,
       39
      ]
     },
@@ -362,12 +362,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Honestly, the main report doesn't tell us. We know warm nights, coastal humidity, and a shrinking day-night gap drove Goa's weather hazard, yet the text never spells out which exposure or vulnerability clues hit 0.8 in Goa versus Rajasthan—putting those state breakdowns into separate handbooks not included here. <breath> Either way, the authors warn that swapping even one metric from their 35-indicator recipe shifts borderline districts.",
+     "text": "Honestly, the main report doesn't tell us. Warm nights, coastal humidity, and a shrinking day-night gap drove Goa's weather hazard, yet the text never spells out which exposure or vulnerability clues hit 0.8 in Goa versus Rajasthan—those breakdowns sit in separate handbooks not included here. <breath> Either way, the authors note the index uses a fixed set of 35 indicators, and changing that set could alter the results.",
      "style": "",
      "pages": [
-      11,
-      15,
-      39
+      39,
+      51,
+      52
      ]
     }
    ]
@@ -411,11 +411,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They actually tried to include institutional readiness—whether a district has an active Heat Action Plan—and had to drop it because too few plans are even published in the public domain. Think how lopsided that is: researchers can pull Google satellite building footprints for every district in India, yet they cannot check local cooling plans because governments haven't put them online.",
+     "text": "The authors say they found it hard to measure districts' institutional capacity because of the lack of Heat Action Plans in the public domain—there's no central repository, even though over 100 plans exist. Think how lopsided that is: researchers can pull Google satellite building footprints for every district in India, yet they can't easily track local plans on the ground.",
      "style": "",
      "pages": [
       16,
-      35,
+      23,
       57
      ]
     },
@@ -440,5 +440,6 @@
     }
    ]
   }
- ]
+ ],
+ "checked": true
 }
