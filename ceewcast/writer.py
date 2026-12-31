@@ -95,6 +95,15 @@ def caught(script, show=""):
     return "\n".join(out) or "(none)"
 
 
+UNDATED = re.compile(r"\b(?:(?:this|last) (?:year|summer|winter|monsoon|January|February|March|April|May|June|July|August|September|October|November|December)|earlier this year|new (?:report|map|study))\b")
+
+
+def undated(script):
+    """An old report must not sound like this week's news."""
+    return [(i, f'It says "{m.group()}", but the report is older than the episode and will be heard for years. Give the month or year from the report instead, or leave the time out.')
+            for i, t in enumerate(turns_of(script), 1) for m in [UNDATED.search(t["text"])] if m]
+
+
 def introduced(script, show):
     """Does one of the first turns name the show? Capitals count, as heat reports also say "above normal"."""
     return any(show in t["text"] for t in turns_of(script)[:8])
@@ -313,7 +322,7 @@ class Writer:
             valid = [c for c in verdict["confirmed"] if c["figure"].strip(" %") and 1 <= c["page"] <= len(self.pages)]
             hard, _ = self._figures(script, valid)
             problems = [(x["turn"], f"{x['problem']} The report says: {x['report_says']} (PDF page {x['page']})") for x in verdict["issues"]]
-            problems += hard
+            problems += hard + (undated(script) if attempt < self.cfg["max_repairs"] else [])
             if not problems:
                 script["checked"] = True
                 save(path, script)

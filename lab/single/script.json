@@ -99,7 +99,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant connects to an 11 kV village line; only Sehore connects at 33 kV.",
+     "text": "They aren't an outlier. The study tracks 10 plants across Madhya Pradesh's three distribution companies, or discoms: six in East—including Damoh, Panna, Rewa, and Sagar—two in Central, including Sehore, and two in West, at Mandsaur and Barwani. Almost every plant feeds into its local substation at 11 kV; only Sehore connects at 33 kV.",
      "style": "",
      "pages": [
       9,
@@ -469,7 +469,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Contract rules typically keep them passive. Holding voltage steady takes two things: active power, which does real work in a farm pump, and reactive power, which acts like pressure steadying the voltage wave. Modern inverters can supply reactive power to prop up dips. But current power purchase agreements typically call for unity power factor mode—1.0, active power only. Across the plants, monthly solar-hour averages stayed roughly between 0.96 and 0.99, leaving virtually no room for voltage support.",
+     "text": "Contract rules typically keep them passive. Holding voltage steady takes two things: active power, which does real work in a farm pump, and reactive power, which acts like pressure steadying the voltage wave. Modern inverters can supply reactive power to prop up dips. But current power purchase agreements typically call for unity power factor mode—1.0, active power only. Across the plants, monthly solar-hour averages stayed roughly between 0.96 and 0.99. So they were exporting power and doing almost nothing for the voltage.",
      "style": "",
      "pages": [
       19,
@@ -883,7 +883,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "A typical restart at the visited sites takes just 2 to 3 minutes. <laugh> Yet without clear fault labels—separating low grid voltage, feeder cuts, and internal trips—and close coordination with utility staff, recovery slows down and proactive fixes like pre-monsoon branch clearing get overlooked. The report can't measure outage minutes saved by training alone, only that regular upkeep and closer coordination track fewer trips.",
+     "text": "A typical restart at the visited sites takes just 2 to 3 minutes. <laugh> Yet without clear fault labels—separating low grid voltage, feeder cuts, and internal trips—and close coordination with utility staff, recovery slows down and proactive fixes like pre-monsoon branch clearing get overlooked. The report can't measure outage minutes saved by training alone, only that plants with regular upkeep trip less, and that staying in touch with utility staff gets them back sooner.",
      "style": "",
      "pages": [
       13,
@@ -993,7 +993,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That is the fix I find most practical, because it uses software on inverters already installed—at the four visited plants, string inverters of 250 to 350 kVA. You can update them for voltage ride-through, so they ride past brief dips instead of tripping at 0.8, and reactive power support, to push voltage back up. Madhya Pradesh is already taking initial steps on reactive power.",
+     "text": "That is the fix I find most practical, because it uses the inverters already installed—at the four visited plants, string inverters of 250 to 350 kVA. You can configure them to ride through brief dips instead of tripping when voltage falls below 0.8. And with a software upgrade, they can supply reactive power to push voltage back up. Madhya Pradesh is already taking initial steps on reactive power.",
      "style": "",
      "pages": [
       19,
@@ -1030,7 +1030,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "The report doesn't follow it as far as the consumer, but it's worried about the same bill. States mostly treat solar targets as quotas for the utility to meet, instead of planning them into the grid. So the plants plug in, the feeder needs work, and the bill lands on a utility that never budgeted for it. India already has about 25.3 GW of agricultural solar, and that 60 GW I mentioned is expected by FY2030. So they ask policymakers to pay for grid upgrades through the central schemes, or with low-interest loans like the USD 460 million one from the Asian Development Bank. And I'm with them on that one. Work out who pays for the wires before the plants arrive.",
+     "text": "The report doesn't follow it as far as the consumer, but it's worried about the same bill. States mostly treat solar targets as quotas for the utility to meet, instead of planning them into the grid. So the plants plug in, the feeder needs work, and the bill lands on a utility that never budgeted for it. India already has about 25.3 GW of agricultural solar, and that 60 GW I mentioned is expected by FY2030. So they ask policymakers to look at paying for grid upgrades through the central schemes, and at low-interest loans too. The Asian Development Bank has already approved USD 460 million for farm solar in India. And I'm with them on that one. Work out who pays for the wires before the plants arrive.",
      "style": "",
      "pages": [
       8,
@@ -1068,7 +1068,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "It might, and the report doesn't put a price on fixing Madhya Pradesh's lines. It asks for a cost-benefit study first. That's one of three things still open. The second is whether a plant should be charged for reactive power at night at all, which is for the regulator to settle. And the third is how much downtime better training would really save. Nobody has measured that.",
+     "text": "It might, and the report doesn't put a price on fixing Madhya Pradesh's lines. It asks for a cost-benefit study first. That's one of three things still open. The second is whether a plant should be charged for reactive power at night at all, which is for the regulator to settle. And the third is how much downtime better training would really save, which this study doesn't measure.",
      "style": "",
      "pages": [
       6,
@@ -1088,7 +1088,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "At the start, Damoh was just the bad plant next to the good one. Now you can say what happened to it. Half of what was sanctioned never got built. Some of the equipment wasn't good enough. It went dark for nearly a third of its December sun, and there was no routine check that would have caught any of it early. <short pause> None of that shows when you count megawatts. Counting what's been installed is the easy part. A farmer only gets reliable daytime power if somebody keeps checking after the ribbon's been cut.",
+     "text": "At the start, Damoh was just the bad plant next to the good one. Now you can say what happened to it. Half of what was sanctioned never got built. Some of the equipment wasn't good enough. Trips inside the plant alone cost it nearly a third of its December sun, and there was no routine check that would have caught any of it early. <short pause> None of that shows when you count megawatts. Counting what's been installed is the easy part. A farmer only gets reliable daytime power if somebody keeps checking after the ribbon's been cut.",
      "style": "",
      "pages": [
       13,
