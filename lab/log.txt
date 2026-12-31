@@ -1,2 +1,4 @@
   report uploaded, 10.4 MB
   gemini-helium: 503 after 318 s
+  gemini-4-hydrogen: ReadTimeout after 540 s
+  all busy (gemini-4-hydrogen: ReadTimeout), waiting
