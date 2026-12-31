@@ -1,0 +1,406 @@
+{
+ "segments": [
+  {
+   "heading": "The invisible disaster 2024 made hard to ignore",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Ask almost anyone where Indian summers get truly dangerous and they'll point straight to Rajasthan. Yet on a new map covering the whole country, every single district in Goa sits in the very highest danger band, ahead of almost all of Rajasthan.",
+     "style": "",
+     "pages": [
+      8,
+      9,
+      52
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, Goa? That doesn't sound right at all. Rajasthan bakes, Goa gets a sea breeze and palm trees. If a desert state loses to a coastal one on heat danger, either the climate flipped overnight or the map is measuring something completely different.",
+     "style": "skeptical, amused",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's measuring something different, and that's what we're looking into in this episode of Above Normal: why coastal states like Goa and Kerala can outrank Rajasthan on heat risk, and what it takes to stop policy from preparing only the wrong places. The map comes from a report by the Council on Energy, Environment and Water—CEEW—supported by Rohini Nilekani Philanthropies and HSBC. They scored district-level heat risk across all 734 Indian districts and found that 417 of them, more than half, sit in the high or very high risk bands, holding 76% of India's population. Goa, Kerala, Maharashtra, and Andhra Pradesh tie right at the top because every district in each of those four states lands there. They get that map because they don't stop at afternoon peaks—they multiply local climate extremes by how many people are exposed and how vulnerable they are.",
+     "style": "",
+     "pages": [
+      8,
+      11,
+      52
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Still, I'd have guessed the same as most people before reading that. When I think of heat risk, I picture the dry desert and interior plains like Vidarbha turning into an oven in May—not green, breezy states on the western coast.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Which is a completely fair instinct, especially after last summer. This report came out in May 2025, right on the heels of a brutal 2024 across northern and western India. Churu, Sirsa, and Phalodi all hit 50°C, with Churu touching 50.5°C—its highest in 8 years. Over in Delhi, Mungeshpur, Narela, and Najafgarh neared 50°C on 28 May, before the capital recorded its warmest night ever at 35.2°C. |mm-hm| Factories shortened their shifts, hospitals filled with suspected heatstroke cases, and on 18 June power engineers warned of potential blackouts as cooling demand spiked all at once.",
+     "style": "",
+     "pages": [
+      8,
+      9,
+      17,
+      18
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And that shift-cutting part is what bothers me. When a factory shortens a May shift, a salaried manager looks at lower output and a dip in orders. Daily-wage workers and delivery riders just lose that day's pay, and there's no blown-off roof to trigger relief.",
+     "style": "",
+     "pages": [
+      8,
+      9,
+      17
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's why researchers call heat an invisible disaster. A cyclone knocks down walls and hands you a photograph for the evening news, whereas heat works quietly through the body, the grid, and the workplace at the same time. In April 2024 alone, India's weather office forecast around 20 heatwave days against the usual 4 to 8. Across the whole summer, India logged 536 heatwave days across its meteorological subdivisions, exposing over a billion people in 23 states. And those May factory cutbacks contributed to a three-month low in manufacturing orders. It isn't even a one-off bad year—by April 2025, more than 10 states were already back into severe heatwaves.",
+     "style": "",
+     "pages": [
+      8,
+      9,
+      17,
+      18,
+      21
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even with that, I have to push back a bit on the human toll. Whenever I've heard official Indian figures for heat deaths over the last couple of decades, they've always sounded relatively small compared with big floods or cyclones—tens of thousands over many years, not hundreds.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "They do look small on paper: India officially recorded 24,223 heat-related deaths from 1992 to 2015. The report itself warns how hard heat deaths are to attribute, because heat quietly worsens underlying heart or kidney problems without leaving an obvious wreck behind. Step back globally and heatwaves killed roughly 489,000 people a year between 2000 and 2019, and the World Health Organization found Asia accounted for 45% of those deaths. Even inside this one report, counting 2024 wasn't tidy: the opening summary cites more than 44,000 heatstroke cases nationwide, while a box a few pages later cites over 48,000 suspected cases, both drawing on the same Patel et al. paper from 2024.",
+     "style": "",
+     "pages": [
+      9,
+      17,
+      18,
+      21,
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That discrepancy is tiny next to the undercounting problem, honestly. If you can't even cleanly count who died from the heat, it's pretty easy to underestimate who ends up carrying the economic bill too.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Right, and the burden lands unevenly depending on what someone's day looks like. The report flags outdoor workers—agricultural labourers, construction workers, gig riders, delivery staff, and police personnel—alongside older adults, young children, pregnant women, people with chronic illnesses, slum dwellers, and marginalised communities. <short pause> Further out, the compounding economic bill gets steep. The report cites modelled estimates from earlier global studies—the International Labour Organization in 2019 and McKinsey in 2020, not measurements from this CEEW dataset—warning that by 2030 heat stress could cost India the equivalent of 35 million full-time jobs and 4.5% of GDP.",
+     "style": "",
+     "pages": [
+      9,
+      17,
+      18,
+      21,
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Okay, so if heat is hitting hospitals, grids, orders, and wages all at once—and it came right back in April—treating it like one bad week in the desert clearly isn't going to cut it.",
+     "style": "",
+     "pages": [
+      8,
+      9,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Heatwave, heat stress, and heat risk are not the same word",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "That brings us to the first thing the report clears up before touching the map. People toss around three phrases—heatwave, heat stress, and heat risk—as if they mean the same thing. Picture a construction worker or a farmer working outdoors in late May, and an older resident sitting upstairs with a heart condition. The exact same afternoon weather alert flashes on both phones. What happens inside their bodies, and how fast they can cool down or reach a clinic, couldn't look more different.",
+     "style": "",
+     "pages": [
+      19,
+      20
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Sure, one person is in direct sun hauling bricks and the other isn't. Though I wonder if splitting those three terms really changes anything on the ground, or if it's mostly careful think-tank vocabulary.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It sounds academic until you notice what governments actually write plans for. A heatwave is purely a weather event—an unusually hot stretch in the air—and there isn't even one global rule for calling one. The World Meteorological Organization defines it as 5 or more consecutive days where the daily maximum sits 5°C above the average maximum, while the United States, Japan, Brazil, and South Africa each pick their own cutoffs. |right| That tells you about the sky, nothing about the street.",
+     "style": "dry, matter-of-fact",
+     "pages": [
+      19,
+      20
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, so heat stress is the piece that moves indoors—or rather, inside the person.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes, inside a human or an animal body. Once core body temperature rises past 37°C, the body can't shed excess heat properly anymore. That triggers cramps and exhaustion, and if core temperature pushes past 40°C, you're looking at life-threatening heatstroke. So two people standing in the same weather event can experience completely different levels of heat stress depending on exertion, shade, hydration, and existing health.",
+     "style": "",
+     "pages": [
+      19,
+      20
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Which leaves heat risk as the biggest circle around both—who's actually standing there and whether anything can cushion them when their body hits that wall.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the whole distinction. Heat risk combines the physical heat hazard in the air, the exposure of people or assets sitting in its path, the vulnerability of those people, and the capacity of households and local systems to cope and adapt. To me, keeping those three words straight matters because policies quietly get built for the wrong one—writing plans for thermometer spikes on television instead of for bodies that can't cool down. Put it that way, a milder weather event in a crowded city or a neighbourhood full of fragile residents can carry higher risk than an extreme reading in an empty desert. And Goa versus Rajasthan stops looking absurd and starts looking testable.",
+     "style": "",
+     "pages": [
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why a fixed thermometer rule misses Goa and Kerala",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Fair enough. Still, even before you get to crowds or clinics, you still have to measure the weather hazard itself. And I've always assumed India's official heatwave alerts are pretty straightforward—once a town crosses a high afternoon number, the warning goes out.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's how the India Meteorological Department—IMD—traditionally works. Under its official criteria, a weather station has to cross a fixed absolute floor first: 40°C in the plains, 37°C on the coasts, or 30°C in the hills. On top of that, it has to sit 4.5°C to 6.4°C above its 1981 to 2010 normal for a heatwave, or more than 6.4°C above for a severe one, across at least two stations in a subdivision for two straight days. |mm-hm| Or it gets declared automatically the moment the afternoon hits 45°C, and severe at 47°C.",
+     "style": "",
+     "pages": [
+      12,
+      20,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hold on, though—the IMD already has a lower floor for the coasts than the plains. Why wouldn't that be enough to catch places like Goa or Kerala?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because a fixed number still misses two things: how local people actually acclimatise, and how hot it stays outside those afternoon triggers. Think of a coastal town in Goa or Kerala next to a town in Rajasthan. Along the coast, bodies, homes, and vegetation are tuned to a much tighter, milder temperature band than in the desert, so what counts as an ordinary afternoon in Churu sits completely outside normal experience on the west coast. So CEEW switches to district-specific 95th percentile thresholds for the March-to-June summer season.",
+     "style": "",
+     "pages": [
+      12,
+      20,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hang on—translate that into plain air temperature. You're basically ignoring the fixed floor and grading each district only against itself?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Pretty much. You line up a district's own historical summer temperatures from 1982 to 2011. The 95th percentile is the line that 95% of those past summer days stayed below. Anytime a district crosses its own line, that counts as locally unusual heat—even if the thermometer never gets anywhere near 45°C. And it isn't some fringe academic trick either; the report notes IMD itself has recently started issuing percentile alerts at the 90th, 95th, and 98th levels, alongside warm-night and hot-humid warnings.",
+     "style": "",
+     "pages": [
+      12,
+      20,
+      41
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, I get the logic, but doesn't calling a milder coastal afternoon extreme risk watering down the word? If someone in Delhi hears Goa crossed a threshold, they'll picture Churu, when the actual degrees on the thermometer are much lower.",
+     "style": "dubious, probing",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the real trade-off, and percentiles genuinely don't tell you whether one district feels hotter in absolute degrees than another. They only tell you whether a place is hotter than its own past. <breath> The report relies on this relative approach because the World Health Organization, the World Meteorological Organization, and IMD all endorse it for capturing acclimatisation. Human bodies, buildings, and power demand adjust to local climate baselines, so a sharp jump above what a region has historically handled strains people there even when the absolute reading sounds tame to someone from Delhi. Once you drop the universal thermometer rule, the map opens up well beyond the northwest desert.",
+     "style": "",
+     "pages": [
+      12,
+      20,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Putting hazard, exposure, and vulnerability into one district score",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Okay, so local baselines fix the hazard piece. Now you still have to turn that into a risk score—and frankly, since we constantly hear that big cities bake worse than surrounding towns, I'm surprised they didn't just map Indian cities.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The report actually agrees cities warm faster. Still, picture a district collector's office rather than a weather observatory. That office has to decide where to fund cooling, water, or clinics inside fixed administrative boundaries—and India's big national surveys line up with those exact borders. So CEEW ran its Heat Risk Index across all 734 districts, using Survey of India boundaries as of March 2025, for two practical reasons: disaster governance lives at the district scale, and consistent nationwide demographic and health data from Census 2011 and the National Family Health Survey 2019–21—NFHS-5—only exist at district scale.",
+     "style": "",
+     "pages": [
+      10,
+      11,
+      26,
+      27
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "I can see the practicality for funding, though relying on Census data from over a decade ago feels like a bit of a blind spot when Indian districts have grown and changed so fast since then.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It is a limit, and we haven't even got to the projected numbers or the 35 individual indicators and how experts weighted them yet—this part just sets up the skeleton. Honestly, though, I like the district choice. A sharp city-only map looks impressive at launch, and then leaves state disaster managers completely blind across rural districts where outdoor farm workers and primary clinics actually sit.",
+     "style": "",
+     "pages": [
+      10,
+      11,
+      26,
+      27
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And once you're at district level, how do you stop a big city district from just winning automatically because it has more people packed in? Crowd size isn't the same as fragility.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's precisely why CEEW uses the Intergovernmental Panel on Climate Change Fifth Assessment Report framework—IPCC AR5—from 2014, which India's Department of Science and Technology also endorses for national climate assessments. In the older Fourth Assessment framework from 2007, exposure was folded inside vulnerability. That blurred how much of a crisis came from people simply being packed into a hot place versus how poorly they could cope. AR5 pulls them apart so risk becomes a function of hazard, exposure, and vulnerability. |mm-hm| And vulnerability itself splits into two: sensitivity, which is who gets hit harder like older adults or people with chronic conditions, and adaptive capacity, which is what helps absorb the blow like healthcare proximity or insurance.",
+     "style": "",
+     "pages": [
+      10,
+      11,
+      26,
+      27
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So you end up with three separate layers sitting over every district—not just a weather map with people painted on top. That explains how a coastal or densely populated or medically fragile state can climb right past a hotter desert one.",
+     "style": "",
+     "pages": [
+      10,
+      11,
+      26,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Reading the actual map—and catching a slip inside the report",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Lay that finished map across India and the deep red and orange spill far beyond the Thar Desert and Vidarbha. The entire western coast glows from Gujarat down through Maharashtra, Goa, and Kerala, alongside Andhra Pradesh, Tamil Nadu, Karnataka, Delhi, and a heavy belt across the northern plains. Out of those 417 districts in the top two bands—about 57% of the country's total—266 sit in very high risk and 151 sit in high risk. Another 201 districts fall in moderate, and 116 are low or very low.",
+     "style": "",
+     "pages": [
+      11,
+      52,
+      53
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Right, so more than half the districts and about three-quarters of India's people sit in those top two bands. Let's get back to where we started, though—how does that four-state tie at the top actually break down inside?",
+     "style": "",
+     "pages": [
+      11,
+      52
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Look at the share of districts in high or very high risk, and four states tie at Rank 1 at 100%. The split inside that tie is striking. Goa has 100% of its districts in very high risk. Kerala has 93% very high and the rest high. Maharashtra has 78% very high and the rest high. And Andhra Pradesh has 38% very high, with the remaining 62% in high.",
+     "style": "",
+     "pages": [
+      52,
+      53
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hold on. Let me be stubborn for a second about Goa. Does every district in Goa landing in very high risk mean standing outside in Goa feels worse than standing in Churu at noon?",
+     "style": "skeptical, firm",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No—and the report is careful about that. This index ranks districts relative to each other on combined hazard, exposure, and vulnerability, not on peak dry heat. Even districts labelled low or very low aren't heat-safe; they're just lower compared with the rest of the country. Right behind those top four sit Gujarat at Rank 2, with 97% of its districts in the top two bands—mostly very high, at 76%. Rajasthan sits at Rank 3 at 94%, yet only 21% of Rajasthan's districts land in very high risk, with the remaining 73% in high.",
+     "style": "",
+     "pages": [
+      52,
+      53
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That's a huge difference in severity inside the same headline ranking. I'd have thought big northern plains states like Uttar Pradesh and Bihar would sit directly behind Rajasthan, just given their size and how punishing summers get there.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The south stays ahead of them too. Karnataka takes Rank 4 at 93%, and Tamil Nadu takes Rank 5 at 89%, ahead of Uttar Pradesh at 76% and Bihar at 74%.",
+     "style": "",
+     "pages": [
+      52,
+      53
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And Telangana, Madhya Pradesh, and Punjab presumably sit somewhere below that northern pair?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Yes—Telangana and Madhya Pradesh both sit at 70%, and Punjab at 59%. Among union territories, Dadra and Nagar Haveli is 100% very high, Daman and Diu is 100% high, and Delhi ties them at Rank 1 with 55% very high and the rest high. Meanwhile Chandigarh and Ladakh sit completely in moderate, and Lakshadweep is 100% very low. <sigh> One small thing that annoyed me right at the front of the report: the executive summary lists the ten highest-risk states and union territories and leaves out Karnataka at Rank 4 and Bihar at Rank 7, even though both sit higher than Madhya Pradesh and Uttar Pradesh in the full ranking table. It even misspells co-author Keerthana Anthikat Suresh's surname as Sukesh on the credits and bio pages. Small slips don't sink the map, to be fair, though they make readers work harder to trust a headline list.",
+     "style": "slightly annoyed, dry",
+     "pages": [
+      2,
+      11,
+      52,
+      53,
+      66
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Fair criticism. Still, zooming out from the typo, putting 76% of India's people in high or very high risk turns extreme heat from a regional desert problem into a national one that covers the western coast, the south, and the metros. We've got the finished map now and the rulebook behind it—though we still haven't seen what actually shifted in the weather records themselves to push coastal places and cities upward.",
+     "style": "",
+     "pages": [
+      11,
+      52,
+      53
+     ]
+    }
+   ]
+  }
+ ]
+}

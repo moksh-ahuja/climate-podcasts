@@ -1,0 +1,820 @@
+{
+ "thesis": "Extreme heat risk in India is no longer confined to dry afternoon peaks in desert and central plains states: once warm nights, shrinking day-night temperature gaps, rising humidity, dense urban construction, and health vulnerabilities are combined across all 734 districts, coastal and humid states like Goa and Kerala top the risk map alongside Maharashtra and Andhra Pradesh, exposing heat action plans and disaster funds that remain built around daytime thermometers.",
+ "argument": [
+  "Most people expect India's worst heat risk to sit in the dry desert and interior plains that hit 50°C on summer afternoons, like Rajasthan or Vidarbha.",
+  "Yet CEEW's composite Heat Risk Index across all 734 Indian districts finds that 417 districts (about 57%), home to 76% of India's population, face high or very high risk, and humid coastal states such as Goa (100% of districts in very high risk) and Kerala (93% very high, 7% high) top the ranking alongside Andhra Pradesh and Maharashtra.",
+  "That surprise happens because nighttime heat is climbing faster than daytime peaks: over 2012-2022 versus 1982-2011, roughly 70% of districts logged at least five extra very warm nights per summer versus 28% for very hot days, while the diurnal temperature range narrowed in nearly 86% of districts and concrete cities like Mumbai added 15 warm nights a summer.",
+  "At the same time, summer relative humidity rose more than 4 percentage points in half of Indian districts, pushing the agriculturally crucial Indo-Gangetic Plain from a dry 30-40% baseline toward 40-50% and slowing the body's ability to cool through sweating.",
+  "Physical heat alone still does not decide who suffers most: risk multiplies hazard by exposure (people, Google-mapped buildings, district GDP) and vulnerability, so pre-existing conditions like diabetes, hypertension and anaemia drive risk in Kerala, Tamil Nadu, Karnataka and Punjab, outdoor farm work and fatal heat history drive it in Andhra Pradesh, while strong green cover and water bodies keep Odisha relatively better cushioned.",
+  "The policy catch is that India's preparedness ignores almost all of this: among 37 heat action plans audited externally, 95% lacked risk and vulnerability assessments and 67% tracked only daytime temperature, and heatwaves remain locked out of at least 70% of India's disaster funding pool unless states formally notify them locally.",
+  "The report urges states to shift to second-generation heat action plans incorporating warm nights, humidity and demographics, deploy State Disaster Mitigation Fund money for cooling and early warnings, notify heatwaves as state-specific disasters where over half of districts are at high or very high risk, pilot regional parametric heat insurance, and build a national open-access plan repository."
+ ],
+ "short_title": "India's district heat risk",
+ "evidence": [
+  {
+   "id": "e01",
+   "kind": "context",
+   "statement": "Published May 2025 by the Council on Energy, Environment and Water (CEEW), supported by Rohini Nilekani Philanthropies and HSBC; authors are Shravan Prabhu, Keerthana Anthikat Suresh (spelled Sukesh on p.2 and p.66), Srishti Mandal, Divyanshu Sharma, and Vishwas Chitale.",
+   "pages": [
+    1,
+    2,
+    3,
+    66,
+    67
+   ],
+   "core": true
+  },
+  {
+   "id": "e02",
+   "kind": "finding",
+   "statement": "Across 734 Indian districts (Survey of India boundaries as of March 2025), 417 districts (about 57%) are at high or very high heat risk (151 high, 266 very high), housing 76% of India's total population; 201 districts are moderate and 116 are low or very low.",
+   "pages": [
+    11,
+    55
+   ],
+   "core": true
+  },
+  {
+   "id": "e03",
+   "kind": "finding",
+   "statement": "In Table 6 state rankings by percentage of districts in high and very high risk, four states tie at Rank 1 with 100% high or very high: Goa (100% very high), Kerala (93% very high, 7% high), Maharashtra (78% very high, 22% high), and Andhra Pradesh (38% very high, 62% high). Gujarat is Rank 2 (97%: 76% very high, 21% high), Rajasthan Rank 3 (94%: 21% very high, 73% high), Karnataka Rank 4 (93%: 33% very high, 60% high), Tamil Nadu Rank 5 (89%: 46% very high, 43% high), Uttar Pradesh Rank 6 (76%), Bihar Rank 7 (74%), Telangana Rank 8 (70%), Madhya Pradesh Rank 9 (70%), and Punjab Rank 10 (59%).",
+   "pages": [
+    52,
+    53
+   ],
+   "core": true
+  },
+  {
+   "id": "e04",
+   "kind": "finding",
+   "statement": "Among union territories in Table 6, Dadra & Nagar Haveli (100% very high), Daman & Diu (100% high), and Delhi (55% very high, 45% high) tie at Rank 1; Puducherry is Rank 2 (75% high or very high); Jammu & Kashmir Rank 4 (5% high); Chandigarh and Ladakh are 100% moderate; Lakshadweep is 100% very low.",
+   "pages": [
+    53
+   ],
+   "core": false
+  },
+  {
+   "id": "e05",
+   "kind": "caveat",
+   "statement": "The Executive Summary text lists the top ten states and UTs as Delhi, Maharashtra, Goa, Kerala, Gujarat, Rajasthan, Tamil Nadu, Andhra Pradesh, Madhya Pradesh, and Uttar Pradesh, omitting Karnataka (Rank 4) and Bihar (Rank 7) that appear higher in Table 6.",
+   "pages": [
+    11,
+    52
+   ],
+   "core": false
+  },
+  {
+   "id": "e06",
+   "kind": "context",
+   "statement": "2024 was the hottest year globally since records began; Asia accounted for 45% of global heat-related deaths between 2000 and 2019 (WHO 2024), and globally heatwaves killed around 489,000 people annually in 2000-2019 (UN 2024). In India, annual average temperature rose 0.15°C per decade between 1951 and 2016 (Krishnan et al. 2020), over 24,000 heat deaths (24,223 in Figure 1) were recorded in 1992-2015 despite attribution challenges, and over a billion people face heatwaves annually (IMD 2023).",
+   "pages": [
+    9,
+    17,
+    18
+   ],
+   "core": false
+  },
+  {
+   "id": "e07",
+   "kind": "context",
+   "statement": "Economic stakes cited in the report: India could lose the equivalent of 35 million full-time jobs and experience a 4.5% reduction in GDP by 2030 due to heat stress (ILO / Kjellstrom et al. 2019; McKinsey 2020 separately cited for 4.5% GDP at risk). Globally, heatwaves cost about USD 16 trillion (1992-2013), cut agricultural production by 21% with drought, raised >65 mortality by ~85% (2000-04 to 2017-21), and by 2050 nearly 2.2 billion children will face frequent heatwaves (UNICEF 2024).",
+   "pages": [
+    6,
+    8,
+    9,
+    18
+   ],
+   "core": true
+  },
+  {
+   "id": "e08",
+   "kind": "context",
+   "statement": "In India's 2024 heatwave (its longest recorded since 2010), 23 states saw over a billion people exposed and 536 heatwave days were logged across meteorological subdivisions; Churu (Rajasthan) hit 50.5°C (8-year high), Churu/Sirsa/Phalodi reached 50°C, Delhi areas neared 50°C on 28 May and Delhi recorded its warmest night ever at 35.2°C. Manufacturing cut working hours in May (3-month low in new orders) and power engineers warned of potential blackouts on 18 June. Note internal discrepancy: Executive Summary cites more than 44,000 heatstroke cases while Box 1 cites over 48,000 suspected heatstroke cases (both citing Patel et al. 2024). By April 2025, over 10 states had already seen severe heatwaves.",
+   "pages": [
+    9,
+    21,
+    22
+   ],
+   "core": true
+  },
+  {
+   "id": "e09",
+   "kind": "context",
+   "statement": "The report distinguishes three terms: heatwave (an unusually hot weather period, lacking a universal definition; WMO uses 5+ consecutive days >5°C above average maximum), heat stress (body temperature exceeding 37°C, impairing cooling; above 40°C causes heatstroke), and heat risk (interplay of heat hazard, exposure, vulnerability, and adaptive capacity).",
+   "pages": [
+    19,
+    20
+   ],
+   "core": true
+  },
+  {
+   "id": "e10",
+   "kind": "context",
+   "statement": "India Meteorological Department (IMD) official heatwave criteria require daytime maximum temperature reaching 40°C (plains), 37°C (coasts), or 30°C (hills), plus a departure from the 1981-2010 normal of 4.5-6.4°C (heatwave) or >6.4°C (severe), across at least 2 stations in a subdivision for 2 consecutive days; or directly at >=45°C (heatwave) and >=47°C (severe). Recently IMD also began issuing district-wise 90th, 95th and 98th percentile alerts plus warm night and hot/humid weather warnings.",
+   "pages": [
+    20
+   ],
+   "core": true
+  },
+  {
+   "id": "e11",
+   "kind": "method",
+   "statement": "The Heat Risk Index (HRI) adopts the IPCC Fifth Assessment Report (AR5, 2014) framework, defining Risk as a function of Hazard x Exposure x Vulnerability (with Vulnerability split into Sensitivity and Adaptive Capacity). Unlike AR4 (2007), which folded exposure inside vulnerability, AR5 separates exposure out to explicitly calculate risk. This approach is endorsed by India's Department of Science and Technology.",
+   "pages": [
+    10,
+    26,
+    27
+   ],
+   "core": true
+  },
+  {
+   "id": "e12",
+   "kind": "method",
+   "statement": "Instead of fixed temperature cutoffs like 40°C, CEEW uses district-specific 95th percentile thresholds (temperatures exceeded only 5% of the time in the 1982-2011 baseline) for the March-June summer months, reflecting local climate and acclimatisation. Districts were chosen as the analysis unit because disaster governance sits at district scale and consistent socio-economic data are only available there.",
+   "pages": [
+    11,
+    12,
+    41
+   ],
+   "core": true
+  },
+  {
+   "id": "e13",
+   "kind": "method",
+   "statement": "Heat hazard trends (1982-2022) use the Indian Monsoon Data Analysis and Assimilation (IMDAA) reanalysis dataset at 12 km resolution (hourly data resampled to daily), produced by the UK Met Office, NCMRWF, and IMD under the National Monsoon Mission. Reanalysis merges weather prediction models with satellite and station observations; compared with IMD observations, IMDAA shows a slight cool bias in winter and warm bias in summer (Rani et al. 2021). It was also validated against the 100 km IMD observational grid (Srivastava et al. 2009).",
+   "pages": [
+    10,
+    32,
+    33,
+    41
+   ],
+   "core": true
+  },
+  {
+   "id": "e14",
+   "kind": "method",
+   "statement": "Twelve hazard indicators (Table 3) capture frequency, intensity, duration, humidity, and rainfall: very hot days >95th pct Tmax (H1, 17% weight), very warm nights >95th pct Tmin (H2, 15%), relative humidity increase (H3, 12%), hot spell duration where both Tmax and Tmin >90th pct (H4, 10%), declining diurnal temperature range (H5, 6%), peak daytime/nighttime temps (H6 4%, H7 5%), avg of 10 hottest days/nights (H8 7%, H9 7%), early onset in March (H10, 7%), delayed withdrawal in June (H11, 6%), and decrease in summer rainfall (H12, 4%).",
+   "pages": [
+    33,
+    34
+   ],
+   "core": true
+  },
+  {
+   "id": "e15",
+   "kind": "method",
+   "statement": "Indicator weights across Hazard, Exposure, Sensitivity, and Adaptive Capacity were set via the Analytic Hierarchy Process (AHP): 12 stakeholders from academia and NGOs scored pairwise comparisons on Saaty's 1-9 scale, aggregated using geometric means. All consistency ratios were below the 10% reliability threshold: Hazard 3.32%, Exposure 0.79%, Sensitivity 1.58%, Adaptive Capacity 4.33%.",
+   "pages": [
+    10,
+    28,
+    29,
+    30
+   ],
+   "core": true
+  },
+  {
+   "id": "e16",
+   "kind": "method",
+   "statement": "Hazard indices were calculated using Python's Xclim and Xarray libraries, aggregated to 734 districts via spatial zonal statistics, and tested for statistically significant 40-year monotonic trends using the non-parametric Mann-Kendall test (95% confidence level, p < 0.05) and Sen's slope estimator.",
+   "pages": [
+    32,
+    34,
+    35
+   ],
+   "core": false
+  },
+  {
+   "id": "e17",
+   "kind": "finding",
+   "statement": "Over the last decade (2012-2022) compared with the 1982-2011 baseline, nearly 70% of Indian districts (over 70% on ES p.7 and main text p.35) experienced at least 5 additional very warm nights per summer (March-June), whereas only 28% of districts experienced 5 or more additional very hot days.",
+   "pages": [
+    12,
+    13,
+    15,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e18",
+   "kind": "finding",
+   "statement": "On a national average over 1981-2022 (Figure 13), heat extremes rose linearly, with very warm nights increasing slightly faster (trend slope 0.20, up to 5 more per summer in 2012-2022) than very hot days (slope 0.19, up to 4 more per summer). Year-to-year swings follow El Nino (spikes in 1997, 2016) and La Nina (dips in 1989, 1999, 2011).",
+   "pages": [
+    42,
+    43
+   ],
+   "core": false
+  },
+  {
+   "id": "e19",
+   "kind": "context",
+   "statement": "Warmer nights prevent the human body from cooling down and recovering after intense daytime heat, raising heatstroke risk and worsening non-communicable diseases such as diabetes and hypertension, especially for children, the elderly, pregnant women, and marginalised groups.",
+   "pages": [
+    12,
+    42
+   ],
+   "core": true
+  },
+  {
+   "id": "e20",
+   "kind": "finding",
+   "statement": "The rise in very warm nights is sharpest in million-plus urban districts driven by the urban heat island effect (concrete absorbing heat by day and releasing it at night): Mumbai recorded 15 additional very warm nights per summer, Bengaluru 11, Bhopal 7, Jaipur 7, Delhi 6, and Chennai 4.",
+   "pages": [
+    12,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e21",
+   "kind": "context",
+   "statement": "Indian cities are warming twice as fast as the rest of the country, with urban expansion alone driving a 60% increase in warming (strongest in eastern tier-II cities; Sethi and Vinoj 2024). Urban areas can be 5-10°C warmer than surroundings (WMO 2024), built-up areas expanded rapidly during 2005-2023 in tier II and III cities (including Pune, Thoothukudi, Kolhapur, Mysuru, Kozhikode, Ajmer, Gurugram, Guwahati), and nearly 50% of India's population is projected to live in cities by 2050 (UN-DESA 2018).",
+   "pages": [
+    11,
+    12,
+    15,
+    24,
+    43,
+    44
+   ],
+   "core": false
+  },
+  {
+   "id": "e22",
+   "kind": "finding",
+   "statement": "More than 20% of districts saw simultaneous rises of more than 5 extra very hot days and more than 5 extra very warm nights annually, notably along the western coast and in Jammu & Kashmir and Ladakh. In both J&K and Ladakh (a key renewable energy hub), very hot days and very warm nights each rose by over 15 per summer.",
+   "pages": [
+    12,
+    43
+   ],
+   "core": true
+  },
+  {
+   "id": "e23",
+   "kind": "finding",
+   "statement": "The diurnal temperature range (DTR, gap between daytime maximum and nighttime minimum) narrowed in almost 86% of Indian districts during 2012-2022 versus 1982-2011; only 14% saw an increase. Sharpest drops occurred in Punjab, West Bengal, Uttar Pradesh, Bihar, and Haryana, driven primarily by rising nighttime minimums plus slight daytime maximum dips.",
+   "pages": [
+    44,
+    45
+   ],
+   "core": true
+  },
+  {
+   "id": "e24",
+   "kind": "context",
+   "statement": "A declining DTR is linked to higher all-cause and cardiovascular mortality, affects mosquito breeding cycles for malaria and dengue, shortens grain-filling duration in staple crops (wheat, rice, maize) lowering yields, and raises nighttime plant respiration losses.",
+   "pages": [
+    45
+   ],
+   "core": false
+  },
+  {
+   "id": "e25",
+   "kind": "finding",
+   "statement": "Hot spell duration (consecutive days where both Tmax and Tmin top the 90th percentile) increased by more than 3 days in 38% of districts (notably Gujarat, Punjab, Karnataka, Tamil Nadu, Delhi, UP, MP, Rajasthan), whereas peak intensity rose modestly: the average of the 10 hottest days rose 0.4-1°C and the 10 warmest nights rose 0.4-1.2°C. Separately, under high emissions (RCP 8.5), India's avg temp could rise 4.4°C by 2100 with 55% more warm days and 70% more warm nights (vs 1976-2005), heatwaves 3-4x more frequent and nearly double in duration (MoES 2024), and 3-day concurrent hot day/night episodes 4x by mid-century and 12x by 2100 (Mukherjee and Mishra 2018).",
+   "pages": [
+    21,
+    43,
+    45
+   ],
+   "core": true
+  },
+  {
+   "id": "e26",
+   "kind": "context",
+   "statement": "Relative humidity (RH) is the ratio of actual vapour pressure to saturation vapour pressure (e/es). When body temperature exceeds 37°C, sweating removes heat via evaporation; high RH means air holds less room for extra moisture, slowing evaporation and compounding heat stress.",
+   "pages": [
+    14,
+    46,
+    47
+   ],
+   "core": true
+  },
+  {
+   "id": "e27",
+   "kind": "method",
+   "statement": "Steadman's heat index (perceived temperature) has limited validity in interior Central and Northwest India where summer temperatures exceed 26°C and RH often drops below 40%. Unlike ERA5 reanalysis (which derives RH from dew point temperature), IMDAA directly incorporates RH across the Indian grid.",
+   "pages": [
+    47,
+    48
+   ],
+   "core": false
+  },
+  {
+   "id": "e28",
+   "kind": "finding",
+   "statement": "Average summer relative humidity increased by more than 4% in 50% of Indian districts during 2012-2022 versus 1982-2011. The rise is sharpest in the Indo-Gangetic Plain (where farm workers labour outdoors): North India shifted from a typical 30-40% summer baseline to 40-50% (coastal India typically sees 60-70%). Delhi saw a nearly 9% rise; Delhi, Chandigarh, Jaipur, and Lucknow rose 6-9%.",
+   "pages": [
+    14,
+    48
+   ],
+   "core": true
+  },
+  {
+   "id": "e29",
+   "kind": "finding",
+   "statement": "Monthly maps (Figure 15) show summer RH increases are most pronounced in March and April across North India, while humidity peaks during early mornings; Northeast India and Jammu & Kashmir experienced declining RH, consistent with Jaswal and Koppar's (2011) 1969-2007 analysis of 215 stations.",
+   "pages": [
+    14,
+    46,
+    48
+   ],
+   "core": false
+  },
+  {
+   "id": "e30",
+   "kind": "context",
+   "statement": "Higher evapotranspiration rates linked to climate change, the urban heat island effect, irrigation practices, and horticulture are cited as drivers behind rising humidity in northern India (Bal, Prasad, and Vinod 2022).",
+   "pages": [
+    48
+   ],
+   "core": false
+  },
+  {
+   "id": "e31",
+   "kind": "finding",
+   "statement": "Aggregating all 12 indices, the Heat Hazard Index (Figure 17) is highest along the western coast, Peninsular India, Central Maharashtra, Gujarat, Rajasthan, Vidarbha, and Andhra Pradesh. Hilly regions are mostly low/very low except Arunachal Pradesh (the only Northeast state IMD classifies as heatwave-prone). Heatwaves typically form in the northwest and propagate east/southeast, while coastal heatwaves are intensified by elevated humidity.",
+   "pages": [
+    49,
+    51
+   ],
+   "core": true
+  },
+  {
+   "id": "e32",
+   "kind": "method",
+   "statement": "Exposure (Table 4) combines 3 indicators: population density (E1, 46% weight, Census 2011 projected to 2022 using CAGR and area apportionment for newly formed districts), building density (E2, 36% weight, 2024 Google building footprints per 500 sq m at 30 m resolution), and district GDP at constant rates 2013-2022 (E3, 18% weight).",
+   "pages": [
+    35
+   ],
+   "core": true
+  },
+  {
+   "id": "e33",
+   "kind": "finding",
+   "statement": "Heat exposure (Figure 18) is highest in densely populated metros like Mumbai, Delhi, and Kolkata, and across the heavily populated Indo-Gangetic Plain including Uttar Pradesh and Bihar.",
+   "pages": [
+    15,
+    50,
+    51
+   ],
+   "core": false
+  },
+  {
+   "id": "e34",
+   "kind": "method",
+   "statement": "Sensitivity (Table 5, 12 indicators directly linked to risk) includes: under-5 population (S4, 12%), pre-existing non-communicable diseases—anaemia, hypertension, diabetes from NFHS-5 2019-2021 (S9, 12%), population above 65 years (S5, 11%; ES p.7 casually writes 60+), 2005-2023 land use/land cover change from Landsat 8 (S3, 10%), disastrous heatwave days with >=1 death from IMD's atlas (S2, 8%), sex ratio (S7, 8%), Scheduled Tribe % (S8, 8%), agricultural workers and main cultivators (S1, 7%), Scheduled Caste % (S6, 7%), temporary/semi-permanent houses as slum proxy (S12, 7%), disability (S10, 5%), and marginal workers (S11, 5%).",
+   "pages": [
+    15,
+    36,
+    37
+   ],
+   "core": true
+  },
+  {
+   "id": "e35",
+   "kind": "finding",
+   "statement": "High to very high vulnerability concentrates in central Maharashtra, Andhra Pradesh, Chhattisgarh, Punjab, Haryana, Uttar Pradesh, and Bihar (Figure 19). Andhra Pradesh logged the highest historical toll in IMD's atlas: 700-1,000 fatal heatwave days between 1969 and 2019. High outdoor agricultural work drives sensitivity in central Maharashtra, Vidarbha, and AP.",
+   "pages": [
+    50,
+    51
+   ],
+   "core": true
+  },
+  {
+   "id": "e36",
+   "kind": "finding",
+   "statement": "Health and social factors create distinct regional vulnerability profiles: non-communicable diseases (anaemia, hypertension, diabetes) elevate vulnerability in Punjab, West Bengal, Kerala, Karnataka, and Tamil Nadu, while Chhattisgarh's vulnerability is shaped by large SC and ST populations facing historical socio-economic barriers to adaptive resources.",
+   "pages": [
+    52
+   ],
+   "core": true
+  },
+  {
+   "id": "e37",
+   "kind": "method",
+   "statement": "Adaptive capacity (Table 5, 8 inverse indicators reducing risk) is weighted toward green cover via NDVI (AC4, 19%, Landsat 8 2024) and healthcare centres per 1,000 people (AC6, 19%, CEEW 2024 compilation of PMGSY/OGDP/PMJAY/NMC/Railways), followed by improved drinking water on premises (AC3, 15%, NFHS-5 & NSSO), PMJAY health insurance enrolment 2024 (AC8, 11%), literacy (AC1, 10%, Census 2011), electricity access (AC2, 9%, NFHS-5), MGNREGA workers summer 2024 (AC7, 9%), and water bodies via MNDWI (AC5, 8%, Landsat 8 2024).",
+   "pages": [
+    37,
+    38
+   ],
+   "core": true
+  },
+  {
+   "id": "e38",
+   "kind": "finding",
+   "statement": "In contrast to neighbouring high-vulnerability states, districts in Odisha experience increased heat extremes but show lower vulnerability because of higher green cover and better blue infrastructure (water bodies), strengthening local adaptive capacity.",
+   "pages": [
+    15,
+    52
+   ],
+   "core": true
+  },
+  {
+   "id": "e39",
+   "kind": "method",
+   "statement": "All 35 indicators are scaled via min-max normalisation (reversed for inverse adaptive-capacity indicators), combined by weighted sum into Hazard, Exposure, and Vulnerability indices, then multiplied to compute the composite HRI and classified into 5 categories (1 Very Low to 5 Very High) using natural breaks. Normalised indicator scores >=0.8 flag a district's primary risk drivers. State rankings use the share of districts in high/very high categories.",
+   "pages": [
+    38,
+    39
+   ],
+   "core": false
+  },
+  {
+   "id": "e40",
+   "kind": "caveat",
+   "statement": "Demographic and socio-economic baselines rely on Census 2011 projected statistically to 2022 because no newer comprehensive census exists; similarly, several social indicators (SC/ST, literacy, housing, disability, agricultural labour) remain from 2011.",
+   "pages": [
+    10,
+    35,
+    36,
+    37,
+    39
+   ],
+   "core": true
+  },
+  {
+   "id": "e41",
+   "kind": "caveat",
+   "statement": "The HRI does not include sector-specific indicators for agriculture, water, biodiversity, or power, and depends on a fixed indicator set—changing indicators could alter results. Low or very low classifications indicate relatively lower risk compared with other districts, not zero heat risk.",
+   "pages": [
+    11,
+    39
+   ],
+   "core": true
+  },
+  {
+   "id": "e42",
+   "kind": "caveat",
+   "statement": "Per the disclaimer (p.2), the study relies solely on open-access public data; government stakeholder consultations and state government data were not part of the process, and state-level findings require further ground-truthing.",
+   "pages": [
+    2
+   ],
+   "core": true
+  },
+  {
+   "id": "e43",
+   "kind": "caveat",
+   "statement": "Researchers could not include institutional adaptive capacity (such as quality or presence of district Heat Action Plans) in the HRI because too few HAPs are published in the public domain.",
+   "pages": [
+    16,
+    57
+   ],
+   "core": false
+  },
+  {
+   "id": "e44",
+   "kind": "context",
+   "statement": "India's main strategy for extreme heat is Heat Action Plans (HAPs), guided by NDMA guidelines (2016, updated 2017 and 2019). Ahmedabad's 2013 HAP—India's first—reportedly avoided about 1,000 all-cause deaths annually during 2014-2015 compared with its 2007-2010 baseline (Hess et al. 2018).",
+   "pages": [
+    22,
+    23
+   ],
+   "core": true
+  },
+  {
+   "id": "e45",
+   "kind": "finding",
+   "statement": "More than 100 HAPs exist in India, yet an external review of 37 plans (Pillai and Dalal 2023) found 95% lack risk and vulnerability assessments, 67% consider only daytime ambient temperature (ignoring humidity, warm nights, and local thresholds), and only 30% discuss funding sources, alongside weak legal foundations and poor transparency.",
+   "pages": [
+    10,
+    22,
+    23
+   ],
+   "core": true
+  },
+  {
+   "id": "e46",
+   "kind": "finding",
+   "statement": "In CEEW's own review of 15 publicly available state and UT HAPs (dated November 2024 on p.15/47 and January 2025 on ES p.7), only 2 states—Bihar and Andhra Pradesh—had conducted heat vulnerability mapping.",
+   "pages": [
+    15,
+    23,
+    55
+   ],
+   "core": true
+  },
+  {
+   "id": "e47",
+   "kind": "context",
+   "statement": "India's disaster financing splits 80% into State/National Disaster Response Funds (SDRF/NDRF) and 20% into State/National Disaster Mitigation Funds (SDMF/NDMF). As of March 2025, heatwaves are not among the 12 nationally notified disasters eligible for full SDRF/NDRF funds; states declaring heatwave a state-specific disaster can use up to 10% of SDRF.",
+   "pages": [
+    16,
+    23,
+    57
+   ],
+   "core": true
+  },
+  {
+   "id": "e48",
+   "kind": "context",
+   "statement": "In 2024, the Ministry of Home Affairs (MHA) made heatwaves eligible for project-based funding under the State Disaster Mitigation Fund (SDMF). SDMF has a national allocation of INR 32,031 crore for FY 2021-26 (15th Finance Commission), with INR 7,046 crore earmarked for FY 2025-26; at least 10% must fund non-structural measures and no more than 50% can go to a single hazard per year. Combined with 10% SDRF, heatwaves can access at most 30% of overall disaster funds—and only if states notify them locally.",
+   "pages": [
+    10,
+    16,
+    23,
+    56,
+    57
+   ],
+   "core": true
+  },
+  {
+   "id": "e49",
+   "kind": "recommendation",
+   "statement": "Recommendation 1: Shift to second-generation HAPs that go beyond daytime temperatures to include warm nights, relative humidity, demographic patterns, health vulnerabilities, and IMD's percentile-based, hot-and-humid, and sector-specific early warning alerts.",
+   "pages": [
+    15,
+    55,
+    56
+   ],
+   "core": true
+  },
+  {
+   "id": "e50",
+   "kind": "recommendation",
+   "statement": "Recommendation 2: Operationalise SDMF funds for proactive heat risk reduction—both structural measures (cooling shelters) and non-structural measures (health-based early warning systems, nature-based solutions)—backed by hazard, vulnerability, and risk proposals aligned with NDMA guidelines.",
+   "pages": [
+    16,
+    56
+   ],
+   "core": true
+  },
+  {
+   "id": "e51",
+   "kind": "recommendation",
+   "statement": "Recommendation 3: States where over 50% of districts are at high or very high heat risk should formally notify heatwaves as a state-specific disaster to unlock the extra 10% SDRF pool for ex-gratia death payments, crop and livestock loss compensation, and frontline responder capacity building. The report notes Maharashtra, Tamil Nadu, Andhra Pradesh, Telangana, and Madhya Pradesh have already done so.",
+   "pages": [
+    16,
+    57
+   ],
+   "core": true
+  },
+  {
+   "id": "e52",
+   "kind": "recommendation",
+   "statement": "Recommendation 4: Move from absorbing losses toward regional risk-sharing via parametric heat insurance (fast payouts triggered by predefined temperature thresholds rather than indemnity claims), taking advantage of heat's broader spatial coherence compared with rainfall.",
+   "pages": [
+    16,
+    57
+   ],
+   "core": true
+  },
+  {
+   "id": "e53",
+   "kind": "context",
+   "statement": "Existing Indian parametric insurance pilots cited: Nagaland's SDMA paid an annual premium of roughly INR 70 lakh for INR 5 crore coverage triggered at 290-350 mm of rainfall (Sirur 2024; Mixides 2025), and in Ahmedabad the Self-Employed Women's Association (SEWA) rolled out heat-triggered parametric insurance benefiting nearly 46,000 women (Dickie et al. 2023).",
+   "pages": [
+    16,
+    57
+   ],
+   "core": true
+  },
+  {
+   "id": "e54",
+   "kind": "recommendation",
+   "statement": "Recommendation 5: Create a centralised, open-access national repository of Heat Action Plans hosted by NDMA and updated by SDMAs to improve transparency, cross-learning, and tracking of design and execution gaps. The report also notes it developed state/UT handbooks (Annexure 1) with district maps and drivers, though those handbooks are not bound inside this 68-page PDF.",
+   "pages": [
+    15,
+    16,
+    55,
+    57
+   ],
+   "core": true
+  }
+ ],
+ "terms": [
+  {
+   "term": "CEEW",
+   "gloss": "Council on Energy, Environment and Water, the New Delhi climate think tank behind this study.",
+   "say_as": "C E E W"
+  },
+  {
+   "term": "HRI",
+   "gloss": "Heat Risk Index, combining hazard, exposure, and vulnerability for each district on a 1-5 scale.",
+   "say_as": "H R I"
+  },
+  {
+   "term": "HAP",
+   "gloss": "Heat Action Plan, a local government playbook to prepare for and respond to extreme heat.",
+   "say_as": "H A P"
+  },
+  {
+   "term": "IMD",
+   "gloss": "India Meteorological Department, the national weather forecasting and monitoring agency.",
+   "say_as": "I M D"
+  },
+  {
+   "term": "IMDAA",
+   "gloss": "Indian Monsoon Data Analysis and Assimilation, a 12-km resolution historical weather reanalysis dataset.",
+   "say_as": "I M D A A"
+  },
+  {
+   "term": "IPCC AR5",
+   "gloss": "Fifth Assessment Report climate risk framework multiplying hazard, exposure, and vulnerability.",
+   "say_as": "I P C C A R 5"
+  },
+  {
+   "term": "AHP",
+   "gloss": "Analytic Hierarchy Process, a method turning expert pairwise comparisons into indicator weights.",
+   "say_as": "A H P"
+  },
+  {
+   "term": "DTR",
+   "gloss": "Diurnal temperature range, the gap between the daytime high and nighttime low.",
+   "say_as": "D T R"
+  },
+  {
+   "term": "Relative humidity",
+   "gloss": "Share of moisture air currently holds relative to saturation at that temperature.",
+   "say_as": ""
+  },
+  {
+   "term": "Heat stress",
+   "gloss": "Strain when body temperature tops 37°C and cooling fails; above 40°C risks heatstroke.",
+   "say_as": ""
+  },
+  {
+   "term": "Urban heat island",
+   "gloss": "Concrete and asphalt trapping daytime heat and releasing it at night, warming cities.",
+   "say_as": ""
+  },
+  {
+   "term": "95th percentile",
+   "gloss": "Local threshold exceeded only 5% of the time in past baseline weather records.",
+   "say_as": ""
+  },
+  {
+   "term": "Reanalysis",
+   "gloss": "Historical weather grid blending forecast models with satellite and ground-station observations.",
+   "say_as": ""
+  },
+  {
+   "term": "Mann-Kendall test",
+   "gloss": "Statistical check detecting whether a time series shows a real upward or downward trend.",
+   "say_as": ""
+  },
+  {
+   "term": "El Nino and La Nina",
+   "gloss": "Natural Pacific ocean-atmosphere swings that temporarily amplify or dampen Indian heat extremes.",
+   "say_as": "El Neenyo and La Neenya"
+  },
+  {
+   "term": "Steadman's heat index",
+   "gloss": "A feels-like temperature formula that loses accuracy in hot, dry interior conditions.",
+   "say_as": ""
+  },
+  {
+   "term": "Adaptive capacity",
+   "gloss": "Local ability to cope with heat via green cover, clinics, water, power, and insurance.",
+   "say_as": ""
+  },
+  {
+   "term": "NDVI",
+   "gloss": "Satellite green-cover index measuring vegetation density across a district.",
+   "say_as": "N D V I"
+  },
+  {
+   "term": "MNDWI",
+   "gloss": "Satellite water-body index mapping surface water availability across a district.",
+   "say_as": "M N D W I"
+  },
+  {
+   "term": "NFHS-5",
+   "gloss": "National Family Health Survey 2019-21 supplying district anaemia, diabetes, and hypertension data.",
+   "say_as": "N F H S 5"
+  },
+  {
+   "term": "PMJAY",
+   "gloss": "Pradhan Mantri Jan Arogya Yojana, India's public health insurance scheme for vulnerable households.",
+   "say_as": "P M J A Y"
+  },
+  {
+   "term": "MGNREGA",
+   "gloss": "Rural employment guarantee law offering 100 days of paid manual work as livelihood cushion.",
+   "say_as": "man-RAY-gah"
+  },
+  {
+   "term": "SDMF",
+   "gloss": "State Disaster Mitigation Fund, the 20% disaster pool dedicated to long-term risk reduction.",
+   "say_as": "S D M F"
+  },
+  {
+   "term": "SDRF",
+   "gloss": "State Disaster Response Fund, part of the 80% emergency relief pool.",
+   "say_as": "S D R F"
+  },
+  {
+   "term": "NDMA",
+   "gloss": "National Disaster Management Authority, India's apex body setting heat action plan guidelines.",
+   "say_as": "N D M A"
+  },
+  {
+   "term": "SDMA",
+   "gloss": "State Disaster Management Authority, the state-level agency planning and executing disaster action.",
+   "say_as": "S D M A"
+  },
+  {
+   "term": "Parametric insurance",
+   "gloss": "Insurance paying out automatically when a preset weather threshold is crossed, without damage assessment.",
+   "say_as": ""
+  },
+  {
+   "term": "RCP 8.5",
+   "gloss": "High-emission climate projection scenario used to model late-century heat extremes.",
+   "say_as": "R C P 8 point 5"
+  }
+ ],
+ "title": "Why Goa outranks Rajasthan on India's heat risk map",
+ "hook": "Ask almost anyone which Indian state faces the worst heat risk and they will say Rajasthan, where Churu hit 50.5°C last summer. Yet in a new district-by-district heat risk map covering all 734 Indian districts, every single district in Goa sits in the very high risk band, and Kerala is 93% very high—ahead of Rajasthan's 21%.",
+ "parts": [
+  {
+   "question": "Why do Goa and Kerala rank above Rajasthan on a national heat risk map, and what does 'heat risk' actually measure?",
+   "turn": "Heatwave alerts count blistering afternoon peaks, whereas heat risk counts the combination of hazard, exposure, and vulnerability across local baselines—putting 57% of districts and 76% of India's population in high or very high risk.",
+   "only_here": "Opening Goa/Kerala vs Rajasthan hook, CEEW report introduction, 2024 heatwave and economic stakes, definitions of heatwave/heat stress/heat risk, IMD vs percentile thresholds, IPCC AR5 framework, headline 734-district and Table 6 state rankings.",
+   "evidence_ids": [
+    "e01",
+    "e02",
+    "e03",
+    "e04",
+    "e05",
+    "e06",
+    "e07",
+    "e08",
+    "e09",
+    "e10",
+    "e11",
+    "e12"
+   ]
+  },
+  {
+   "question": "How did the researchers track forty years of Indian heat at district level, and what changed most between day and night?",
+   "turn": "The real shift is after sunset: very warm nights are outpacing very hot days, shrinking the overnight recovery gap in almost 86% of districts and hitting concrete metros like Mumbai and mountain regions like Ladakh hardest.",
+   "only_here": "IMDAA 12-km reanalysis data, 12 hazard indicators, AHP expert weighting and consistency ratios, Mann-Kendall trend test, warm nights vs hot days, El Nino/La Nina swings, urban heat islands, Ladakh/J&K, diurnal temperature range (DTR), hot spell duration vs intensity, and RCP 8.5 future projections.",
+   "evidence_ids": [
+    "e13",
+    "e14",
+    "e15",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e22",
+    "e23",
+    "e24",
+    "e25"
+   ]
+  },
+  {
+   "question": "Why is rising humidity turning moderate summer heat in North India into a much sharper threat to the human body?",
+   "turn": "Half of India's districts—led by the farming heartland of the Indo-Gangetic Plain—have turned markedly more humid in summer, quietly blocking sweat evaporation even when thermometers stay below coastal levels.",
+   "only_here": "Physics of relative humidity and sweating, why Steadman's heat index falters in dry heat and how IMDAA differs from ERA5, the Indo-Gangetic Plain humidity jump, March-April timing, irrigation/evapotranspiration causes, and the combined Hazard Index map geography.",
+   "evidence_ids": [
+    "e26",
+    "e27",
+    "e28",
+    "e29",
+    "e30",
+    "e31"
+   ]
+  },
+  {
+   "question": "Once you add people, buildings, health, and green cover to the weather, who actually ends up most vulnerable—and what can this index not tell us?",
+   "turn": "Two equally hot states can sit worlds apart in risk: chronic illnesses like diabetes and anaemia push Kerala and Punjab up, while green cover and water bodies cushion Odisha—yet stale 2011 census numbers and zero ground-truthing remain serious blind spots.",
+   "only_here": "Exposure indicators (Census projections, Google building footprints, DGDP), 12 Sensitivity indicators (NCDs, outdoor labour, IMD fatal days, SC/ST, housing), 8 Adaptive Capacity indicators (NDVI, clinics, drinking water, PMJAY, MGNREGA, MNDWI), Odisha contrast, min-max normalisation, and all methodological caveats and disclaimer limits.",
+   "evidence_ids": [
+    "e32",
+    "e33",
+    "e34",
+    "e35",
+    "e36",
+    "e37",
+    "e38",
+    "e39",
+    "e40",
+    "e41",
+    "e42",
+    "e43"
+   ]
+  },
+  {
+   "question": "If heat action plans are proven to save lives, why are India's plans and disaster funds missing the new heat map, and what fixes does CEEW propose?",
+   "turn": "Most existing heat plans still track only daytime heat without vulnerability maps, while heatwaves are locked out of at least 70% of India's disaster funding pool unless states notify them locally and pair them with SDMF mitigation money and parametric insurance.",
+   "only_here": "Ahmedabad HAP impact, Pillai & Dalal 37-plan audit and CEEW's 15-state check, SDRF/NDRF/SDMF funding architecture and 2024 MHA rules, all five policy recommendations, Nagaland and SEWA parametric insurance pilots, national HAP repository, and Annexure 1 handbook availability note.",
+   "evidence_ids": [
+    "e44",
+    "e45",
+    "e46",
+    "e47",
+    "e48",
+    "e49",
+    "e50",
+    "e51",
+    "e52",
+    "e53",
+    "e54"
+   ]
+  }
+ ]
+}
