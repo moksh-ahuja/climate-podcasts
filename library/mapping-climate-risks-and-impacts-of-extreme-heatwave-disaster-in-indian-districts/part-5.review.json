@@ -1,0 +1,61 @@
+{
+ "problems": [
+  {
+   "turns": "[10]-[12]",
+   "problem": "Two major breakdowns hit right at the fiscal centrepiece. First, in [11] Kabir asks a direct question—why do cyclones and floods get automatic relief while heatwaves are left out—and in [12] Naina completely dodges it ('It's a glaring gap, because the only way...'), leaving the listener without an answer. Second, the math between [10] and [12] mixes denominators: [10] says 80% sits in the State and National Disaster Response Funds and 20% in the mitigation funds, then [12] unlocks '10% of the SDRF' and adds 'the mitigation pool' to get 'at most 30% of overall disaster funds' and 'at least 70% locked out'. Ten percent of an 80% bucket is 8%—not 10%—making 28%, and it silently drops NDRF and NDMF without explaining whether heatwaves can touch the national funds at all. A specialist catches that arithmetic instantly.",
+   "instead": "Have Naina answer Kabir's 'why' directly in [12]—giving the reason if the report has one, or saying plainly that the report doesn't explain why heatwaves remain off the list of 12 nationally eligible disasters. Then clean up the fractions: distinguish the state share from the national share (or explicitly flag that the report combines them to quote 'at most 30%' and 'at least 70%' rather than separating SDRF's 10% cap inside the 80% response bucket)."
+  },
+  {
+   "turns": "[2]",
+   "problem": "Naina dumps the entire thesis of the next 30 turns into her very first sentence—daytime thermometers, missing vulnerability maps, the 70% disaster-fund lockout, local notification, risk-mapped mitigation bids, and unexplained jargon ('parametric insurance'). It sounds like an executive summary read out loud and leaves the rest of the segment plodding through a checklist the listener already heard.",
+   "instead": "Answer Kabir's [1] solely about the plans—that nearly all of them still watch daytime thermometers without mapping who is vulnerable or setting aside dedicated budgets. Hold the 70% funding lock-out, local notification, SDMF rules, and parametric insurance until the conversation actually reaches each step."
+  },
+  {
+   "turns": "[4], [8]",
+   "problem": "Number clutter, report-ese, and a repeat caveat slow the opening down. [4] crams ten dates and figures into one spoken turn (2013, 1,000, 2014-2015, 2007-2010, 2016, 2017, 2019, 37, 2023, 67%)—way past what a commuting listener can hold in memory. [8] reads like a PDF sentence ('percentile-based, hot-and-humid, and sector-specific warnings, backed by state handbooks not bound inside this report'), re-expands 'India Meteorological Department' even though IMD was already expanded in the earlier part, repeats the 'separate state handbooks' caveat already told in the previous segment, and stops to flag a trivial date slip (November 2024 vs January 2025). Combined with [43] and [153] earlier and [14] next, Naina has now pointed out four copy-editing typos across the episode—it starts feeling pedantic.",
+   "instead": "Trim [4] to the numbers that carry the point: Ahmedabad's 2013 plan avoiding roughly 1,000 deaths a year, NDMA's guidelines starting in 2016, and the 2023 audit of 37 plans finding 67% daytime-only. In [8], drop the November/January date slip and the repeated 'handbooks' line, say 'IMD' without re-expanding it, and phrase the second-generation plan upgrades in plain speech."
+  },
+  {
+   "turns": "[14]",
+   "problem": "Naina says 'the Chapter 4 list leaves out Telangana while the executive summary includes it.' Calling out a chapter number breaks the rule against sounding like a report being read out. More importantly, she notes that Goa, Kerala, Gujarat, Rajasthan, Uttar Pradesh, and Bihar haven't notified heatwaves locally—and neither host addresses why top-risk states would leave emergency money untouched.",
+   "instead": "Cut the 'Chapter 4' reference completely. If the discrepancy matters, just say briefly that the report lists Telangana in one summary and omits it elsewhere, then spend the breath on what actually matters: whether the report gives any reason Goa, Kerala, Rajasthan, Gujarat, UP, or Bihar haven't notified heatwaves locally (and if it doesn't, say so openly)."
+  },
+  {
+   "turns": "[26]-[30]",
+   "problem": "In [26], Naina explains that heat fits regional parametric risk-sharing far better than rainfall because heavy rain varies sharply from village to village—then in [28] she proves the model works using Nagaland's rainfall-triggered policy, without acknowledging the mismatch between a state budget payout for rain and village-level protection. She also expands 'SDMA' for a single mention that is never used again, gives basis risk only one passing clause in [30] ('a dry-temperature trigger could still miss humid indoor heat'), and slips into a scripted compliment ('Your pushback on who pays, Kabir, is the real catch').",
+   "instead": "Explicitly note the irony in [28]—that Nagaland bought rainfall cover even though rain is patchier than heat, so it proves a state government can structure parametric cover rather than proving rain is the right template for workers. Cut the unused 'SDMA' acronym. Briefly explain the basis-risk catch in plain words (a station reading misses what a worker actually suffers if humidity or indoor heat spikes elsewhere), and cut the line praising Kabir's pushback by name."
+  },
+  {
+   "turns": "[24], [31]-[32]",
+   "problem": "The missing central repository of Heat Action Plans was already introduced in the previous part of the episode, yet [24] announces it fresh as a list item ('That leaves the last two recommendations: parametric insurance for outdoor workers, and a public national plan repository'). Then Kabir asks in [31] 'And what fixes that blind spot?'—even though Naina just told him seven turns earlier—and [32] gives it one bureaucratic line ('closing the transparency gap'). Naina, who cares whether things work after launch, misses the obvious point that uploading copy-pasted checklists to a website accomplishes nothing without tracking funding and execution.",
+   "instead": "Delete the list announcement in [24]. Bring the repository back naturally right after [8] (where the lack of public plans actually blocked auditing more than 15 state plans) or replace Kabir's fake question in [31] with a real objection: posting 100-plus PDFs on an NDMA site doesn't cool a single ward unless someone tracks whether they are updated, funded, and acted on."
+  },
+  {
+   "turns": "[17], [27], [29], [31]",
+   "problem": "Four times in 15 turns, Kabir stops contributing a thought and acts like an FAQ host handing Naina the next paragraph: 'How much money is actually sitting there, and how do states qualify...?' ([17]), 'Has anyone in India actually tested parametric cover...?' ([27]), 'What about heatwaves reaching actual outdoor workers—and who ends up paying...?' ([29]), and 'And what fixes that blind spot...?' ([31]). It drains the back-and-forth into a scripted Q&A.",
+   "instead": "Have Kabir bring his own assumption or pushback to each turn—for example, guessing in [17] that the 20% mitigation pool is peanuts once split across all hazards and states; doubting in [27] that any Indian public agency has actually signed an automatic weather-payout deal; and pushing in [29] that insuring a state treasury doesn't put Friday's lost wage in a vendor's hand."
+  },
+  {
+   "turns": "[2], [10], [18], [26]",
+   "problem": "Four separate explanations open with the exact same template phrase: 'Picture a state disaster office...' ([2]), 'Picture a state relief commissioner...' ([10]), 'Picture district engineers...' ([18]), and 'Picture self-employed women in Ahmedabad...' ([26]). Heard straight through, the repeated cue sounds written and formulaic, and the two bureaucrat examples are vague rather than vivid.",
+   "instead": "Keep at most one 'picture' scene—either the March disaster office copying last year's playbook or the Ahmedabad women receiving an automated payout—and drop the others in favour of direct openings on the rule, the budget bottleneck, or the physical reality."
+  },
+  {
+   "turns": "[32]-[34]",
+   "problem": "The episode drags across the finish line with three straight recap turns. [32] reads out a four-part institutional to-do list, [33] runs a second inventory of everything 'still not known', and [34] wraps up by restating the entire index (warm nights, coastal humidity, chronic health, afternoon thermometers, notification rules). The Churu-vs-Goa callback loses punch because two checklists sit right in front of it.",
+   "instead": "Deliver each institution's action where it belongs in the conversation rather than listing all four together in [32]. Shorten [33] to the single biggest open question (whether high-risk states will notify heatwaves and actually spend mitigation money), then go straight into a tight landing line comparing Churu's 50.5°C against Goa's 100% very-high band."
+  },
+  {
+   "turns": "[11]-[12], [20], [22]",
+   "problem": "Scattered lines sound lifted from a policy brief rather than spoken by colleagues: 'covering ex-gratia fatality payments, crop and livestock loss compensation, and frontline responder training' ([12]), 'Crucially, every project proposal must rest on hazard, vulnerability, and risk mapping aligned with NDMA standards' ([20]), unexplained jargon like 'non-structural measures' and 'nature-based cooling' ([20]), and 'district nodal officers' ([22]). Also, in [11] Kabir reciting '24,223 heat deaths from 1992 to 2015' verbatim from earlier feels rehearsed.",
+   "instead": "Translate into everyday speech: 'one-time payouts to bereaved families, payments for lost crops and dead livestock, and training responders'; drop 'Crucially'; say 'early warnings, shade trees, and water bodies' instead of 'non-structural measures' and 'nature-based cooling'; and swap 'district nodal officers' for 'local officials'. Have Kabir refer casually to 'those official heat-death numbers' without reading back the exact date span."
+  }
+ ],
+ "keep": [
+  "[3]-[6] (once [4]'s date clutter is trimmed): The contrast between Ahmedabad's 2013 plan working and subsequent plans collapsing into checklists—67% daytime-only, 95% with no risk or vulnerability mapping, and only 30% even discussing funding—hits hard and captures Naina's genuine frustration with plans that fail after the ribbon is cut.",
+  "[19]-[21]: Kabir's worry about concrete cooling shelters sitting inaugurated and locked through May, paired with the killer hinge connecting the 95% missing vulnerability maps to SDMF eligibility ('district risk mapping shifts from a research map into the literal ticket for central mitigation money').",
+  "[22]-[23] & [25]-[26]: Plain honesty that there is zero track record yet for how much of the INR 7,046 crore 2025-26 SDMF pool states will actually claim, and Kabir's sharp pivot that public infrastructure budgets still leave a daily wager carrying lost afternoon pay—making the jump to parametric insurance genuinely motivated.",
+  "[30] (the SEWA caveats) & [31] (who pays the premium): Clearly stating what the report leaves out on SEWA's nearly 46,000-woman pilot (no trigger temperature, no payout amount, no subsidy design), plus Kabir insisting automatic cover only helps low-income workers if public budgets carry the premium.",
+  "[34]: Returning to Churu's 50.5°C afternoon versus Goa sitting 100% in the very-high-risk band ahead of Rajasthan's 21% closes the loop on the episode's opening puzzle—once the preceding recap bloat is cleared out."
+ ]
+}

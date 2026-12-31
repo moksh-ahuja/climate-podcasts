@@ -1,0 +1,308 @@
+{
+ "segments": [
+  {
+   "heading": "Plans built for yesterday's heat",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "Still, India already has over 100 Heat Action Plans and dedicated disaster funds on the books. If all 734 districts are mapped now, why do offices keep preparing for afternoon desert heat instead of warm nights, humidity, and health risks?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Because nearly all of those plans still watch only daytime thermometers without mapping who is vulnerable, and India's disaster funding rules leave heatwaves locked out of at least 70% of the overall pool unless states notify them locally, back mitigation bids with risk data, and pair relief with parametric insurance. |mm-hm| Picture a state disaster office updating its summer playbook before March by copying old afternoon alerts and telling health and municipal departments to pay for water kiosks out of routine budgets. That happens even though Ahmedabad proved back in 2013 that these plans save lives.",
+     "style": "direct, matter-of-fact",
+     "pages": [
+      15,
+      22,
+      23,
+      55,
+      56
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Ahmedabad is always the headline success story, though. I assumed once more than 100 plans followed national guidelines, districts would at least know which neighbourhoods need water and clinics first.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Ahmedabad's 2013 plan avoided about 1,000 all-cause deaths annually in 2014-2015 compared with its 2007-2010 baseline, so the tool works when it is properly executed. What broke is what happened once it became an administrative checklist after the ribbon was cut. Plans multiplied under frameworks from the National Disaster Management Authority, or NDMA, issued in 2016 and updated in 2017 and 2019—yet an external audit of 37 plans by Pillai and Dalal in 2023 found that 67% consider only daytime ambient temperature extremes. About two-thirds ignore warm nights, relative humidity, and local thresholds altogether.",
+     "style": "",
+     "pages": [
+      22,
+      23
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Ignoring warm nights and humidity in two-thirds of plans is bad enough. Still, even a blunt temperature alert could help if the office at least knew which pockets are fragile and had money set aside.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "That's the piece that bothers me most. In that same 2023 audit of 37 plans, 95% lack risk and vulnerability assessments—so almost nobody formally mapped where outdoor workers, older adults, or people with chronic illnesses live—and only 30% even discuss funding sources. Most offices just hand departments summer instructions and expect them to self-allocate cash. To me, a checklist with no vulnerability map and no budget is barely a plan.",
+     "style": "dry, frustrated",
+     "pages": [
+      22
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Wait, 37 plans isn't all 100-plus of them. Couldn't newer state plans written since that 2023 audit already be fixing that?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Some might be, and the report can't rule it out because it cites Pillai and Dalal's 2023 audit instead of reviewing every local plan itself. CEEW did check 15 publicly available state and union territory plans—carrying a small date slip inside the text, listed as November 2024 in the body and January 2025 in the summary—and only 2 of them, Bihar and Andhra Pradesh, had mapped heat vulnerability. So CEEW calls for second-generation plans integrating warm nights, humidity, health demographics, and the India Meteorological Department's percentile-based, hot-and-humid, and sector-specific warnings, backed by state handbooks not bound inside this report.",
+     "style": "",
+     "pages": [
+      10,
+      15,
+      22,
+      55,
+      56
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So until states rewrite those plans, damp mornings on the northern plains and chronically ill residents on the coast keep falling outside the alert. And even with a sharper plan, a state still needs money to pay for it.",
+     "style": "",
+     "pages": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Locked out of 70% of India's disaster funds",
+   "turns": [
+    {
+     "speaker": "NAINA",
+     "text": "Once you follow the money, you hit a fiscal wall. Picture a state relief commissioner after a deadly summer week trying to authorise payouts for lost crops, dead livestock, and heatstroke fatalities—only to find the bulk of emergency response money cannot be touched. India splits disaster financing into two buckets: 80% sits in the State and National Disaster Response Funds for immediate relief, and 20% sits in the State and National Disaster Mitigation Funds for long-term risk reduction. As of March 2025, heatwaves still aren't among the 12 disasters eligible for full response-fund access.",
+     "style": "",
+     "pages": [
+      16,
+      23
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "How does that make fiscal sense, Naina? Earlier we saw India officially logged 24,223 heat deaths from 1992 to 2015, and emergency wards filled up across the country in 2024. Why do cyclones and floods get automatic relief while workers and farmers hit by heat are left last in line?",
+     "style": "sharp, sceptical",
+     "pages": [
+      16
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "It's a glaring gap, because the only way a state opens that emergency response bucket is by formally notifying heatwaves as a state-specific disaster. |mm-hm| Even then, the cap is tight: local notification unlocks just 10% of the State Disaster Response Fund, or SDRF, covering ex-gratia fatality payments, crop and livestock loss compensation, and frontline responder training. Add the mitigation pool that the Union government opened to heatwaves in 2024, and heatwaves can touch at most 30% of overall disaster funds. At least 70% stays locked out of reach.",
+     "style": "",
+     "pages": [
+      16,
+      23,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even after jumping through that hoop, a state is arguing over less than a third of the disaster treasury. I'd assume the states topping the risk map have at least signed that local notification by now.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Only five states show up as having notified heatwaves locally: Maharashtra, Tamil Nadu, Andhra Pradesh, Telangana, and Madhya Pradesh. <sigh> Watch another small editing slip, though—the Chapter 4 list leaves out Telangana while the executive summary includes it. Look at who isn't on that list at all: coastal toppers Goa and Kerala aren't there, and neither are Gujarat, Rajasthan, Uttar Pradesh, or Bihar, where most or all districts face high or very high heat risk. And the report doesn't audit how much money those five notified states have actually disbursed.",
+     "style": "",
+     "pages": [
+      16,
+      23,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So every summer a state holds back that local notification, it leaves emergency compensation for outdoor workers and farmers sitting on the table.",
+     "style": "",
+     "pages": [
+      16,
+      57
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Which is why CEEW urges every state where over half of its districts sit in high or very high heat risk to notify heatwaves locally. Still, response payouts only arrive after the damage is done. If a state wants to change what streets and wards feel like before May arrives, the real opening sits inside that mitigation pool.",
+     "style": "",
+     "pages": [
+      16,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Spending mitigation money before May arrives",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "That's the 20% mitigation bucket opened up to heatwaves in 2024. How much money is actually sitting there, and how do states qualify to use it before summer hits?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Under the 15th Finance Commission, the State Disaster Mitigation Fund—or SDMF—holds a national allocation of INR 32,031 crore across 2021-22 to 2025-26, including INR 7,046 crore earmarked for 2025-26. In 2024, the Ministry of Home Affairs made heatwaves eligible for project-based funding inside that pool. Picture district engineers and state emergency operations staff drafting proposals ahead of the 2025-26 budget cycle for shaded cooling shelters, urban greenery, and last-mile alert systems, instead of scrambling after hospitals fill up.",
+     "style": "",
+     "pages": [
+      16,
+      23,
+      56
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Hearing project-based funding for cooling shelters makes me nervous. Does that just invite more concrete buildings that get inaugurated once and sit locked or unused through May?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "The federal rules try to steer money away from pure concrete. At least 10% of the mitigation fund must go to non-structural measures—like health-based early warning systems and nature-based cooling—and no single hazard can absorb more than 50% of annual state or national disaster mitigation funds. |mm-hm| Crucially, every project proposal must rest on hazard, vulnerability, and risk mapping aligned with NDMA standards. That's the exact foundation 95% of those audited Heat Action Plans don't have.",
+     "style": "",
+     "pages": [
+      16,
+      23,
+      56
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "So district risk mapping shifts from a research map into the literal ticket for central mitigation money. Are states actually submitting proposals and drawing it down for heat?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Nobody can tell yet, and the report says so plainly. Because heatwaves only became eligible under SDMF in 2024, there's no track record of approved heat-mitigation projects and no count of how much of that INR 7,046 crore pool states will actually claim for heat. What I care about, once states do claim it, is follow-through—cooling shelters and green buffers only work if district nodal officers maintain them and connect early warnings to real outreach, instead of letting proposals stall on paper.",
+     "style": "",
+     "pages": [
+      10,
+      16,
+      23,
+      56
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Even if states tap every rupee of response and mitigation cash, though, public budgets still don't pay a daily wager for the afternoon income lost when it's too dangerous to work outdoors.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "No, they don't—and there's still no central database where anyone can even see all of India's local Heat Action Plans in one place. That leaves the last two recommendations: parametric insurance for outdoor workers, and a public national plan repository.",
+     "style": "",
+     "pages": [
+      15,
+      16,
+      55,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Sharing wage losses and opening the plan black box",
+   "turns": [
+    {
+     "speaker": "KABIR",
+     "text": "I'm usually sceptical when insurance gets pitched for low-income workers. Someone hauling bricks or vending vegetables can't chase loss assessors and wait months to prove a claim after a heatwave.",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Standard indemnity insurance works that way—requiring claims and individual proof of loss after a disaster. Parametric insurance releases fast cash automatically the moment a pre-agreed weather trigger, like a temperature threshold, is crossed. CEEW notes that heat risk fits regional risk-sharing across neighbouring districts and states far better than rainfall, because heavy rain varies sharply from village to village whereas extreme heat holds broadly across whole regions. Picture self-employed women in Ahmedabad receiving automated payouts right when extreme heat crosses a pre-set mark.",
+     "style": "measured, explanatory",
+     "pages": [
+      16,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "That sounds cleaner than filing claims with a surveyor. Has anyone in India actually tested parametric cover in a real public scheme or worker programme?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Two Indian pilots show the model works. On the state side, Nagaland's State Disaster Management Authority, or SDMA, paid about INR 70 lakh in annual premiums for INR 5 crore in rainfall-triggered cover, kicking in at 290 to 350 mm. |right| That proves a public disaster authority can buy pre-arranged weather cover instead of improvising after a storm hits.",
+     "style": "",
+     "pages": [
+      16,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "Buying rainfall cover for a state budget is one thing. What about heatwaves reaching actual outdoor workers—and who ends up paying the premium?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "On heat specifically, in Ahmedabad, the Self-Employed Women's Association—or SEWA—rolled out heat-triggered parametric coverage benefiting nearly 46,000 women. <short pause> Your pushback on who pays, Kabir, is the real catch. The report cites these pilots without designing state premium subsidies or pricing regional heat insurance at state scale. It also doesn't tell us what temperature threshold triggered SEWA's payouts or how much money each woman received, and a dry-temperature trigger could still miss humid indoor heat.",
+     "style": "",
+     "pages": [
+      16,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "To me, automatic payouts only help low-income earners if public budgets or pooled schemes carry the premium instead of shifting it onto daily wages. And what fixes that blind spot where nobody can even inspect India's local Heat Action Plans?",
+     "style": "",
+     "pages": []
+    },
+    {
+     "speaker": "NAINA",
+     "text": "An open-access national Heat Action Plan repository hosted by NDMA and updated by the states—closing the transparency gap that blocked researchers from tracking local readiness. So the to-do list splits cleanly by institution: state disaster offices rewrite plans around warm nights, humidity, and vulnerability; high-risk states notify heatwaves locally and submit risk-mapped SDMF bids; NDMA hosts the public repository; and states work out how to pool and fund parametric insurance premiums rather than leaving workers on their own.",
+     "style": "",
+     "pages": [
+      15,
+      55,
+      57
+     ]
+    },
+    {
+     "speaker": "KABIR",
+     "text": "And plenty still isn't known—no audit of what the notified states actually disbursed, no track record yet of SDMF heat claims, no field checks against local hospital logs, and at least 70% of the disaster treasury still out of reach unless rules change. Still, coming back to the map we opened with changes what that ranking means.",
+     "style": "",
+     "pages": [
+      16,
+      23
+     ]
+    },
+    {
+     "speaker": "NAINA",
+     "text": "Look back at Rajasthan's 50.5°C afternoon in Churu against Goa sitting 100% in the very high risk band, ahead of Rajasthan's 21%. <breath> At the start of this episode, that sounded like a puzzle about palm trees beating desert sand. By the end of the report, it isn't a puzzle at all. It's warm nights that stop bodies from cooling down, coastal humidity that stalls sweating, chronic health burdens—and a policy system that still mostly watches dry afternoon thermometers while keeping emergency relief locked behind rules states have to rewrite and notify locally.",
+     "style": "slower, reflective",
+     "pages": [
+      15,
+      16,
+      22,
+      23,
+      55,
+      56,
+      57
+     ]
+    }
+   ]
+  }
+ ]
+}
