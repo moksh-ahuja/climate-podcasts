@@ -81,12 +81,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They do look small on paper: India officially recorded 24,223 heat-related deaths from 1992 to 2015. The report itself flags how hard heat deaths are to attribute, because heat quietly worsens underlying heart or kidney trouble without leaving a wreck behind. Even counting live cases is messy—in this very report, the heatstroke tally from last summer shifts by a few thousand between the opening summary and a later box, though both draw on the same health ministry source.",
+     "text": "They do look small on paper: India officially recorded 24,223 heat-related deaths from 1992 to 2015. The report itself flags how hard heat deaths are to attribute, because heat quietly stresses the heart and can lead to organ failure without leaving a wreck behind. Even counting live cases is messy—last summer saw over 48,000 suspected heatstroke cases nationwide.",
      "style": "",
      "pages": [
-      9,
       17,
       18,
+      19,
       22
      ]
     },
@@ -196,7 +196,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They look straightforward on paper, because they're built around a fixed afternoon thermometer reading. Under the India Meteorological Department's official criteria, a weather station has to cross an absolute floor first—40°C in the plains or 37°C on the coasts—and then sit at least 4.5°C above its historical normal for two consecutive days before a heatwave is declared.",
+     "text": "They look straightforward on paper, because they're built around fixed afternoon thresholds. Under the India Meteorological Department's official criteria, at least two stations in a meteorological subdivision have to cross an absolute floor—40°C in the plains, 37°C on the coasts, or 30°C in hilly regions—and sit 4.5°C or more above normal for two consecutive days.",
      "style": "",
      "pages": [
       20
@@ -233,12 +233,12 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Pretty much. You line up a district's March-to-June temperatures over that baseline and pick the 95th percentile—the mark that 95% of past summer readings stayed below. Crucially, CEEW doesn't apply that only to afternoon dry heat: it tracks the 95th percentile separately for daytime maximums and nighttime minimums, and builds relative humidity right into the hazard score alongside them. |mm-hm| And it isn't some fringe trick; IMD itself has started issuing percentile alerts, along with warm-night and hot-humid warnings, in its multi-hazard forecasts.",
+     "text": "Pretty much. You line up a district's March-to-June temperatures over that baseline and pick the 95th percentile—the mark that 95% of past summer readings stayed below. And CEEW doesn't apply that only to afternoon dry heat: it tracks the 95th percentile separately for daytime maximums and nighttime minimums, and builds relative humidity right into the hazard score alongside them. |mm-hm| And it isn't some fringe trick; IMD itself has started issuing percentile alerts, along with warm-night and hot-humid warnings, in its multi-hazard forecasts.",
      "style": "",
      "pages": [
       12,
+      15,
       20,
-      33,
       41
      ]
     },
@@ -353,7 +353,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Lay that combined map across India and the deep red spills far beyond the Thar Desert and Vidarbha—from Gujarat down through Maharashtra, Goa, and Kerala, plus Andhra Pradesh, Tamil Nadu, Karnataka, Delhi, and the northern plains. Four states—Goa, Kerala, Maharashtra, and Andhra Pradesh—tie at the top with 100% of their districts in high or very high risk, and Delhi ties them among union territories.",
+     "text": "Lay the map across India and the deep red spills far beyond Rajasthan and Vidarbha—down the west coast, across the south, and into Delhi and the northern plains. Four states—Goa, Kerala, Maharashtra, and Andhra Pradesh—tie at the top with 100% high or very high risk districts, alongside three union territories: Delhi, Dadra and Nagar Haveli, and Daman and Diu.",
      "style": "",
      "pages": [
       11,
@@ -405,10 +405,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Karnataka and Tamil Nadu both climb ahead of Uttar Pradesh and Bihar because the index isn't just measuring dry afternoon heat—coastal warm nights, rising humidity, and chronic illnesses like diabetes and hypertension pull those southern states up the table. <sigh> Which makes an editing slip at the front of the report especially annoying: the executive summary's top-ten list leaves out Karnataka at Rank 4 and Bihar at Rank 7, even though both beat Uttar Pradesh and Madhya Pradesh in the full ranking table.",
+     "text": "Karnataka and Tamil Nadu climb ahead of Uttar Pradesh and Bihar because the index isn't just measuring dry afternoon heat—warm nights and chronic illnesses like diabetes and hypertension pull those southern states up the table. <sigh> Which makes an editing slip up front especially annoying: the executive summary's top-ten list leaves out Karnataka at Rank 4 and Bihar at Rank 7, even though Karnataka beats Uttar Pradesh and both beat Madhya Pradesh in the full ranking table.",
      "style": "dry, slightly annoyed",
      "pages": [
       11,
+      51,
       52
      ]
     },
@@ -423,5 +424,6 @@
     }
    ]
   }
- ]
+ ],
+ "checked": true
 }
