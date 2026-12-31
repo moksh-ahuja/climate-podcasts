@@ -259,6 +259,12 @@ def test_a_loosely_put_point_does_not_sink_an_episode_but_a_false_one_does(tmp_p
         w.part(w.plan(), 1)
 
 
+def test_an_old_report_does_not_sound_like_news():
+    from ceewcast.writer import undated
+    said = ["CEEW published it this May.", "Before the next meeting, someone has to check.", "In May 2025, a year later."]
+    assert [i for i, _ in undated({"segments": [{"turns": [{"text": x} for x in said]}]})] == [1]
+
+
 def test_only_a_few_turns_may_open_with_wait():
     from ceewcast.writer import calm
     texts = ["Wait\u2014how steady is it?", "Waiting is dear.", "Hold on. why?", "<sigh> Wait, stop\u2014a link?", "Hang on a second, no."]

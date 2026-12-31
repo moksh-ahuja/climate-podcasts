@@ -88,6 +88,7 @@ facts, dates, figures or news.
 - Keep apart what was measured, what was modelled and what is recommended. Keep the authors' hedges. Kabir pressing on \
 "how would they even know that?" is the best way to get the method in.
 - Say what the study cannot tell us. When the report has no answer, Naina says so.
+- Date things by month and year: "in the summer of 2024", "published in May 2025". Never "this year", "last summer", "recently" or "a new report". The report may be years old, and the episode will be heard for years.
 - Never speak as the report's publisher or authors.
 - Real plants, companies and officials are being talked about. Never invent a motive, negligence or a failing for them. Say what was \
 found, and if they wonder why, say it is a guess.
