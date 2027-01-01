@@ -77,12 +77,11 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's what this grid buys them—a consistent four-decade baseline inside every district, even with that mild summer bias. Next comes deciding what actually counts as heat hazard inside all that data.",
+     "text": "That's what this grid buys them—consistent local data inside every district, even with that mild summer bias. Next comes deciding what actually counts as heat hazard inside all that data.",
      "style": "",
      "pages": [
       32,
-      33,
-      34
+      33
      ]
     }
    ]
@@ -153,7 +152,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Relative humidity increase carries 12%, and longer hot spells—consecutive days above the local 90th percentile day and night—take 10%. Peak records sit lower. The rest covers a decrease in diurnal temperature range, the narrowing gap between daytime maximum and nighttime minimum temperatures, plus the 10 hottest days and nights, early onset, late withdrawal, and less summer rain.",
+     "text": "Relative humidity increase carries 12%, and longer hot spells—consecutive days above the local 90th percentile day and night—take 10%. Peak records sit lower. The rest covers a decrease in diurnal temperature range, that shrinking day-night gap, plus the 10 hottest days and nights, early onset, late withdrawal, and less summer rain.",
      "style": "",
      "pages": [
       33,
@@ -516,5 +515,5 @@
    ]
   }
  ],
- "checked": true
+ "checked": false
 }
