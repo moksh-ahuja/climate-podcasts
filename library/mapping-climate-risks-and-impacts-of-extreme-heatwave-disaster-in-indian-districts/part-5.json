@@ -236,10 +236,10 @@
     },
     {
      "speaker": "KABIR",
-     "text": "So district risk mapping turns from an academic exercise into the literal ticket for central mitigation money. Are states actually submitting bids and drawing it down for heat?",
+     "text": "So district risk mapping turns from an academic exercise into the literal ticket for state mitigation money. Are states actually submitting bids and drawing it down for heat?",
      "style": "",
      "pages": [
-      10,
+      16,
       56
      ]
     },
@@ -358,19 +358,19 @@
     },
     {
      "speaker": "NAINA",
-     "text": "True—an open portal only matters if states use it to fix execution. And the biggest open question left by this report is whether high-risk states will actually notify heatwaves locally and spend their mitigation budgets before summer arrives. |right| <breath> Still, look back at where we started: Rajasthan's 50.5°C afternoon in Churu against Goa sitting 100% in the very high risk band, far ahead of Rajasthan's 21%. That's no longer a puzzle about palm trees versus desert sand—it's warm nights, humidity, who is exposed and vulnerable, and a policy system that still watches dry afternoons while leaving most emergency money locked behind national eligibility rules and states slow to notify heatwaves locally.",
+     "text": "True—an open portal only matters if states use it to fix execution. And the open question left here is whether high-risk states will notify heatwaves locally and spend their mitigation budgets before summer arrives. |right| <breath> Still, look back at where we started: Churu's 50.5°C afternoon against Goa sitting entirely in the very high risk band, while Rajasthan is mostly in high risk with 21% in very high. That's no longer a puzzle about palm trees versus desert sand—it's warm nights, humidity, who is exposed and vulnerable, and a system still watching dry afternoons while emergency money sits behind national rules and state notifications.",
      "style": "slower, serious",
      "pages": [
-      11,
+      16,
       22,
       23,
-      51,
       52,
+      56,
       57
      ]
     }
    ]
   }
  ],
- "checked": false
+ "checked": true
 }
