@@ -5,11 +5,10 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Ask almost anyone where Indian summers get truly dangerous and they'll point straight to Rajasthan. Yet on a map covering the whole country, every single district in Goa sits in the very highest danger band, ahead of almost all of Rajasthan.",
+     "text": "Ask almost anyone where Indian summers get truly dangerous and they'll point straight to Rajasthan. Yet on a map covering the whole country, every single district in Goa sits in the very highest danger band, while most of Rajasthan sits lower.",
      "style": "",
      "pages": [
       11,
-      22,
       52
      ]
     },
@@ -44,10 +43,9 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Which is a completely fair instinct after 2024. In Rajasthan, Churu hit 50.5°C, its highest reading in eight years, while parts of Delhi neared that mark before the capital recorded its warmest night ever at 35.2°C. |mm-hm| Factories shortened their shifts, hospitals filled with suspected heatstroke cases, and by mid-June power engineers were warning of potential blackouts as cooling demand spiked all at once.",
+     "text": "Which is a completely fair instinct after 2024. In Rajasthan, Churu hit 50.5°C, while parts of Delhi neared that mark, and the capital recorded its warmest night ever at 35.2°C. |mm-hm| Factories shortened their shifts, and by mid-June power engineers were warning of potential blackouts as rising cooling demand pushed power demand to record highs.",
      "style": "",
      "pages": [
-      9,
       22
      ]
     },
@@ -233,13 +231,14 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Pretty much. You line up a district's March-to-June temperatures over that baseline and pick the 95th percentile—the mark that 95% of past summer temperatures stayed below. And CEEW doesn't apply that only to afternoon dry heat: it tracks the 95th percentile separately for daytime maximums and nighttime minimums, and builds relative humidity right into the hazard score alongside them. |mm-hm| And it isn't some fringe trick; IMD itself has started issuing percentile alerts, along with warm-night and hot-humid warnings, in its multi-hazard forecasts.",
+     "text": "Mostly, though they still include absolute peak temperatures to spot the historically hottest places. You line up a district's March-to-June temperatures over that baseline and pick the 95th percentile—the mark 95% of past summer temperatures stayed below. CEEW tracks that separately for very hot days and very warm nights, and builds relative humidity into the hazard score alongside them. |mm-hm| And it isn't some fringe trick; IMD itself now issues percentile alerts, plus warm-night and hot-humid warnings, in its multi-hazard forecasts.",
      "style": "",
      "pages": [
       12,
+      15,
       20,
       33,
-      41
+      34
      ]
     },
     {
@@ -388,10 +387,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Karnataka and Tamil Nadu climb ahead of Uttar Pradesh and Bihar because the index isn't just measuring dry afternoon heat—warm nights and chronic illnesses like diabetes and hypertension pull those southern states up the table. <sigh> Oddly, the executive summary's top-ten list leaves out Karnataka at Rank 4 and Bihar at Rank 7 without explanation, even though Karnataka beats Uttar Pradesh and both beat Madhya Pradesh in the full table.",
+     "text": "The report doesn't break down the rankings to explain why one state outranks another. Its maps do show Peninsular India and the west coast scoring highest on hazard—driven mainly by very warm nights and a declining diurnal temperature range, the shrinking gap between day and night temperatures—while Uttar Pradesh and Bihar score high on exposure and vulnerability. <sigh> Oddly, the executive summary's top-ten list leaves out Karnataka at Rank 4 and Bihar at Rank 7 without explanation, even though Karnataka beats Uttar Pradesh and both beat Madhya Pradesh in the full table.",
      "style": "dry, slightly annoyed",
      "pages": [
       11,
+      44,
+      49,
+      50,
       51,
       52
      ]
@@ -408,5 +410,5 @@
    ]
   }
  ],
- "checked": false
+ "checked": true
 }

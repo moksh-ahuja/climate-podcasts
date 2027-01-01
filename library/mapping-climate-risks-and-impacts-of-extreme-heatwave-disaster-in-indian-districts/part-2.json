@@ -42,7 +42,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "They checked for that instead of burying the plumbing behind a slick map. The team validated their reanalysis against IMD's own station-only dataset, which sits at a much coarser 100 km resolution. And an independent evaluation paper cited in the report openly flags the quirk: this reanalysis runs slightly cool in winter and slightly warm in summer compared with station logs. I respect them for putting that right on the table, though I still wish every district just had dense thermometers so nobody had to model gaps.",
+     "text": "They checked for that instead of burying the plumbing behind a slick map. The team validated the reanalysis against IMD's coarser 100 km gridded observation data. And the report openly flags that quirk: compared with IMD's observational data, IMDAA has a slight cool bias in winter and a warm bias in summer. I respect them for putting that right on the table, though I still wish every district just had dense thermometers so nobody had to model gaps.",
      "style": "",
      "pages": [
       32,
@@ -153,7 +153,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Relative humidity increase carries 12%, and hot spell duration—consecutive days when both day and night top their local 90th percentile—takes 10%. Together with warm nights, well over a third of the hazard weight sits in non-peak conditions. Single-day and night peak records sit much lower, while the rest spreads across the 10 hottest days and nights, early onset, late withdrawal, lower rain, and overnight cooling, so no single headline number blinds the map.",
+     "text": "Relative humidity increase carries 12%, and longer hot spells—consecutive days above the local 90th percentile day and night—take 10%. Peak records sit lower. The rest covers a decrease in diurnal temperature range, the narrowing gap between daytime maximum and nighttime minimum temperatures, plus the 10 hottest days and nights, early onset, late withdrawal, and less summer rain.",
      "style": "",
      "pages": [
       33,
@@ -186,7 +186,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "The sharpest change in India's weather record didn't hit at two in the afternoon. Picture a cramped flat after a punishing May day: the sun finally drops, everyone switches on the ceiling fans hoping the room will breathe before sunrise, and instead the air stays thick and warm straight past 3 a.m. When we talk about heatwaves, we picture noon sun on bare asphalt. Across most of the country, what broke was the overnight reset.",
+     "text": "And the reason those warm nights earned nearly equal billing in that table is that the sharpest change in India's weather record didn't hit at two in the afternoon. We usually picture noon sun on bare asphalt, not ceiling fans spinning through thick, warm air straight past 3 a.m. Across most of the country, what broke was the overnight reset.",
      "style": "slower, grounded",
      "pages": [
       12,
@@ -223,11 +223,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "El Nino and La Nina clearly tug the national line up and down. You can watch it spike sharply in a strong El Nino year like 2016 and dip in a strong La Nina year like 1999. Even looking right past those natural swings, though, both extremes climbed steadily across four decades.",
+     "text": "El Nino and La Nina clearly tug the national line up and down. You can watch both extremes run markedly higher than average in a strong El Nino year like 2016. Even looking right past those natural swings, though, both climbed steadily across four decades.",
      "style": "",
      "pages": [
-      42,
-      43
+      42
      ]
     },
     {
@@ -336,7 +335,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Not anymore. Built-up concrete spread rapidly in smaller growing cities too, like Pune, Kozhikode, and Guwahati. Research cited in the report notes urban heat islands can leave cities 5°C to 10°C warmer than surrounding areas. |mm-hm| Another study estimates urban expansion alone drove a 60% increase in city warming—strongest in eastern tier-II cities—with Indian cities warming twice as fast as the rest of the country.",
+     "text": "Not anymore. Built-up concrete spread fast in smaller cities too, like Pune, Kozhikode, and Guwahati. Cited research notes urban heat islands can make cities up to 5°C to 10°C warmer than surrounding areas. |mm-hm| Another study estimates urban expansion alone drove a 60% rise in city warming—strongest in eastern tier-II cities—with Indian cities warming twice as fast as the rest of the country.",
      "style": "",
      "pages": [
       11,
@@ -392,7 +391,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's the worry. The report flags threats to fragile mountain ecosystems and to Ladakh as a renewable energy hub, though it stops short of measuring how much extra load that puts on solar equipment. Either way, old plains-only heat assumptions don't fit smaller booming cities or mountain valleys.",
+     "text": "The report only notes Ladakh is a key renewable energy hub without assessing energy impacts—it actually focuses on how heat could severely impact fragile mountain ecosystems. Either way, old plains-only heat assumptions don't fit smaller booming cities or mountain valleys.",
      "style": "",
      "pages": [
       12,
@@ -406,7 +405,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Put days and nights side by side, and Indian summers look more relentless rather than wildly hotter at noon. The metric here is the diurnal temperature range, or DTR: the gap between afternoon high and dawn low. Normally the ground cools all night until sunrise, carving out a trough. Over the latest decade, that gap narrowed in almost 86% of Indian districts, with only 14% seeing it widen. The sharpest drops were in Punjab, West Bengal, Uttar Pradesh, Bihar, and Haryana—driven mostly by rising night lows alongside a slight decline in daytime highs.",
+     "text": "And zooming back out from those booming cities and mountain valleys, putting days and nights side by side makes Indian summers look more relentless rather than wildly hotter at noon. That shows up in that shrinking day-night gap, the diurnal temperature range, or DTR. Over the latest decade, it narrowed in almost 86% of Indian districts, with only 14% seeing it widen. The sharpest drops were in Punjab, West Bengal, Uttar Pradesh, Bihar, and Haryana—driven mostly by rising night lows alongside a slight decline in daytime highs.",
      "style": "",
      "pages": [
       44

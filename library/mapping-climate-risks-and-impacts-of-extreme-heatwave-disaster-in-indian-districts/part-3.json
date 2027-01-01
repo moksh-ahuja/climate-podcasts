@@ -13,7 +13,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's how most people picture it, and it misses what sweat is actually doing. Picture someone working a field or a road crew in May or June once their core body temperature pushes past 37°C. Sweating is the body's main cooling valve, except wet sweat sitting on your skin doesn't cool you down at all. It's evaporation—liquid turning into vapour—that pulls heat away. |mm-hm| Dry air acts like a thirsty sponge, pulling sweat right off you. As humidity rises, there's less room left in the air for extra moisture, so evaporation stalls and heat stays trapped inside. Technically, relative humidity compares actual vapour pressure against saturation vapour pressure at that temperature.",
+     "text": "That's how most people picture it, and it misses what sweat is actually doing. Picture someone working a field or a road crew in May or June once their body temperature goes past 37°C. Sweating is the body's main cooling valve, except wet sweat sitting on your skin doesn't cool you down. It's evaporation—liquid turning into vapour—that pulls heat away. |mm-hm| Dry air acts like a thirsty sponge, pulling sweat off you. As humidity rises, there's less room left in the air for extra moisture, so evaporation slows and heat stays trapped inside. Technically, relative humidity compares actual vapour pressure against saturation vapour pressure at that temperature.",
      "style": "",
      "pages": [
       14,
@@ -126,7 +126,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "It really does lose that same-hour spike, and that's a gap the report doesn't flag. CEEW pulled relative humidity straight from IMDAA—that 12 km Indian Monsoon Data Analysis and Assimilation dataset we talked about earlier—and gave it a standalone 12% slice of the hazard score. Adding separate seasonal averages avoids forcing dry plains through an invalid coastal equation, which I respect, yet an additive weight of that size can't directly capture the nonlinear shock when extreme heat and sticky air collide at the same hour.",
+     "text": "It really does lose that same-hour spike, and that's a gap the report doesn't flag. CEEW pulled relative humidity straight from that 12 km IMDAA reanalysis and gave it a standalone 12% slice of the hazard score. Keeping separate seasonal averages avoids leaning on an index poorly suited to dry plains, which I respect, yet an additive weight like that can't directly capture the shock when extreme heat and sticky air hit together.",
      "style": "candid, measured",
      "pages": [
       32,
@@ -163,7 +163,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Actual stations—215 of them across India, with over 90% showing statistically significant rises in summer moisture.",
+     "text": "Actual stations—215 total; over 90% showed significant rises in humidity and temperature, strongest in summer.",
      "style": "",
      "pages": [
       48
@@ -220,7 +220,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's the surprise in the monthly maps: the steepest jump hits North India early, in March and April, right across spring harvest. Over the full March-to-June season, that lifted North India's average summer humidity toward 40% to 50%—roughly a quarter higher than its drier baseline.",
+     "text": "That's the surprise in the monthly maps: the steepest jump hits North India early, in March and April, right across spring harvest. Over the full March-to-June season, that lifted North India's average summer humidity to 40% to 50% from that drier baseline.",
      "style": "",
      "pages": [
       14,
@@ -325,7 +325,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Fair push. Rajasthan, Vidarbha, and parts of Andhra Pradesh rank high because plains geography favours prolonged heat events, and cited research notes Indian heatwaves tend to emerge in the northwest and move northeast or southeast. Meanwhile, the western coast and Peninsular India hit top hazard through humid coastal heatwaves, frequent very warm nights, and a narrower day-night temperature gap. Both land and coastal heatwaves are rising under global warming.",
+     "text": "Fair push. Rajasthan, Vidarbha, and Andhra Pradesh rank high because plains geography favours prolonged heat, and cited research notes heatwaves tend to start in the northwest and move northeast or southeast. Meanwhile, the western coast and Peninsular India hit top hazard mainly through frequent very warm nights and a narrower day-night gap. Coastal heatwaves also bring higher humidity, and both land and coastal heatwaves are rising.",
      "style": "",
      "pages": [
       49,
@@ -344,12 +344,10 @@
     },
     {
      "speaker": "NAINA",
-     "text": "That's the sharpest split between the two maps. On the pure Hazard Index, large parts of Punjab, Haryana, and Uttar Pradesh actually sit in low to moderate bands. Yet on the composite Heat Risk Index, Uttar Pradesh climbs to rank 6—with 71% of its districts at high risk and 5% at very high—and Bihar and Punjab sit right in that top tier too.",
+     "text": "Not quite on Bihar—that map actually shows a clear mix of moderate and high-hazard districts there. It's Punjab, Haryana, and much of Uttar Pradesh that sit in low to moderate bands. Yet on overall risk, Uttar Pradesh is rank 6, with 71% of its districts high and 5% very high. Bihar sits at rank 7, and Punjab lands at rank 10.",
      "style": "",
      "pages": [
       49,
-      50,
-      51,
       52
      ]
     },

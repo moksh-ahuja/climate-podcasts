@@ -5,7 +5,7 @@
    "turns": [
     {
      "speaker": "KABIR",
-     "text": "Still, India already has more than 100 Heat Action Plans and national guidelines on paper. Why do local offices keep preparing for dry afternoon heat instead of warm nights, humidity, and health risks?",
+     "text": "Still, those 100-plus Heat Action Plans and national guidelines are already on paper. Why do local offices keep preparing for dry afternoon heat instead of warm nights, humidity, and health risks?",
      "style": "",
      "pages": [
       10,
@@ -14,7 +14,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Because most of the reviewed plans still watch only daytime thermometers, without mapping who is vulnerable or setting aside a real budget. Picture a state disaster office before March, updating its summer playbook by copying old afternoon alerts and telling health and municipal departments to pay for water kiosks out of their routine budgets. It turns into a paper checklist, even though Ahmedabad's 2013 plan reportedly saved lives.",
+     "text": "Because most reviewed plans still define heat only by daytime temperatures, and it isn't even clear when they're updated—even though Ahmedabad's 2013 plan reportedly saved lives.",
      "style": "",
      "pages": [
       22,
@@ -49,11 +49,13 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Most don't even get past the afternoon thermometer. When external researchers Pillai and Dalal audited 37 plans in 2023, they found 67%—about two-thirds—only consider daytime heat extremes. |mm-hm| That means two out of three plans ignore warm nights, rising humidity, and local temperature thresholds altogether, even though those are the exact shifts driving heat stress across coastal cities and the northern plains.",
+     "text": "Most don't even get past the afternoon thermometer. When external researchers Pillai and Dalal audited 37 plans in 2023, they found 67%—about two-thirds—only consider daytime heat extremes. |mm-hm| That means two out of three of those audited plans ignore warm nights and rising humidity, even though those are the exact shifts driving heat stress across coastal cities and the northern plains.",
      "style": "",
      "pages": [
-      10,
-      23
+      12,
+      14,
+      23,
+      51
      ]
     },
     {
@@ -337,7 +339,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Which leaves one last gap that blocked the study itself: nobody can even inspect most of India's local Heat Action Plans in one place, so CEEW recommends an open national repository hosted by NDMA and updated by the states.",
+     "text": "I agree—pulling premiums out of daily wages defeats the point, though this report leaves that financing design open. Stepping back from insurance, there's one last gap that blocked the study itself: nobody can even inspect most of India's local Heat Action Plans in one place, so CEEW recommends an open national repository hosted by NDMA and updated by the states.",
      "style": "",
      "pages": [
       16,
@@ -370,5 +372,5 @@
    ]
   }
  ],
- "checked": true
+ "checked": false
 }
