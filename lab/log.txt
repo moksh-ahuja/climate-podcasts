@@ -1,61 +1,14 @@
-  report uploaded, 10.4 MB
-  gemini-helium: 503 after 318 s
-  gemini-4-hydrogen: ReadTimeout after 540 s
-  all busy (gemini-4-hydrogen: ReadTimeout), waiting
-  gemini-helium: 200 after 86 s
-  gemini-helium: 200 after 101 s
-  gemini-helium: 503 after 79 s
-  gemini-4-hydrogen: ReadTimeout after 540 s
-  all busy (gemini-4-hydrogen: ReadTimeout), waiting
-  gemini-helium: 200 after 137 s
-  gemini-helium: 200 after 57 s
 10 issues, 8 repeats, 0 serious
   part 1 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 27 s
-  gemini-transcribe-1: 200 after 2 s
-  162 s voiced, 99% heard as written
+  part already voiced
   part 2 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 34 s
+  gemini-3.8-flash-tts: 200 after 36 s
   gemini-transcribe-1: 200 after 2 s
-  183 s voiced, 97% heard as written
+  196 s voiced, 97% heard as written
   part 3 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 33 s
-  gemini-transcribe-1: 200 after 2 s
-  181 s voiced, 98% heard as written
+  part already voiced
   part 4 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 34 s
-  gemini-transcribe-1: 200 after 2 s
-  170 s voiced, 96% heard as written
+  part already voiced
   part 5 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 28 s
-  gemini-transcribe-1: 200 after 2 s
-  165 s voiced, 96% heard as written
+  part already voiced
   part 6 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 31 s
-  gemini-transcribe-1: 200 after 2 s
-  160 s voiced, 100% heard as written
-  part 7 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 33 s
-  gemini-transcribe-1: 200 after 2 s
-  195 s voiced, 95% heard as written
-  part 8 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 32 s
-  gemini-transcribe-1: 200 after 2 s
-  165 s voiced, 97% heard as written
-  part 9 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 31 s
-  gemini-transcribe-1: 200 after 2 s
-  173 s voiced, 99% heard as written
-  part 10 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 30 s
-  gemini-transcribe-1: 200 after 2 s
-  188 s voiced, 99% heard as written
-  part 11 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 200 after 33 s
-  gemini-transcribe-1: 200 after 2 s
-  174 s voiced, 97% heard as written
-  part 12 of 12, gemini-3.8-flash-tts
-  gemini-3.8-flash-tts: 429 after 0 s
-    10; GenerateRequestsPerDayPerProjectPerModel-FreeTier
-stopped: QuotaExhausted , 14 recordings kept
-Thu Dec 31 08:50:36 UTC 2026
