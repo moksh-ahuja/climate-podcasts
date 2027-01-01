@@ -49,3 +49,4 @@ seconds = audio.mp3(wav, mp3, "PM-KUSUM solar grids: Same scheme, tenfold gap in
 address = publish.Releases(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]).upload(KEY, KEY, "", mp3)
 (out / "episode.json").write_text(json.dumps({"audio": address, "bytes": mp3.stat().st_size, "seconds": seconds, "chapters": chapters}, indent=1))
 print("finished", address, seconds, flush=True)
+# 1 January: the corrected parts and the last one
