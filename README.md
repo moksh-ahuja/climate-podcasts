@@ -4,7 +4,7 @@
 
 ![Above Normal cover](cover.jpg)
 
-**Listen:** [start with this episode](https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india-1.mp3), on why ten solar plants built under one scheme earn so differently (18 minutes) · [all episodes](https://moksh-ahuja.github.io/climate-podcasts/) · [RSS feed](https://moksh-ahuja.github.io/climate-podcasts/feed.xml)
+**Listen:** [start with this episode](https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india-1.mp3), on why ten solar plants built under one scheme earn so differently (18 minutes) · [Spotify](https://open.spotify.com/show/0AvcRjckk2Y5jMAZwRJln4) · [all episodes](https://moksh-ahuja.github.io/climate-podcasts/) · [RSS feed](https://moksh-ahuja.github.io/climate-podcasts/feed.xml)
 
 ## The problem
 

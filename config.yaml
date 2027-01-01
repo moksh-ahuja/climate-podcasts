@@ -47,6 +47,7 @@ show:
   author: Independent, AI-generated
   # Public in the feed. Spotify sends its one-time verification code here.
   email: mokshahuja00@gmail.com
+  spotify: https://open.spotify.com/show/0AvcRjckk2Y5jMAZwRJln4      # shown on the public page. Remove the line if the show moves
   description: >-
     Two voices talk through India's climate and energy research, one report at a time, with the numbers and the technical
     detail left in. An independent, AI-generated, non-commercial adaptation of openly licensed reports, currently from the

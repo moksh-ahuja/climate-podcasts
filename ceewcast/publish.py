@@ -129,6 +129,7 @@ def write_site(folder: Path, show, site, episodes):
     rows = "".join(f"<li><a href={quoteattr(e['audio'])}>{escape(e['title'])}</a></li>" for e in sorted(episodes, key=lambda e: (e["published"], e["number"]), reverse=True))
     (folder / "index.html").write_text(f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>{escape(show['title'])}</title>"
         f"<body style='font:18px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem'><h1>{escape(show['title'])}</h1><p>{escape(show['description'])}</p>"
+        + (f"<p><a href={quoteattr(show['spotify'])}>Listen on Spotify</a></p>" if show.get("spotify") else "") +
         f"<p>Feed for podcast apps: <a href=feed.xml>{escape(site)}/feed.xml</a></p><ul>{rows}</ul></html>", encoding="utf-8")
 
 
