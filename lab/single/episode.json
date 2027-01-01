@@ -1,0 +1,55 @@
+{
+ "audio": "https://github.com/moksh-ahuja/climate-podcasts/releases/download/distributed-solar-performance-pm-kusum-india/distributed-solar-performance-pm-kusum-india.mp3",
+ "bytes": 34009520,
+ "seconds": 2125.509,
+ "chapters": [
+  [
+   0.3,
+   "Why counting megawatts stopped being enough"
+  ],
+  [
+   162.65075000000002,
+   "Same scheme, different utility, twofold gap"
+  ],
+  [
+   359.2015,
+   "Reading the billing meter like a black box"
+  ],
+  [
+   508.2615,
+   "Two seasons of trouble, and one very different discom"
+  ],
+  [
+   595.01225,
+   "The midday tug-of-war on a rural wire"
+  ],
+  [
+   918.8337500000001,
+   "Idle inverters, winter-only capacitors, and broken switches"
+  ],
+  [
+   1046.0445,
+   "A tenfold income gap and a broken 50-hour promise"
+  ],
+  [
+   1329.26525,
+   "What the meter can't see behind the fence"
+  ],
+  [
+   1470.136,
+   "The hidden cash drain after sunset"
+  ],
+  [
+   1607.19675,
+   "Why nobody caught it at handover"
+  ],
+  [
+   1732.73675,
+   "Fix the scorecard, then the wire"
+  ],
+  [
+   1942.38825,
+   "Who pays before the next 60 GW"
+  ]
+ ]
+}
