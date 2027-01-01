@@ -244,25 +244,8 @@
     },
     {
      "speaker": "KABIR",
-     "text": "I get the logic, yet doesn't calling a milder coastal afternoon extreme risk watering down the word? Everyone in Delhi will picture Churu.",
+     "text": "I get the logic, yet doesn't calling a milder coastal afternoon extreme risk watering down the word? Everyone in Delhi will picture Churu—and degrees are degrees, so if the thermometer stays lower, isn't the physical danger lower too?",
      "style": "skeptical",
-     "pages": [
-      41
-     ]
-    },
-    {
-     "speaker": "NAINA",
-     "text": "Except a jump above normal on the west coast isn't mild for the people living there—their homes and bodies aren't calibrated to Rajasthan's summers.",
-     "style": "",
-     "pages": [
-      12,
-      41
-     ]
-    },
-    {
-     "speaker": "KABIR",
-     "text": "Still, degrees are degrees. If the thermometer stays lower, isn't the physical danger lower too?",
-     "style": "",
      "pages": [
       41
      ]
@@ -353,7 +336,7 @@
    "turns": [
     {
      "speaker": "NAINA",
-     "text": "Lay the map across India and the deep red spills far beyond Rajasthan and Vidarbha—down the west coast, across the south, and into Delhi and the northern plains. Four states—Goa, Kerala, Maharashtra, and Andhra Pradesh—tie at the top with 100% high or very high risk districts, alongside three union territories: Delhi, Dadra and Nagar Haveli, and Daman and Diu.",
+     "text": "Lay the map across India and the deep red spills far beyond Rajasthan and Vidarbha—down the west coast, across the south, and into Delhi and the northern plains. That top-four tie we mentioned at the start sits at 100% high or very high risk districts, joined by three union territories: Delhi, Dadra and Nagar Haveli, and Daman and Diu.",
      "style": "",
      "pages": [
       11,
@@ -425,5 +408,5 @@
    ]
   }
  ],
- "checked": true
+ "checked": false
 }
