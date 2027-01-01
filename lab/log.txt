@@ -12,3 +12,13 @@
   part 5 of 12, gemini-3.8-flash-tts
   part already voiced
   part 6 of 12, gemini-3.8-flash-tts
+  gemini-3.8-flash-tts: 200 after 34 s
+  gemini-transcribe-1: 200 after 2 s
+  169 s voiced, 99% heard as written
+  part 7 of 12, gemini-3.8-flash-tts
+  part already voiced
+  part 8 of 12, gemini-3.8-flash-tts
+  part already voiced
+  part 9 of 12, gemini-3.8-flash-tts
+  part already voiced
+  part 10 of 12, gemini-3.8-flash-tts
