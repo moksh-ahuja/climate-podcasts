@@ -297,7 +297,7 @@
     },
     {
      "speaker": "NAINA",
-     "text": "Mumbai actually tops the million-plus urban districts in the study. Over that recent decade, Mumbai logged 15 additional very warm nights every summer, ahead of Bengaluru at 11 and Delhi at 6. Think of concrete, asphalt, and tiled roofs as giant storage heaters: they soak up sun all afternoon, then bleed warmth slowly back into narrow streets after dark while high-rises block cooling breezes.",
+     "text": "Actually, among the big urban districts the report highlights, Mumbai leads. Over that recent decade, Mumbai logged 15 additional very warm nights every summer, ahead of Bengaluru at 11 and Delhi at 6. Think of concrete, asphalt, and tiled roofs as giant storage heaters: they soak up sun all afternoon, then bleed warmth slowly back into narrow streets after dark while high-rises block cooling breezes.",
      "style": "",
      "pages": [
       12,
@@ -515,5 +515,5 @@
    ]
   }
  ],
- "checked": false
+ "checked": true
 }
