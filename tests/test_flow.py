@@ -316,6 +316,30 @@ def test_an_episode_that_keeps_repeating_itself_is_not_published(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == ["part-1.json", "plan.json"]       # only the repeating part is written again
 
 
+def test_rounds_are_counted_across_days_so_a_script_gets_finished(tmp_path, monkeypatch):
+    """The allowance ran out after every round for two days, and each new run began counting, and polishing, again."""
+    small = [{"turn": 4, "repeats_turn": 1, "what": "The number of meters.", "do": "Cut it.", "severity": "minor"}]
+    cut = {"turns": [{"turn": 4, "text": "And they work.", "pages": []}]}
+    llm, w = two_parts(tmp_path, [small], cut)
+    check, calls = w._check, []
+
+    def stop(script, plan, n):
+        calls.append(n)
+        if len(calls) == 3:
+            raise QuotaExhausted
+        check(script, plan, n)
+    monkeypatch.setattr(w, "_check", stop)
+    with pytest.raises(QuotaExhausted):
+        w.episode(w.plan())
+    assert json.loads((tmp_path / "repeats.json").read_text()) == {"round": 1}
+    assert json.loads((tmp_path / "part-2.json").read_text())["tries"] == 2
+    minor = {"issues": [{"turn": 1, "problem": "p", "report_says": "r", "page": 1, "severity": "minor"}], "confirmed": []}
+    llm.answers, llm.repeats = [minor], [small]                 # only small things are left, so it is done
+    s = w.episode(w.plan())
+    assert turns_of(s)[3]["text"] == "And they work." and "tries" not in s
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["plan.json", "script.json"]
+
+
 def test_later_parts_carry_on_instead_of_starting_again(tmp_path):
     llm, w = two_parts(tmp_path, [])
     w.episode(w.plan())

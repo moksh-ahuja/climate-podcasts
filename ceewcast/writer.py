@@ -257,7 +257,8 @@ class Writer:
 
     def _once(self, parts, plan):
         """Makes sure that nothing is said twice in the episode. Returns the summary for the episode notes."""
-        for attempt in range(self.cfg["max_repairs"] + 1):
+        rounds = self.dir / "repeats.json"          # a day's allowance can end between two rounds, and the count has to survive that
+        for attempt in range(json.loads(rounds.read_text(encoding="utf-8"))["round"] if rounds.exists() else 0, self.cfg["max_repairs"] + 1):
             whole = {"segments": [seg for p in parts for seg in p["segments"]]}
             verdict = self._ask("checker_models", P.REPEATS.format(shared=shared(parts), script=numbered(whole)), P.REPEATS_SCHEMA, report=False, temperature=0)
             turns = turns_of(whole)
@@ -268,6 +269,7 @@ class Writer:
             owner = [n for n, p in enumerate(parts, 1) for _ in turns_of(p)]
             if attempt == self.cfg["max_repairs"]:
                 worst = max({owner[x["turn"] - 1] for x in serious})
+                rounds.unlink(missing_ok=True)
                 self._path(worst).unlink()          # written again another day, with the parts before it at hand
                 raise NeedsReview(f"part {worst} still repeats what was said before, such as: {serious[0]['what'][:200]}")
             print(f"  {len(repeats)} repeats across the episode, {len(serious)} of them serious", flush=True)
@@ -284,10 +286,13 @@ class Writer:
                 for seg in script["segments"]:
                     seg["turns"] = [t for t in seg["turns"] if t["text"]]
                 script["segments"] = [seg for seg in script["segments"] if seg["turns"]]
-                script["checked"] = False
+                script.update(checked=False, tries=2)   # a cut can change what a sentence claims. Small matters were dealt with before
                 save(self._path(n), script)
-                self._check(script, plan, n)            # a cut can change what a sentence claims
+            save(rounds, {"round": attempt + 1})
+            for n in sorted(changed):
+                self._check(parts[n - 1], plan, n)
         said = {(value, unit) for t in turns for _, value, unit in figures(t["text"])}
+        rounds.unlink(missing_ok=True)
         summary = verdict["summary"].strip()
         if not summary or any((value, unit) not in said for _, value, unit in figures(summary)):
             summary = " ".join(p["question"] for p in plan["parts"])
@@ -312,7 +317,7 @@ class Writer:
     def _check(self, script, plan, n):
         path, problems = self._path(n), []
         findings = "\n".join(f"- {e['statement']} (p. {', '.join(map(str, e['pages']))})" for e in plan["evidence"] if e["kind"] == "finding")
-        for attempt in range(self.cfg["max_repairs"] + 1):
+        for attempt in range(min(script.get("tries", 0), self.cfg["max_repairs"]), self.cfg["max_repairs"] + 1):       # goes on where the last run stopped
             calm(script)
             if n == 1:
                 introduce(script, self.show, plan["parts"][0]["question"])
@@ -321,20 +326,18 @@ class Writer:
             verdict = self._ask("checker_models", P.CHECK.format(n=n, total=len(plan["parts"]), show=self.show, flags=flags, findings=findings, script=numbered(script)), P.CHECK_SCHEMA, temperature=0)
             valid = [c for c in verdict["confirmed"] if c["figure"].strip(" %") and 1 <= c["page"] <= len(self.pages)]
             hard, _ = self._figures(script, valid)
-            problems = [(x["turn"], f"{x['problem']} The report says: {x['report_says']} (PDF page {x['page']})") for x in verdict["issues"]]
-            problems += hard + (undated(script) if attempt < self.cfg["max_repairs"] else [])
+            # A model always finds another small thing. Those get two rounds, then only real mistakes count.
+            small = attempt < min(2, self.cfg["max_repairs"])
+            issues = [x for x in verdict["issues"] if small or x.get("severity") != "minor"]
+            problems = [(x["turn"], f"{x['problem']} The report says: {x['report_says']} (PDF page {x['page']})") for x in issues]
+            problems += hard + (undated(script) if small else [])
             if not problems:
+                script.pop("tries", None)
                 script["checked"] = True
                 save(path, script)
                 return
             if attempt == self.cfg["max_repairs"]:
-                serious = {x["turn"] for x in verdict["issues"] if x.get("severity") != "minor"} | {i for i, _m in hard}
-                problems = [p for p in problems if p[0] in serious]
-                if problems:
-                    break
-                script["checked"] = True         # what is left is true in substance and only loosely put
-                save(path, script)
-                return
+                break
             if not attempt:                  # while turns are being rewritten anyway, stock phrases go too
                 problems += [(int(m[1]), f"It {m[2]}. Say it plainly instead, and change no fact.") for m in re.finditer(r"^- \[(\d+)\] ((?:says|teases).*)$", caught(script), re.M)]
             again = P.TAKE_OUT if attempt else ""
@@ -344,7 +347,9 @@ class Writer:
             for f in fixed["turns"]:
                 if f["turn"] in wanted and 1 <= f["turn"] <= len(turns) and f["text"].strip():
                     turns[f["turn"] - 1].update(text=LABEL.sub("", f["text"]).strip(), pages=f["pages"])
+            script["tries"] = attempt + 1
             save(path, script)
+        script.pop("tries", None)
         if script.get("failed"):
             path.unlink()            # twice is enough, so the next attempt starts from a fresh script
         else:
