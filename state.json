@@ -5242,21 +5242,21 @@
    "order": 727
   }
  },
- "last_run": "2027-01-01T22:47:18+00:00",
+ "last_run": "2027-01-02T00:43:05+00:00",
  "problems": {
   "stuck": {
    "since": "2026-12-30",
    "title": "No episode for ten days, although reports are waiting",
    "body": "Waiting: nature-based-solutions-economic-value-himalayas, india-power-demand-planning-rajasthan, diversifying-india-institutional-food-procurement, mapping-climate-risks-and-impacts-of-extreme-heatwave-disaster-in-indian-districts\n\nOpen the Actions tab and the latest Podcast run. Its summary says what stopped it. The README has a table of what to do.",
    "days": 10,
-   "seen": "2027-01-01"
+   "seen": "2027-01-02"
   },
   "slow": {
    "since": "2026-12-31",
    "title": "Still being made: How Extreme Heat is Impacting India: Assessing District-level Heat Risk",
    "body": "This is a wait, not a breakdown, and there is nothing to do. The show uses only the best free models, and they allow a few requests a day.\n\n5 parts of the script have passed their checks. The last run stopped because the day's free allowance ran out. If something is really stuck, a second issue says so after ten days without an episode.",
    "days": 4,
-   "seen": "2027-01-01"
+   "seen": "2027-01-02"
   }
  }
 }
